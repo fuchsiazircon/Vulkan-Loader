@@ -66,9 +66,9 @@
 #include "murmurhash.h"
 
 #if defined(_WIN32)
-#include <cfgmgr32.h>
+#include <Cfgmgr32.h>
 #include <initguid.h>
-#include <devpkey.h>
+#include <Devpkey.h>
 #include <winternl.h>
 #include <d3dkmthk.h>
 
@@ -7101,7 +7101,7 @@ VKAPI_ATTR VkResult VKAPI_CALL
 terminator_EnumerateInstanceVersion(const VkEnumerateInstanceVersionChain *chain, uint32_t* pApiVersion) {
     // NOTE: The Vulkan WG doesn't want us checking pApiVersion for NULL, but instead
     // prefers us crashing.
-    *pApiVersion = VK_MAKE_VERSION(loader_major_version, loader_minor_version, VK_HEADER_VERSION);
+    *pApiVersion = VK_MAKE_VERSION(loader_major_version, loader_minor_version, 0);
     return VK_SUCCESS;
 }
 
