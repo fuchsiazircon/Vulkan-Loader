@@ -142,8 +142,11 @@ if (!is_android) {
       # which can be obtained separately from the loader implementation itself.
       no_headers = true
 
+      sources += [ "fuchsia/loader_extensions.c" ]
+
       deps = [
         ":dlopen_fuchsia",
+        "//zircon/public/lib/fdio",
       ]
 
       # TODO(MA-488) - while these shared libraries are needed by vulkan icd
