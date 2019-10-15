@@ -146,9 +146,24 @@ if (!is_android) {
         ":dlopen_fuchsia",
       ]
 
+      # TODO(fxb/38657) - while these shared libraries are needed by vulkan icd
+      # the app must provide them, so we add the deps here.
+      deps += [ "//zircon/public/lib/async-default" ]
+
       libs = [ "zircon" ]
 
-      runtime_deps = [ "//zircon/public/lib/fdio:fdio_sdk" ]
+      # TODO(fxb/38657): remove this too
+      runtime_deps = [ "//zircon/public/lib/async-default:async-default_sdk" ]
+
+      # TODO(fxb/38657): The //zircon/public/lib/async-default dep gives us a dep
+      # on //zircon/public/lib/async, which uses the C++ standard library and
+      # is linked statically (built from source, though async-default is a
+      # prebuilt shared library).  So link in the C++ standard library
+      # statically just to satisfy those references.  When the async-default
+      # dep is dropped, this can change to "none" (i.e. be removed).
+      libcxx_linkage = "static"
+
+      runtime_deps += [ "//zircon/public/lib/fdio:fdio_sdk" ]
     }
   }
 }
