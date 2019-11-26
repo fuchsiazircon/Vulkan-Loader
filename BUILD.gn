@@ -151,7 +151,6 @@ if (!is_android) {
 
       # TODO(MA-488) - while these shared libraries are needed by vulkan icd
       # the app must provide them, so we add the deps here.
-      deps += [ "//zircon/public/lib/trace-engine" ]
       deps += [ "//zircon/public/lib/async-default" ]
 
       libs = [ "zircon" ]
@@ -159,7 +158,6 @@ if (!is_android) {
       runtime_deps = [ "//zircon/public/lib/fdio:fdio_sdk" ]
 
       # TODO(MA-488): remove this too
-      runtime_deps += [ "//zircon/public/lib/trace-engine:trace-engine_sdk" ]
       runtime_deps += [ "//zircon/public/lib/async-default:async-default_sdk" ]
 
       # TODO(MA-488): The //zircon/public/lib/async-default dep gives us a dep
