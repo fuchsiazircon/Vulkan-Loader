@@ -36,6 +36,7 @@ config("vulkan_internal_config") {
   if (is_clang || !is_win) {
     cflags = [ "-Wno-unused-function" ]
   }
+<<<<<<< HEAD   (b8d418 [Fuchsia] Remove dependency on trace-engine)
   if (is_fuchsia) {
     defines += [
       "SYSCONFDIR=\"/config\"",
@@ -43,6 +44,9 @@ config("vulkan_internal_config") {
     ]
   }
   if (is_linux) {
+=======
+  if (is_linux || is_mac) {
+>>>>>>> BRANCH (86429d Allow vkGetInstanceProcAddr to resolve itself with no instan)
     defines += [
       "SYSCONFDIR=\"/etc\"",
       "FALLBACK_CONFIG_DIRS=\"/etc/xdg\"",
@@ -59,7 +63,10 @@ config("vulkan_loader_config") {
     "loader/generated",
     "loader",
   ]
-  defines = [ "API_NAME=\"Vulkan\"" ]
+  defines = [
+    "API_NAME=\"Vulkan\"",
+    "USE_UNSAFE_FILE_SEARCH=1"
+  ]
 
   if (is_win) {
     cflags = [ "/wd4201" ]
@@ -104,9 +111,13 @@ if (!is_android) {
       "loader/wsi.h",
     ]
     if (is_win) {
+      output_name = "vulkan-1"
       sources += [
         "loader/dirent_on_windows.c",
         "loader/dirent_on_windows.h",
+        "loader/dxgi_loader.c",
+        "loader/dxgi_loader.h",
+        "loader/vulkan-1.def",
       ]
       if (!is_clang) {
         cflags = [
@@ -122,6 +133,13 @@ if (!is_android) {
           "/wd4996",  # Unsafe stdlib function
         ]
       }
+      if (is_clang) {
+          cflags = [ "-Wno-incompatible-pointer-types" ]
+      }
+      libs = [ "Cfgmgr32.lib" ]
+    }
+    if (is_mac) {
+      libs = [ "CoreFoundation.framework" ]
     }
     if (build_with_chromium) {
       configs -= [ "//build/config/compiler:chromium_code" ]

@@ -470,11 +470,11 @@ the case.  See the [Overall Layer Ordering](#overall-layer-ordering) section
 for more information.
 
 The following code section shows how you would go about enabling the
-VK_LAYER_LUNARG_standard_validation layer.
+VK_LAYER_KHRONOS_validation layer.
 
 ```
    char *instance_validation_layers[] = {
-        "VK_LAYER_LUNARG_standard_validation"
+        "VK_LAYER_KHRONOS_validation"
     };
     const VkApplicationInfo app = {
         .sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
@@ -867,7 +867,10 @@ values in the following Windows registry keys:
 
 For each value in these keys which has DWORD data set to 0, the loader opens
 the JSON manifest file specified by the name of the value. Each name must be a
-full pathname to the manifest file.
+full pathname to the manifest file. Additionally, the `HKEY_CURRENT_USER` locations
+will only be searched if an application does not have administrative privileges.
+This is done to ensure that an application with administrative privileges does not
+run layers that did not need administrator access to install.
 
 Additionally, the loader will scan through registry keys specific to Display
 Adapters and all Software Components associated with these adapters for the
@@ -943,6 +946,9 @@ will be ignored for suid programs.
 installed from locally-built sources.
  4. The "/usr/share/vulkan/\*\_layer.d" directories are for layers that are
 installed from Linux-distribution-provided packages.
+5. The locations in `$HOME` will only be searched if an application does not have
+root access. This is done to ensure that an application with root access does not
+run layers that did not need root access to install.
 
 As on Windows, if VK\_LAYER\_PATH is defined, then the
 loader will instead look at the paths defined by that variable instead of using
@@ -967,10 +973,13 @@ On macOS, the Vulkan loader will scan the files in the following directories:
     $HOME/.local/share/vulkan/implicit_layer.d
 
 1. &lt;bundle&gt; is the directory containing a bundled application.  It is scanned first.
-1. The "/usr/local/\*" directories can be configured to be other directories at
+2. The "/usr/local/\*" directories can be configured to be other directories at
 build time.
-1. $HOME is the current home directory of the application's user id; this path
+3. $HOME is the current home directory of the application's user id; this path
 will be ignored for suid programs.
+4. The locations in `$HOME` will only be searched if an application does not have
+root access. This is done to ensure that an application with root access does not
+run layers that did not need root access to install.
 
 As on Windows, if VK\_LAYER\_PATH is defined, then the
 loader will instead look at the paths defined by that variable instead of using
@@ -1449,10 +1458,6 @@ desktop loader.  While normal layers are associated with one particular library,
 a meta-layer is actually a collection layer which contains an ordered list of
 other layers (called component layers).
 
-The most common example of a meta-layer is the
-`VK_LAYER_LUNARG_standard_validation` layer which groups all the most common
-individual validation layers into a single layer for ease-of-use.
-
 The benefits of a meta-layer are:
  1. You can activate more than one layer using a single layer name by simply
 grouping multiple layers in a meta-layer.
@@ -1541,7 +1546,7 @@ Each layer intercept function must have a prototype that is the same as the prot
 For example, a function that wishes to intercept `vkEnumerateInstanceExtensionProperties` would have the prototype:
 
 ```
-VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionProperties* pChain,
+VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionPropertiesChain* pChain,
     const char* pLayerName, uint32_t* pPropertyCount, VkExtensionProperties* pProperties);
 ```
 
@@ -1551,7 +1556,7 @@ This is done by calling the `pfnNextLayer` member of the chain struct, passing `
 For example, a simple implementation for `vkEnumerateInstanceExtensionProperties` that does nothing but call down the chain would look like:
 
 ```
-VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionProperties* pChain,
+VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionPropertiesChain* pChain,
     const char* pLayerName, uint32_t* pPropertyCount, VkExtensionProperties* pProperties)
 {
     return pChain->pfnNextLayer(pChain->pNextLink, pLayerName, pPropertyCount, pProperties);
@@ -1562,7 +1567,7 @@ When using a C++ compiler, each chain type also defines a function named `CallDo
 Implementing the above function using this method would look like:
 
 ```
-VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionProperties* pChain,
+VkResult InterceptFunctionName(const VkEnumerateInstanceExtensionPropertiesChain* pChain,
     const char* pLayerName, uint32_t* pPropertyCount, VkExtensionProperties* pProperties)
 {
     return pChain->CallDown(pLayerName, pPropertyCount, pProperties);
@@ -1796,17 +1801,14 @@ Here's an example of a meta-layer manifest file:
 {
    "file_format_version" : "1.1.1",
    "layer": {
-       "name": "VK_LAYER_LUNARG_standard_validation",
+       "name": "VK_LAYER_META_layer",
        "type": "GLOBAL",
        "api_version" : "1.0.40",
        "implementation_version" : "1",
-       "description" : "LunarG Standard Validation Meta-layer",
+       "description" : "LunarG Meta-layer example",
        "component_layers": [
-           "VK_LAYER_GOOGLE_threading",
-           "VK_LAYER_LUNARG_parameter_validation",
-           "VK_LAYER_LUNARG_object_tracker",
-           "VK_LAYER_LUNARG_core_validation",
-           "VK_LAYER_GOOGLE_unique_objects"
+           "VK_LAYER_KHRONOS_validation",
+           "VK_LAYER_LUNARG_api_dump"
        ]
    }
 }
@@ -2349,14 +2351,16 @@ of the `VkApplicationInfo` struct where `apiVersion` is 1.0 to any 1.0 drivers
 in order to prevent an error. To determine if this must be done, the loader
 will perform the following steps:
 
-1. Load the ICD's dynamic library
-2. Call the ICD's `vkGetInstanceProcAddr` command to get a pointer to
+1. Check the ICD's JSON manifest file for the "api_version" field.
+2. If the JSON version is greater greater than or equal to 1.1, Load the ICD's dynamic library
+3. Call the ICD's `vkGetInstanceProcAddr` command to get a pointer to
 `vkEnumerateInstanceVersion`
-3. If the pointer to `vkEnumerateInstanceVersion` is not `NULL`, it will be
+4. If the pointer to `vkEnumerateInstanceVersion` is not `NULL`, it will be
 called to get the ICD's supported API version
 
 The ICD will be treated as a 1.0 ICD if any of the following conditions are met:
 
+- The JSON manifest's "api_version" field is less that version 1.1
 - The function pointer to `vkEnumerateInstanceVersion` is `NULL`
 - The version returned by `vkEnumerateInstanceVersion` is less than 1.1
 - `vkEnumerateInstanceVersion` returns anything other than `VK_SUCCESS`
