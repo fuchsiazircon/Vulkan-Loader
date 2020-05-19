@@ -172,7 +172,7 @@ if (!is_android) {
       runtime_deps = [ "//zircon/public/lib/fdio:fdio_sdk" ]
 
       # TODO(MA-488): remove this too
-      runtime_deps += [ "//zircon/public/lib/async-default:async-default_sdk" ]
+      runtime_deps += [ "//zircon/system/ulib/async-default:async-default_sdk" ]
 
       # TODO(MA-488): The //zircon/public/lib/async-default dep gives us a dep
       # on //zircon/public/lib/async, which uses the C++ standard library and
