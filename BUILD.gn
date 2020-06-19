@@ -160,7 +160,7 @@ if (!is_android) {
 
       deps = [
         ":dlopen_fuchsia",
-        "//zircon/public/lib/fdio",
+        "//sdk/lib/fdio",
       ]
 
       # TODO(MA-488) - while these shared libraries are needed by vulkan icd
@@ -169,7 +169,7 @@ if (!is_android) {
 
       libs = [ "zircon" ]
 
-      runtime_deps = [ "//zircon/public/lib/fdio:fdio_sdk" ]
+      runtime_deps = [ "//sdk/lib/fdio:fdio_sdk" ]
 
       # TODO(MA-488): remove this too
       runtime_deps += [ "//zircon/system/ulib/async-default:async-default_sdk" ]
@@ -200,7 +200,7 @@ if (is_fuchsia) {
 
     deps = [
       "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_c_client",
-      "//zircon/public/lib/fdio",
+      "//sdk/lib/fdio",
     ]
   }
 
