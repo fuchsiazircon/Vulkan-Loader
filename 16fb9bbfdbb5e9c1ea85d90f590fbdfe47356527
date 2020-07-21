@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c1b95eb_b05f9704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33352
+      },
+      "writtenOn": "2020-07-21T06:30:48Z",
+      "side": 1,
+      "message": "This is needed to unblock a GN roll.  Alternately, feel free to just rebase on upstream master, since chromium appears to have sent a patch upstream for it already: https://github.com/KhronosGroup/Vulkan-Loader/commit/f43832a3195af58e6fc6d57a85fe62174269e159",
+      "revId": "16fb9bbfdbb5e9c1ea85d90f590fbdfe47356527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
