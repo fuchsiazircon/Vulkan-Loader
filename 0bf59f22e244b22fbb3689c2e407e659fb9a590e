@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5002fcc_8ca8c59f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-09-21T14:31:00Z",
+      "side": 1,
+      "message": "Suggest you file a ticket with this info rather than placing it inline here.",
+      "revId": "0bf59f22e244b22fbb3689c2e407e659fb9a590e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb96f4f_1dae0503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-09-21T14:31:00Z",
+      "side": 1,
+      "message": "I suggest you file a ticket ",
+      "revId": "0bf59f22e244b22fbb3689c2e407e659fb9a590e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
