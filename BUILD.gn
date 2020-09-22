@@ -200,7 +200,3 @@ if (is_fuchsia) {
     ]
   }
 }
-
-group("tests") {
-  # TODO(MA-684)
-}
