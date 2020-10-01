@@ -106,22 +106,27 @@ static inline char *loader_platform_dirname(char *path) { return dirname(path); 
 
 // Dynamic Loading of libraries:
 typedef void *loader_platform_dl_handle;
-static inline loader_platform_dl_handle loader_platform_open_library_or_driver(const char *libPath, bool driver) {
-#ifdef __Fuchsia__
-    return dlopen_fuchsia(libPath, RTLD_LAZY | RTLD_LOCAL, driver);
-#else
-    // When loading the library, we use RTLD_LAZY so that not all symbols have to be
-    // resolved at this time (which improves performance). Note that if not all symbols
-    // can be resolved, this could cause crashes later. Use the LD_BIND_NOW environment
-    // variable to force all symbols to be resolved here.
-    return dlopen(libPath, RTLD_LAZY | RTLD_LOCAL);
-#endif
+// When loading the library, we use RTLD_LAZY so that not all symbols have to be
+// resolved at this time (which improves performance). Note that if not all symbols
+// can be resolved, this could cause crashes later. Use the LD_BIND_NOW environment
+// variable to force all symbols to be resolved here.
+#define LOADER_DLOPEN_MODE (RTLD_LAZY | RTLD_LOCAL)
+
+#if defined(__Fuchsia__)
+static inline loader_platform_dl_handle loader_platform_open_driver(const char *libPath) {
+    return dlopen_fuchsia(libPath, LOADER_DLOPEN_MODE, true);
 }
 static inline loader_platform_dl_handle loader_platform_open_library(const char *libPath) {
-    return loader_platform_open_library_or_driver(libPath, false);
+    return dlopen_fuchsia(libPath, LOADER_DLOPEN_MODE, false);
 }
+#else
+static inline loader_platform_dl_handle loader_platform_open_library(const char *libPath) {
+    return dlopen(libPath, LOADER_DLOPEN_MODE);
+}
+#endif
+
 static inline const char *loader_platform_open_library_error(const char *libPath) {
-#ifdef __Fuchsia__
+#if defined(__Fuchsia__)
     return dlerror_fuchsia();
 #else
     return dlerror();

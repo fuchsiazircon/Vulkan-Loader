@@ -68,8 +68,6 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
 
     zx_handle_t vmo = ZX_HANDLE_INVALID;
     zx_status_t st = fuchsia_vulkan_loader_LoaderGet(vulkan_loader_svc, name, strlen(name), &vmo);
-    // TODO: If this call fails because the channel is closed, we may want to
-    // reconnect.
     if (st != ZX_OK) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", st);
         return NULL;
