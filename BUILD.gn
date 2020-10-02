@@ -140,11 +140,17 @@ if (!is_android) {
     if (is_mac) {
       frameworks = [ "CoreFoundation.framework" ]
     }
+<<<<<<< HEAD   (fe0bca [Fuchsia] Remove unnecessary libs)
     if (build_with_chromium) {
       configs -= [ "//build/config/compiler:chromium_code" ]
       configs += [ "//build/config/compiler:no_chromium_code" ]
     }
     public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
+=======
+    public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
+    configs -= [ "//build/config/compiler:chromium_code" ]
+    configs += [ "//build/config/compiler:no_chromium_code" ]
+>>>>>>> BRANCH (2ad4e9 loader: Fix physical device sorting crash)
     configs += [ ":vulkan_internal_config" ]
     public_configs = [ ":vulkan_loader_config" ]
     configs -= vulkan_undefine_configs
@@ -165,6 +171,15 @@ if (!is_android) {
       ]
 
       runtime_deps = [ "//sdk/lib/fdio:fdio_sdk" ]
+    }
+  }
+
+  if (is_linux && vulkan_loader_shared) {
+    copy("libvulkan-abi1") {
+      sources = [ "${root_out_dir}/libvulkan.so" ]
+      outputs = [ "${root_out_dir}/libvulkan.so.1" ]
+
+      deps = [ ":libvulkan" ]
     }
   }
 }
