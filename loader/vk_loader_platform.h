@@ -52,6 +52,7 @@
 #include <stdlib.h>
 #include <libgen.h>
 #include <stdio.h>
+#include <unistd.h>
 
 // VK Library Filenames, Paths, etc.:
 #define PATH_SEPARATOR ':'
