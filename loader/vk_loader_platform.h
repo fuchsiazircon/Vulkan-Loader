@@ -103,7 +103,7 @@ static inline bool loader_platform_is_path_absolute(const char *path) {
 
 static inline char *loader_platform_dirname(char *path) { return dirname(path); }
 
-#if defined(__linux__) || defined(__Fuchsia__)
+#if defined(__linux__)
 
 // find application path + name. Path cannot be longer than 1024, returns NULL if it is greater than that.
 static inline char *loader_platform_executable_path(char *buffer, size_t size) {
@@ -121,6 +121,11 @@ static inline char *loader_platform_executable_path(char *buffer, size_t size) {
     if (ret <= 0) return NULL;
     buffer[ret] = '\0';
     return buffer;
+}
+#elif defined(__Fuchsia__) // defined(__linux__)
+static inline char *loader_platform_executable_path(char *buffer, size_t size) {
+    fprintf(stderr, "ERROR: loader_platform_executable_path not implemented.\n");
+    return nullptr;
 }
 #endif  // defined (__APPLE__)
 
