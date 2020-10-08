@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c3fc41_c6d913ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-08T00:13:45Z",
+      "side": 1,
+      "message": "In order to simplify upstreaming and future Vulkan ecosystem updates, we could define a fuchsia-specific #define e.g. FUCHSIA_POSIX_C_SOURCE in which we could bracket the #define declared in this change so we could isolate the definition of this define to our build config only.",
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
