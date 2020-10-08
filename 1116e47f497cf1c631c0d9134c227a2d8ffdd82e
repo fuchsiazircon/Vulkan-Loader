@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5154b1ab_6201fcd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-08T00:35:57Z",
+      "side": 1,
+      "message": "I saw linux_arm64 in the message, that would be for target not host. I recently added a Linux Vulkan test that might be triggering this now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 57,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5714ad90_20baee91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-08T00:35:57Z",
+      "side": 1,
+      "message": "Let\u0027s quote the error here so its clear the fix is for readlink.  I think we should be able to upstream the patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "69c3fc41_c6d913ab",
