@@ -70,7 +70,10 @@ config("vulkan_loader_config") {
   }
   if (is_linux) {
     # assume secure_getenv() is available
-    defines += [ "HAVE_SECURE_GETENV" ]
+    defines += [
+      "HAVE_SECURE_GETENV",
+      "_POSIX_C_SOURCE=200809L",
+    ]
   }
 }
 
