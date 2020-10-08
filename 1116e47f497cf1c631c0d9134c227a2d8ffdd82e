@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "213ea131_6b6e9148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-08T15:35:10Z",
+      "side": 1,
+      "message": "Thanks Craig but I couldn\u0027t parse this one.  A test that is building for linux is \"host\" in my parlance.  \"Target\" is just the current thing being built so I\u0027m not sure if you meant device or other ?",
+      "parentUuid": "5154b1ab_6201fcd0",
+      "range": {
+        "startLine": 1,
+        "startChar": 57,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5714ad90_20baee91",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T00:35:57Z",
       "side": 1,
       "message": "Let\u0027s quote the error here so its clear the fix is for readlink.  I think we should be able to upstream the patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1272ec1c_29dd1037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-08T15:35:10Z",
+      "side": 1,
+      "message": "https://paste.googleplex.com/5050000569532416 or\n\n[18/68952] CC linux_arm64-shared/obj/third_party/Vulkan-Loader/loader/libvulkan.dev_ext_trampoline.c.o\nFAILED: linux_arm64-shared/obj/third_party/Vulkan-Loader/loader/libvulkan.dev_ext_trampoline.c.o \n/usr/local/google/home/rosasco/src/fuchsia/prebuilt/third_party/goma/linux-x64/gomacc  ../../prebuilt/third_party/clang/linux-x64/bin/clang -MD -MF linux_arm64-shared/obj/third_party/Vulkan-Loader/loader/libvulkan.dev_ext_trampoline.c.o.d -DTOOLCHAIN_VERSION\u003dAuHm25kuOn_5pmla8_UrQwqDU3OfmjJIiM-yL2y960UC -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -DNDEBUG\u003d1 -DVULKAN_NON_CMAKE_BUILD -DSYSCONFDIR\u003d\\\"/etc\\\" -DFALLBACK_CONFIG_DIRS\u003d\\\"/etc/xdg\\\" -DFALLBACK_DATA_DIRS\u003d\\\"/usr/local/share:/usr/share\\\" -DAPI_NAME\u003d\\\"Vulkan\\\" -DUSE_UNSAFE_FILE_SEARCH\u003d1 -DHAVE_SECURE_GETENV -DVULKAN_HPP_NO_NODISCARD_WARNINGS -I../.. -Ilinux_arm64-shared/gen -I../../third_party/Vulkan-Loader/loader/generated -I../../third_party/Vulkan-Loader/loader -I../../third_party/Vulkan-Headers/include -fexperimental-new-pass-manager -fcolor-diagnostics -fcrash-diagnostics-dir\u003dclang-crashreports --sysroot\u003d../../prebuilt/third_party/sysroot/linux --target\u003daarch64-unknown-linux-gnu -fdebug-compilation-dir . -no-canonical-prefixes -fomit-frame-pointer -fdata-sections -ffunction-sections -O3 -g3 -Wall -Wextra -Wnewline-eof -Wconversion -Wno-unused-parameter -Wno-unknown-warning-option -Wno-sign-conversion -Wno-unknown-warning-option -Wno-c99-designator -Wno-int-in-bool-context -Wno-address-of-packed-member -Wno-range-loop-analysis -Wno-deprecated-declarations -fvisibility\u003dhidden -Werror -Wno-error\u003ddeprecated-declarations --sysroot\u003d../../prebuilt/third_party/sysroot/linux --target\u003daarch64-unknown-linux-gnu -fPIC -Wno-conversion -Wno-unused-function -std\u003dc11 -c ../../third_party/Vulkan-Loader/loader/dev_ext_trampoline.c -o linux_arm64-shared/obj/third_party/Vulkan-Loader/loader/libvulkan.dev_ext_trampoline.c.o\nIn file included from ../../third_party/Vulkan-Loader/loader/dev_ext_trampoline.c:22:\n../../third_party/Vulkan-Loader/loader/vk_loader_platform.h:112:21: error: implicit declaration of function \u0027readlink\u0027 is invalid in C99 [-Werror,-Wimplicit-function-declaration]\n    ssize_t count \u003d readlink(\"/proc/self/exe\", buffer, size);\n                    ^\n1 error generated.",
+      "parentUuid": "5714ad90_20baee91",
       "range": {
         "startLine": 9,
         "startChar": 0,
