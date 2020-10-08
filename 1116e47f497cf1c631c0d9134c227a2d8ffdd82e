@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40da2c42_0d356296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-08T16:42:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46d4f68e_3321ef65",
+      "range": {
+        "startLine": 1,
+        "startChar": 57,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5714ad90_20baee91",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I was suggesting you include this in the commit message rather than \"This can also be fixed...\" so its clear that readlink is the problem.",
       "parentUuid": "1272ec1c_29dd1037",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "1116e47f497cf1c631c0d9134c227a2d8ffdd82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45145ade_c3fe16b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-08T16:42:35Z",
+      "side": 1,
+      "message": "The bug report has the message so easy to trace.",
+      "parentUuid": "3f6dfdef_941414de",
       "range": {
         "startLine": 9,
         "startChar": 0,
