@@ -126,7 +126,6 @@ static inline char *loader_platform_executable_path(char *buffer, size_t size) {
 }
 #elif defined(__Fuchsia__) // defined(__linux__)
 static inline char *loader_platform_executable_path(char *buffer, size_t size) {
-    fprintf(stderr, "ERROR: loader_platform_executable_path not implemented.\n");
     return NULL;
 }
 #endif  // defined (__APPLE__)
