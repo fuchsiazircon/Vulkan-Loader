@@ -51,6 +51,7 @@
 #include <time.h>
 
 #include <sys/types.h>
+#include <sys/stat.h>
 #if defined(_WIN32)
 #include "dirent_on_windows.h"
 #else  // _WIN32
@@ -2545,9 +2546,16 @@ static VkResult loader_get_json(const struct loader_instance *inst, const char *
         res = VK_ERROR_INITIALIZATION_FAILED;
         goto out;
     }
-    fseek(file, 0, SEEK_END);
-    len = ftell(file);
-    fseek(file, 0, SEEK_SET);
+
+    struct stat stat_buf;
+    int ret = fstat(fileno(file), &stat_buf);
+    if (ret != 0) {
+        loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to stat JSON file %s", filename);
+        res = VK_ERROR_INITIALIZATION_FAILED;
+        goto out;
+    }
+    len = stat_buf.st_size;
+
     json_buf = (char *)loader_stack_alloc(len + 1);
     if (json_buf == NULL) {
         loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
