@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1b83d2_1c4cbe53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-21T19:00:12Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed07ea7_c3d9b3bd",
+        "filename": "loader/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-21T19:00:12Z",
+      "side": 1,
+      "message": "Does this need to be moved inside of the #else block ?",
+      "range": {
+        "startLine": 2304,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 1
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855f4206_c56bdac3",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-21T19:00:12Z",
+      "side": 1,
+      "message": "hmm, this file seems to mix camelcase and underscores.",
+      "range": {
+        "startLine": 149,
+        "startChar": 80,
+        "endLine": 149,
+        "endChar": 87
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ea823c_1b5f3b33",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-21T19:00:12Z",
+      "side": 1,
+      "message": "nit: true /* is_driver */\n\nThe API variable is |driver| strictly speaking but should be named |is_driver| as a bool.",
+      "range": {
+        "startLine": 150,
+        "startChar": 55,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b76ac34_4bc6a5cd",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-21T19:00:12Z",
+      "side": 1,
+      "message": "false /* is_driver */",
+      "range": {
+        "startLine": 153,
+        "startChar": 55,
+        "endLine": 153,
+        "endChar": 60
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
