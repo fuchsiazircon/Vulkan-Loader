@@ -201,7 +201,7 @@ vkSetEvent
 vkSignalSemaphore
 vkTrimCommandPool
 vkUnmapMemory
-vkUpdateDescriptorSetWithTemplate
 vkUpdateDescriptorSets
+vkUpdateDescriptorSetWithTemplate
 vkWaitForFences
 vkWaitSemaphores
