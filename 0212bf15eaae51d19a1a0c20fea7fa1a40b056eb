@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fb3857_5b2166c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-22T19:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c1b83d2_1c4cbe53",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed07ea7_c3d9b3bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-21T19:00:12Z",
       "side": 1,
       "message": "Does this need to be moved inside of the #else block ?",
+      "range": {
+        "startLine": 2304,
+        "startChar": 0,
+        "endLine": 2306,
+        "endChar": 1
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15365272_c1d26fee",
+        "filename": "loader/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-22T19:09:26Z",
+      "side": 1,
+      "message": "Not sure but my guess is that it applies equally to both cases.",
+      "parentUuid": "aed07ea7_c3d9b3bd",
       "range": {
         "startLine": 2304,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbecf24_a0f9578d",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-22T19:09:26Z",
+      "side": 1,
+      "message": "Yes it does.",
+      "parentUuid": "855f4206_c56bdac3",
+      "range": {
+        "startLine": 149,
+        "startChar": 80,
+        "endLine": 149,
+        "endChar": 87
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ea823c_1b5f3b33",
@@ -93,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49296a1b_85b2f440",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-22T19:09:26Z",
+      "side": 1,
+      "message": "Good idea, though since I\u0027m cherry-picking from upstream I\u0027d rather not introduce this difference.  Let me know if you think it\u0027s worth making the change upstream.",
+      "parentUuid": "73ea823c_1b5f3b33",
+      "range": {
+        "startLine": 150,
+        "startChar": 55,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b76ac34_4bc6a5cd",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-10-21T19:00:12Z",
       "side": 1,
       "message": "false /* is_driver */",
+      "range": {
+        "startLine": 153,
+        "startChar": 55,
+        "endLine": 153,
+        "endChar": 60
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f5a778_63d9bb5f",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-22T19:09:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b76ac34_4bc6a5cd",
       "range": {
         "startLine": 153,
         "startChar": 55,
