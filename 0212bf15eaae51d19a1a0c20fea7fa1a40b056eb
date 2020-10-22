@@ -189,6 +189,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752d1a64_23e2e9ba",
+        "filename": "loader/vk_loader_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-22T19:13:14Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth a dedicated upstream change.",
+      "parentUuid": "49296a1b_85b2f440",
+      "range": {
+        "startLine": 150,
+        "startChar": 55,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "0212bf15eaae51d19a1a0c20fea7fa1a40b056eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b76ac34_4bc6a5cd",
