@@ -21,20 +21,6 @@
 
 #include "loader.h"
 
-typedef VkResult(VKAPI_PTR *PFN_vkConnectToServiceAddr)(const char *pName, uint32_t handle);
-typedef PFN_vkVoidFunction(VKAPI_PTR *PFN_vkInitializeConnectToServiceCallbackAddr)(PFN_vkConnectToServiceAddr);
-
-VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_get_service(const char *pName, uint32_t handle) {
-    // fdio_service_connect specifies READ+WRITE, which fails for read-only files
-    zx_status_t status = fdio_open(pName, ZX_FS_RIGHT_READABLE, handle);
-    if (status == ZX_OK) {
-        return VK_SUCCESS;
-    } else {
-        loader_log(NULL, VK_DEBUG_REPORT_WARNING_BIT_EXT, 0, "Failed to load service %s - error %d", pName, status);
-        return VK_ERROR_INITIALIZATION_FAILED;
-    }
-}
-
 typedef VkResult(VKAPI_PTR *PFN_vkOpenInNamespaceAddr)(const char *pName, uint32_t handle);
 typedef PFN_vkVoidFunction(VKAPI_PTR *PFN_vkInitializeOpenInNamespaceCallbackAddr)(PFN_vkOpenInNamespaceAddr);
 
@@ -56,18 +42,7 @@ void loader_initialize_icd_services(loader_platform_dl_handle handle) {
         loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback");
     if (fp_initialize_open_in_namespace_callback_addr) {
         fp_initialize_open_in_namespace_callback_addr(&loader_fdio_open_in_namespace);
-        return;
-    }
-
-    PFN_vkInitializeConnectToServiceCallbackAddr fp_initialize_connect_to_service_callback_addr;
-
-    // TODO(fxb/60206) - remove
-    fp_initialize_connect_to_service_callback_addr =
-        loader_platform_get_proc_address(handle, "vk_icdInitializeConnectToServiceCallback");
-    if (!fp_initialize_connect_to_service_callback_addr) {
         // ICD isn't required to expose this entrypoint.
         return;
     }
-
-    fp_initialize_connect_to_service_callback_addr(&loader_fdio_get_service);
 }
