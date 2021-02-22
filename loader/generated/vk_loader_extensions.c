@@ -830,6 +830,7 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
 
     // ---- VK_FUCHSIA_compact_image extension commands
     table->CmdWriteCompactImageMemorySizeFUCHSIA = (PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA)gdpa(dev, "vkCmdWriteCompactImageMemorySizeFUCHSIA");
+    table->TrimCompactImageDeviceMemoryFUCHSIA = (PFN_vkTrimCompactImageDeviceMemoryFUCHSIA)gdpa(dev, "vkTrimCompactImageDeviceMemoryFUCHSIA");
 
     // ---- VK_KHR_ray_tracing extension commands
 #ifdef VK_ENABLE_BETA_EXTENSIONS
@@ -1631,6 +1632,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
 
     // ---- VK_FUCHSIA_compact_image extension commands
     if (!strcmp(name, "CmdWriteCompactImageMemorySizeFUCHSIA")) return (void *)table->CmdWriteCompactImageMemorySizeFUCHSIA;
+    if (!strcmp(name, "TrimCompactImageDeviceMemoryFUCHSIA")) return (void *)table->TrimCompactImageDeviceMemoryFUCHSIA;
 
     // ---- VK_KHR_ray_tracing extension commands
 #ifdef VK_ENABLE_BETA_EXTENSIONS
@@ -4035,6 +4037,15 @@ VKAPI_ATTR void VKAPI_CALL CmdWriteCompactImageMemorySizeFUCHSIA(
     disp->CmdWriteCompactImageMemorySizeFUCHSIA(commandBuffer, image, imageLayout, buffer, bufferOffset, pSubresourceLayers);
 }
 
+VKAPI_ATTR void VKAPI_CALL TrimCompactImageDeviceMemoryFUCHSIA(
+    VkDevice                                    device,
+    VkImage                                     image,
+    VkDeviceMemory                              memory,
+    VkDeviceSize                                memoryOffset) {
+    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
+    disp->TrimCompactImageDeviceMemoryFUCHSIA(device, image, memory, memoryOffset);
+}
+
 
 // ---- VK_KHR_ray_tracing extension trampoline/terminators
 
@@ -5308,6 +5319,10 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
     // ---- VK_FUCHSIA_compact_image extension commands
     if (!strcmp("vkCmdWriteCompactImageMemorySizeFUCHSIA", name)) {
         *addr = (void *)CmdWriteCompactImageMemorySizeFUCHSIA;
+        return true;
+    }
+    if (!strcmp("vkTrimCompactImageDeviceMemoryFUCHSIA", name)) {
+        *addr = (void *)TrimCompactImageDeviceMemoryFUCHSIA;
         return true;
     }
 
