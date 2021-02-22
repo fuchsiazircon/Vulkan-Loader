@@ -766,7 +766,6 @@ typedef struct VkLayerDispatchTable_ {
 #endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_FUCHSIA_compact_image extension commands
-    PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA CmdWriteCompactImageMemorySizeFUCHSIA;
     PFN_vkTrimCompactImageDeviceMemoryFUCHSIA TrimCompactImageDeviceMemoryFUCHSIA;
 
     // ---- VK_KHR_ray_tracing extension commands
