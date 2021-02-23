@@ -4024,13 +4024,13 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSemaphoreZirconHandleFUCHSIA(
 
 // ---- VK_FUCHSIA_compact_image extension trampoline/terminators
 
-VKAPI_ATTR void VKAPI_CALL TrimCompactImageDeviceMemoryFUCHSIA(
+VKAPI_ATTR VkResult VKAPI_CALL TrimCompactImageDeviceMemoryFUCHSIA(
     VkDevice                                    device,
     VkImage                                     image,
     VkDeviceMemory                              memory,
     VkDeviceSize                                memoryOffset) {
     const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    disp->TrimCompactImageDeviceMemoryFUCHSIA(device, image, memory, memoryOffset);
+    return disp->TrimCompactImageDeviceMemoryFUCHSIA(device, image, memory, memoryOffset);
 }
 
 
