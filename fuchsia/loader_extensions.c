@@ -18,15 +18,42 @@
 
 #include <lib/fdio/directory.h>
 #include <zircon/device/vfs.h>
+#include <limits.h>
 
 #include "loader.h"
+#include "loader_service.h"
+#include "vulkan/vulkan_core.h"
 
 typedef VkResult(VKAPI_PTR *PFN_vkOpenInNamespaceAddr)(const char *pName, uint32_t handle);
 typedef PFN_vkVoidFunction(VKAPI_PTR *PFN_vkInitializeOpenInNamespaceCallbackAddr)(PFN_vkOpenInNamespaceAddr);
 
 VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char *pName, uint32_t handle) {
-    // fdio_service_connect specifies READ+WRITE, which fails for read-only files
-    zx_status_t status = fdio_open(pName, ZX_FS_RIGHT_READABLE, handle);
+    const struct GpuDeviceMappings* mapping = NULL;
+    const char* kGpuDevicePrefix = "/loader-gpu-devices";
+    zx_status_t status;
+    if (strncmp(pName, kGpuDevicePrefix, strlen(kGpuDevicePrefix)) == 0) {
+        // Prefix matches, so redirect to device fs.
+        zx_handle_t device_fs = get_device_fs();
+        if (!device_fs) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+        size_t prefix_size = strlen(kGpuDevicePrefix);
+        size_t name_size = strlen(pName);
+        if (prefix_size == name_size) {
+            status = fdio_open_at(device_fs, ".", ZX_FS_RIGHT_READABLE, handle);
+        } else {
+            const char* new_name = pName + prefix_size;
+            if (new_name[0] != '/') {
+                // Name must be "/loader-gpu-devices/", or that's a bug.
+                return VK_ERROR_INITIALIZATION_FAILED;
+            }
+            status = fdio_open_at(device_fs, new_name, ZX_FS_RIGHT_READABLE, handle);
+        }
+    } else {
+        // fdio_service_connect specifies READ+WRITE, which fails for read-only files
+        status = fdio_open(pName, ZX_FS_RIGHT_READABLE, handle);
+    }
+
     if (status == ZX_OK) {
         return VK_SUCCESS;
     } else {

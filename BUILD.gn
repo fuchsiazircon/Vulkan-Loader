@@ -198,6 +198,8 @@ if (is_fuchsia) {
     sources = [
       "fuchsia/dlopen_fuchsia.c",
       "fuchsia/dlopen_fuchsia.h",
+      "fuchsia/loader_service.c",
+      "fuchsia/loader_service.h",
     ]
 
     deps = [
