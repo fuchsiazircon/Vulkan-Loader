@@ -190,15 +190,19 @@ if (is_fuchsia) {
 
   source_set("dlopen_fuchsia") {
     public_configs = [ ":fuchsia_config" ]
+    configs += [":vulkan_loader_config"]
 
     sources = [
       "fuchsia/dlopen_fuchsia.c",
       "fuchsia/dlopen_fuchsia.h",
+      "fuchsia/loader_service.c",
+      "fuchsia/loader_service.h",
     ]
 
     deps += [
       "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_c_client",
       "//sdk/lib/fdio",
+      "$vulkan_headers_dir:vulkan_headers",
     ]
   }
 
