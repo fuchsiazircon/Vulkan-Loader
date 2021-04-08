@@ -28,24 +28,13 @@
 #include <zircon/dlfcn.h>
 #include <zircon/syscalls.h>
 
+#include "loader_service.h"
+
 static char g_error[128] = {};
 
 const char *dlerror_fuchsia(void) { return g_error; }
 
-static zx_handle_t vulkan_loader_svc = ZX_HANDLE_INVALID;
-void connect_to_vulkan_loader_svc(void) {
-    zx_handle_t svc1, svc2;
-    if (zx_channel_create(0, &svc1, &svc2) != ZX_OK) return;
 
-    if (fdio_service_connect("/svc/" fuchsia_vulkan_loader_Loader_Name, svc1) != ZX_OK) {
-        zx_handle_close(svc2);
-        return;
-    }
-
-    vulkan_loader_svc = svc2;
-}
-
-static once_flag svc_connect_once_flag = ONCE_FLAG_INIT;
 
 void *dlopen_fuchsia(const char *name, int mode, bool driver) {
     // First try to just dlopen() from our own namespace. This will succeed for
@@ -59,15 +48,15 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
 
     // If we couldn't find the library in our own namespace, connect to the
     // loader service to request this library.
-    call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
 
-    if (vulkan_loader_svc == ZX_HANDLE_INVALID) {
+    zx_handle_t loader_svc = get_vulkan_loader_service();
+    if (loader_svc == ZX_HANDLE_INVALID) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
         return NULL;
     }
 
     zx_handle_t vmo = ZX_HANDLE_INVALID;
-    zx_status_t st = fuchsia_vulkan_loader_LoaderGet(vulkan_loader_svc, name, strlen(name), &vmo);
+    zx_status_t st = fuchsia_vulkan_loader_LoaderGet(loader_svc, name, strlen(name), &vmo);
     if (st != ZX_OK) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", st);
         return NULL;
