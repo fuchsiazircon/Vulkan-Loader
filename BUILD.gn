@@ -16,6 +16,8 @@
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_loader.gni")
 
+deps = []
+
 if (is_fuchsia) {
   import("//build/cpp/sdk_shared_library.gni")
   import("//build/sdk/sdk_documentation.gni")
@@ -171,34 +173,12 @@ if (!is_android) {
 
       sources += [ "fuchsia/loader_extensions.c" ]
 
-      deps = [
+      deps += [
         ":dlopen_fuchsia",
         "//sdk/lib/fdio",
       ]
 
       runtime_deps = [ "//sdk/lib/fdio:fdio_sdk" ]
-    }
-  }
-
-    if (is_fuchsia) {
-      output_name = "vulkan"
-      category = "partner"
-
-      # The Vulkan loader's interface is defined by standard Khronos vulkan headers
-      # which can be obtained separately from the loader implementation itself.
-      no_headers = true
-
-      deps = [
-        ":dlopen_fuchsia",
-        "//sdk/lib/fdio",
-      ]
-
-      runtime_deps = [ "//sdk/lib/fdio:fdio_sdk" ]
-    }
-
-    # Create libvulkan.so.1 on Linux instead of libvulkan.so
-    if (is_linux && vulkan_loader_shared) {
-      output_extension = "so.1"
     }
   }
 }
@@ -216,39 +196,7 @@ if (is_fuchsia) {
       "fuchsia/dlopen_fuchsia.h",
     ]
 
-    deps = [
-      "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_c_client",
-      "//sdk/lib/fdio",
-    ]
-  }
-
-  sdk_documentation("vulkan_license") {
-    name = "vulkan_license"
-    category = "public"
-
-    files = [
-      {
-        source = "LICENSE.txt"
-        dest = "LICENSE.vulkan"
-      },
-    ]
-  }
-}
-
-if (is_fuchsia) {
-  config("fuchsia_config") {
-    include_dirs = [ "fuchsia" ]
-  }
-
-  source_set("dlopen_fuchsia") {
-    public_configs = [ ":fuchsia_config" ]
-
-    sources = [
-      "fuchsia/dlopen_fuchsia.c",
-      "fuchsia/dlopen_fuchsia.h",
-    ]
-
-    deps = [
+    deps += [
       "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_c_client",
       "//sdk/lib/fdio",
     ]
