@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0f96fd_81c18837",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-04-20T22:30:51Z",
+      "side": 1,
+      "message": "Looks like a duplicate of the block inside the \u0027target(library_type, \"libvulkan\") {\u0027 above. It seems like it wouldn\u0027t do anything.",
+      "revId": "b979f1a8ea3437b1e19e28d29f2162bc2cb901e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
