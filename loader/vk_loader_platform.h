@@ -35,7 +35,11 @@
 #include "vulkan/vk_platform.h"
 #include "vulkan/vk_sdk_platform.h"
 
+<<<<<<< HEAD   (01d2e6 Fix return type for VK_FUCHSIA_compact_image Trim command)
 #if defined(__linux__) || defined(__APPLE__) || defined(__Fuchsia__)
+=======
+#if defined(__linux__) || defined(__APPLE__) || defined(__Fuchsia__) || defined(__QNXNTO__)
+>>>>>>> BRANCH (64cc17 Add a couple of paragraphs about building process under QNX.)
 /* Linux-specific common code: */
 
 // Headers:
@@ -126,7 +130,35 @@ static inline char *loader_platform_executable_path(char *buffer, size_t size) {
 }
 #elif defined(__Fuchsia__)
 static inline char *loader_platform_executable_path(char *buffer, size_t size) { return NULL; }
+<<<<<<< HEAD   (01d2e6 Fix return type for VK_FUCHSIA_compact_image Trim command)
 #endif  // defined (__APPLE__)
+=======
+#elif defined(__QNXNTO__)
+
+#define SYSCONFDIR "/etc"
+
+#include <fcntl.h>
+#include <sys/stat.h>
+
+static inline char *loader_platform_executable_path(char *buffer, size_t size) {
+    int fd = open("/proc/self/exefile", O_RDONLY);
+    size_t rdsize;
+
+    if (fd == -1 ) {
+        return NULL;
+    }
+
+    rdsize = read(fd, buffer, size);
+    if (rdsize == size) {
+        return NULL;
+    }
+    buffer[rdsize] = 0x00;
+    close(fd);
+
+    return buffer;
+}
+#endif  // defined (__QNXNTO__)
+>>>>>>> BRANCH (64cc17 Add a couple of paragraphs about building process under QNX.)
 
 // Compatability with compilers that don't support __has_feature
 #ifndef __has_feature

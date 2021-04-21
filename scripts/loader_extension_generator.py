@@ -35,15 +35,22 @@ WSI_EXT_NAMES = ['VK_KHR_surface',
                  'VK_EXT_directfb_surface',
                  'VK_KHR_win32_surface',
                  'VK_KHR_android_surface',
+                 'VK_GGP_stream_descriptor_surface',
                  'VK_MVK_macos_surface',
                  'VK_MVK_ios_surface',
                  'VK_EXT_headless_surface',
                  'VK_EXT_metal_surface',
+                 'VK_FUCHSIA_imagepipe_surface',
                  'VK_KHR_swapchain',
                  'VK_KHR_display_swapchain',
                  'VK_KHR_get_display_properties2',
+<<<<<<< HEAD   (01d2e6 Fix return type for VK_FUCHSIA_compact_image Trim command)
                  'VK_FUCHSIA_imagepipe_surface',
                  'VK_KHR_get_surface_capabilities2']
+=======
+                 'VK_KHR_get_surface_capabilities2',
+                 'VK_QNX_screen_surface']
+>>>>>>> BRANCH (64cc17 Add a couple of paragraphs about building process under QNX.)
 
 ADD_INST_CMDS = ['vkCreateInstance',
                  'vkEnumerateInstanceExtensionProperties',
