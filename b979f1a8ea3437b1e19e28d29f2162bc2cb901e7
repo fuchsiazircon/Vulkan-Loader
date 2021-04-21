@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbcc7d5_fc3368fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-04-21T20:40:14Z",
+      "side": 1,
+      "message": "I\u0027ve combined the later commit with this one.  PTAL.",
+      "revId": "b979f1a8ea3437b1e19e28d29f2162bc2cb901e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0f96fd_81c18837",
