@@ -19,7 +19,6 @@
 #include "dlopen_fuchsia.h"
 
 #include <fcntl.h>
-#include <fuchsia/vulkan/loader/c/fidl.h>
 #include <lib/fdio/io.h>
 #include <lib/fdio/directory.h>
 #include <stdio.h>
@@ -46,26 +45,24 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
         if (result != NULL) return result;
     }
 
-    zx_handle_t loader_svc = get_vulkan_loader_service();
-    if (loader_svc == ZX_HANDLE_INVALID) {
+    auto& loader_svc = get_vulkan_loader_service();
+    if (!loader_svc.client_end()) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
         return NULL;
     }
 
-    zx_handle_t vmo = ZX_HANDLE_INVALID;
-    zx_status_t st = fuchsia_vulkan_loader_LoaderGet(loader_svc, name, strlen(name), &vmo);
-    if (st != ZX_OK) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", st);
+    auto get_result = loader_svc.Get(fidl::StringView::FromExternal(name));
+    if (!get_result.ok()) {
+        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
         return NULL;
     }
 
-    if (vmo == ZX_HANDLE_INVALID) {
+    if (!get_result->lib) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
         return NULL;
     }
 
-    result = dlopen_vmo(vmo, mode);
-    zx_handle_close(vmo);
+    result = dlopen_vmo(get_result->lib.get(), mode);
     if (!result) {
         snprintf(g_error, sizeof(g_error), "%s", dlerror());
     }

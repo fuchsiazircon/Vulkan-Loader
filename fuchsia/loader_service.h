@@ -18,5 +18,8 @@
 #pragma once
 
 #include <zircon/types.h>
-zx_handle_t get_vulkan_loader_service();
+#include <fuchsia/vulkan/loader/llcpp/fidl.h>
+
+fidl::WireSyncClient<fuchsia_vulkan_loader::Loader>& get_vulkan_loader_service();
 zx_handle_t get_device_fs();
+

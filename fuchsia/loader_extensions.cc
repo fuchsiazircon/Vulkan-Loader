@@ -20,7 +20,9 @@
 #include <zircon/device/vfs.h>
 #include <limits.h>
 
+extern "C" {
 #include "loader.h"
+}
 #include "loader_service.h"
 #include "vulkan/vulkan_core.h"
 
@@ -66,7 +68,7 @@ void loader_initialize_icd_services(loader_platform_dl_handle handle) {
     PFN_vkInitializeOpenInNamespaceCallbackAddr fp_initialize_open_in_namespace_callback_addr;
 
     fp_initialize_open_in_namespace_callback_addr =
-        loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback");
+        reinterpret_cast<PFN_vkInitializeOpenInNamespaceCallbackAddr>(loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback"));
     if (fp_initialize_open_in_namespace_callback_addr) {
         fp_initialize_open_in_namespace_callback_addr(&loader_fdio_open_in_namespace);
         // ICD isn't required to expose this entrypoint.
