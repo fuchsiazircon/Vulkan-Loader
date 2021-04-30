@@ -38,6 +38,10 @@
 #include "vk_layer_dispatch_table.h"
 #include "vk_loader_extensions.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if defined(__GNUC__) && __GNUC__ >= 4
 #define LOADER_EXPORT __attribute__((visibility("default")))
 #elif defined(__SUNPRO_C) && (__SUNPRO_C >= 0x590)
@@ -549,6 +553,10 @@ VkStringErrorFlags vk_string_validate(const int max_length, const char *char_arr
 
 #if defined(__Fuchsia__)
 void loader_initialize_icd_services(loader_platform_dl_handle handle);
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif  // LOADER_H
