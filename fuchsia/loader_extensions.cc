@@ -17,10 +17,12 @@
  */
 
 #include <lib/fdio/directory.h>
-#include <zircon/device/vfs.h>
 #include <limits.h>
+#include <zircon/device/vfs.h>
 
+extern "C" {
 #include "loader.h"
+}
 #include "loader_service.h"
 
 typedef VkResult(VKAPI_PTR *PFN_vkOpenInNamespaceAddr)(const char *pName, uint32_t handle);
@@ -66,8 +68,8 @@ VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char *
 void loader_initialize_icd_services(loader_platform_dl_handle handle) {
     PFN_vkInitializeOpenInNamespaceCallbackAddr fp_initialize_open_in_namespace_callback_addr;
 
-    fp_initialize_open_in_namespace_callback_addr =
-        loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback");
+    fp_initialize_open_in_namespace_callback_addr = reinterpret_cast<PFN_vkInitializeOpenInNamespaceCallbackAddr>(
+        loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback"));
     if (fp_initialize_open_in_namespace_callback_addr) {
         fp_initialize_open_in_namespace_callback_addr(&loader_fdio_open_in_namespace);
         // ICD isn't required to expose this entrypoint.

@@ -19,14 +19,15 @@
 #ifndef LOADER_SERVICE_H
 #define LOADER_SERVICE_H
 
+#include <fuchsia/vulkan/loader/llcpp/fidl.h>
 #include <zircon/types.h>
 
 // Returns a singleton handle to the fuchsia.vulkan.loader.Loader service. Does not transfer
 // ownership.
-zx_handle_t get_vulkan_loader_service(void);
+fidl::WireSyncClient<fuchsia_vulkan_loader::Loader>& get_vulkan_loader_service();
 
 // Returns a singleton handle to the device fs retrieved from
 // fuchsia.vulkan.loader/Loader.ConnectToDeviceFs. Does not transfer ownership.
-zx_handle_t get_device_fs(void);
+zx_handle_t get_device_fs();
 
 #endif  // LOADER_SERVICE_H
