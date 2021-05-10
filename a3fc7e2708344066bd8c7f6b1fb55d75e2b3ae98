@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a29fbc5_470d8dbb",
+        "filename": "fuchsia/dlopen_fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-05-10T19:29:17Z",
+      "side": 0,
+      "message": "Leave this comment here",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "a3fc7e2708344066bd8c7f6b1fb55d75e2b3ae98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
