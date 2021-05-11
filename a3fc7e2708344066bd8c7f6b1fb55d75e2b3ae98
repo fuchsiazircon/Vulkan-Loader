@@ -22,6 +22,30 @@
       },
       "revId": "a3fc7e2708344066bd8c7f6b1fb55d75e2b3ae98",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa2bfd9_ebbb7bd7",
+        "filename": "fuchsia/dlopen_fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-05-11T22:31:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2a29fbc5_470d8dbb",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "a3fc7e2708344066bd8c7f6b1fb55d75e2b3ae98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
