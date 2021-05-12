@@ -221,5 +221,5 @@ if (is_fuchsia) {
 }
 
 group("tests") {
-  # TODO(MA-684)
+  # TODO(fxbug.dev/13288)
 }
