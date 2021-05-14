@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "692728c8_f720b5ee",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-05-14T19:51:00Z",
+      "side": 1,
+      "message": "Removed the second one.",
+      "parentUuid": "7f5ccfdb_7bf87791",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "99be6a16a042acd29503450f56531c6ed080e987",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f45acce0_8dc3552a",
         "filename": "fuchsia/loader_service.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-13T21:00:17Z",
       "side": 1,
       "message": "curious about this one not returning a bool / status ?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "99be6a16a042acd29503450f56531c6ed080e987",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a310ed0_24307dbb",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-05-14T19:51:00Z",
+      "side": 1,
+      "message": "This is called by \"call_once\", so it can only return void. The only way get_vulkan_loader_service or get_device_fs can learn about the success of the function is by looking at global variables it modifies.",
+      "parentUuid": "f45acce0_8dc3552a",
       "range": {
         "startLine": 43,
         "startChar": 0,
