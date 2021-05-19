@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70dd13e_d487d8a7",
+        "filename": "fuchsia/loader_extensions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-05-19T01:38:50Z",
+      "side": 1,
+      "message": "I suggest moving the extern \"C\" into the header, here and in loader_service.cc",
+      "revId": "6409351af3c795bde68aa5941d58ddcd2e93b2a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ad51c0_b537ae08",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-05-19T01:38:50Z",
+      "side": 1,
+      "message": "nit: add linespace",
+      "revId": "6409351af3c795bde68aa5941d58ddcd2e93b2a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8658dd2_29c652ea",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-05-19T01:38:50Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "6409351af3c795bde68aa5941d58ddcd2e93b2a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
