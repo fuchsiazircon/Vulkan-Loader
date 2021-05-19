@@ -2439,6 +2439,7 @@ static void loader_debug_init(void) {
 
     // Parse comma-separated debug options
     orig = env = loader_getenv("VK_LOADER_DEBUG", NULL);
+    fprintf(stderr, "VK_LOADER_DEBUG value \"%s\"\n", env);
     while (env) {
         char *p = strchr(env, ',');
         size_t len;
