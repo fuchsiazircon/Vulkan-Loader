@@ -46,6 +46,9 @@ void connect_to_vulkan_loader_svc() {
         return;
     }
     auto client = fidl::BindSyncClient(std::move(*client_end));
+    // Disable until we're certain all existing loader versions have ConnectToDeviceFs enabled.
+    // TODO(fxbug.dev/77112): Re-enable.
+#if defined(ENABLE_DEVICE_FS)
     zx::channel device_fs_server, device_fs_client;
     zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
     if (status != ZX_OK) {
@@ -60,9 +63,13 @@ void connect_to_vulkan_loader_svc() {
                    result.status_string());
         return;
     }
+#endif
 
     vulkan_loader_svc = std::move(client);
+    // TODO(fxbug.dev/77112): Re-enable.
+#if defined(ENABLE_DEVICE_FS)
     device_fs = device_fs_client.release();
+#endif
 }
 
 static once_flag svc_connect_once_flag = ONCE_FLAG_INIT;
