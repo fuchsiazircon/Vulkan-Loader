@@ -46,30 +46,45 @@ void connect_to_vulkan_loader_svc() {
         return;
     }
     auto client = fidl::BindSyncClient(std::move(*client_end));
-    // Disable until we're certain all existing loader versions have ConnectToDeviceFs enabled.
-    // TODO(fxbug.dev/77112): Re-enable.
-#if defined(ENABLE_DEVICE_FS)
-    zx::channel device_fs_server, device_fs_client;
-    zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
-    if (status != ZX_OK) {
-        loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Failed to create channel: %s",
-                   zx_status_get_string(status));
-        return;
+    auto feature_result = client.GetSupportedFeatures();
+    fuchsia_vulkan_loader::wire::Features features;
+    if (!feature_result.ok()) {
+        loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0,
+                   "connect_to_vulkan_loader_svc: Failed to get supported features, error \"%s\". Retrying.",
+                   feature_result.error().lossy_description());
+        // If GetSupportedFeatures isn't available the connection will be closed.
+        // If that happens, reconnect and assume a default set of features.
+        auto client_end = service::ConnectAt<fuchsia_vulkan_loader::Loader>(*svc);
+        if (!client_end.is_ok()) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                       "connect_to_vulkan_loader_svc: Failed to connect to loader service: %s", client_end.status_string());
+            return;
+        }
+        client = fidl::BindSyncClient(std::move(*client_end));
+        features = fuchsia_vulkan_loader::wire::Features::kGet;
+    } else {
+        features = feature_result->features;
     }
+    zx::channel device_fs_client;
+    if (features & fuchsia_vulkan_loader::wire::Features::kConnectToDeviceFs) {
+        zx::channel device_fs_server;
+        zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
+        if (status != ZX_OK) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Failed to create channel: %s",
+                       zx_status_get_string(status));
+            return;
+        }
 
-    auto result = client.ConnectToDeviceFs(std::move(device_fs_server));
-    if (!result.ok()) {
-        loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Failed to connect to device fs: %s",
-                   result.status_string());
-        return;
+        auto result = client.ConnectToDeviceFs(std::move(device_fs_server));
+        if (!result.ok()) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                       "connect_to_vulkan_loader_svc: Failed to connect to device fs: %s", result.status_string());
+            return;
+        }
     }
-#endif
 
     vulkan_loader_svc = std::move(client);
-    // TODO(fxbug.dev/77112): Re-enable.
-#if defined(ENABLE_DEVICE_FS)
     device_fs = device_fs_client.release();
-#endif
 }
 
 static once_flag svc_connect_once_flag = ONCE_FLAG_INIT;
