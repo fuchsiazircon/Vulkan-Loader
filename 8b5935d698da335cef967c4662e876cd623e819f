@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1533620_e4756ec5",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-05-24T22:51:20Z",
+      "side": 1,
+      "message": "Maybe specify reconnect here",
+      "range": {
+        "startLine": 60,
+        "startChar": 64,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "8b5935d698da335cef967c4662e876cd623e819f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
