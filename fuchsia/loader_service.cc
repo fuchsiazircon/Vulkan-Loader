@@ -22,6 +22,7 @@
 #include <fuchsia/io/llcpp/fidl.h>
 #include <fuchsia/vulkan/loader/llcpp/fidl.h>
 #include <lib/fdio/directory.h>
+#include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
 #include <lib/fidl/llcpp/connect_service.h>
 #include <lib/service/llcpp/service.h>
@@ -36,6 +37,8 @@
 static fidl::WireSyncClient<fuchsia_vulkan_loader::Loader> vulkan_loader_svc;
 
 static zx_handle_t device_fs = ZX_HANDLE_INVALID;
+
+static int manifest_fs_fd = -1;
 
 void connect_to_vulkan_loader_svc() {
     auto svc = service::OpenServiceRoot();
@@ -82,6 +85,30 @@ void connect_to_vulkan_loader_svc() {
             return;
         }
     }
+    if (features & fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs) {
+        zx::channel device_fs_server;
+        zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
+        if (status != ZX_OK) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Failed to create channel: %s",
+                       zx_status_get_string(status));
+            return;
+        }
+
+        // Wait for idle so clients will be sure that any existing ICDs will be completely available.
+        auto result = client.ConnectToManifestFs(fuchsia_vulkan_loader::wire::ConnectToManifestOptions::kWaitForIdle,
+                                                 std::move(device_fs_server));
+        if (!result.ok()) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                       "connect_to_vulkan_loader_svc: Failed to connect to device fs: %s", result.status_string());
+            return;
+        }
+        status = fdio_fd_create(device_fs_client.release(), &manifest_fs_fd);
+        if (status != ZX_OK) {
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                       "connect_to_vulkan_loader_svc: Failed to create manifest fs fd: %s", zx_status_get_string(status));
+            return;
+        }
+    }
 
     vulkan_loader_svc = std::move(client);
     device_fs = device_fs_client.release();
@@ -99,4 +126,10 @@ zx_handle_t get_device_fs() {
     call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
 
     return device_fs;
+}
+
+int get_manifest_fs_fd(void) {
+    call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
+
+    return manifest_fs_fd;
 }
