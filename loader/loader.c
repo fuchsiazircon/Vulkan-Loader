@@ -34,6 +34,7 @@
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
+#include <fcntl.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,6 +80,10 @@
 
 typedef HRESULT (APIENTRY *PFN_CreateDXGIFactory1)(REFIID riid, void **ppFactory);
 static PFN_CreateDXGIFactory1 fpCreateDXGIFactory1;
+#endif
+
+#if defined(__Fuchsia__)
+#include "loader_fuchsia.h"
 #endif
 
 // This is a CMake generated file with #defines for any functions/includes
@@ -2611,7 +2616,7 @@ static void loader_get_fullpath(const char *file, const char *dirs, size_t out_s
 //
 // @return -  A pointer to a cJSON object representing the JSON parse tree.
 //            This returned buffer should be freed by caller.
-static VkResult loader_get_json(const struct loader_instance *inst, const char *filename, cJSON **json) {
+static VkResult loader_get_json(const struct loader_instance *inst, int dir_fd, const char *filename, cJSON **json) {
     FILE *file = NULL;
     char *json_buf;
     size_t len;
@@ -2625,9 +2630,23 @@ static VkResult loader_get_json(const struct loader_instance *inst, const char *
 
     *json = NULL;
 
-    file = fopen(filename, "rb");
+#if !defined(__Fuchsia__)
+    assert(dir_fd < 0);
+#endif
+
+    if (dir_fd >= 0) {
+        int file_fd = openat(dir_fd, filename, O_RDONLY);
+        if (file_fd < 0) {
+            loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file \"%s\"", filename);
+            res = VK_ERROR_INITIALIZATION_FAILED;
+            goto out;
+        }
+        file = fdopen(file_fd, "rb");
+    } else {
+        file = fopen(filename, "rb");
+    }
     if (!file) {
-        loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file %s", filename);
+        loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file \"%s\"", filename);
         res = VK_ERROR_INITIALIZATION_FAILED;
         goto out;
     }
@@ -3816,7 +3835,7 @@ out:
     return vk_result;
 }
 
-static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *search_path, bool is_directory_list,
+static VkResult AddDataFilesInPath(const struct loader_instance *inst, int dir_fd, char *search_path, bool is_directory_list,
                                    struct loader_data_files *out_files, bool use_first_found_manifest) {
     VkResult vk_result = VK_SUCCESS;
     DIR *dir_stream = NULL;
@@ -3828,6 +3847,9 @@ static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *sea
 #ifndef _WIN32
     char temp_path[2048];
 #endif
+#if !defined(__Fuchsia__)
+    assert(dir_fd < 0);
+#endif
 
     // Now, parse the paths
     next_file = search_path;
@@ -3838,7 +3860,12 @@ static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *sea
 
         // Get the next name in the list and verify it's valid
         if (is_directory_list) {
-            dir_stream = opendir(cur_file);
+            if (dir_fd >= 0) {
+                int new_dir_fd = openat(dir_fd, cur_file, O_DIRECTORY);
+                dir_stream = fdopendir(new_dir_fd);
+            } else {
+                dir_stream = opendir(cur_file);
+            }
             if (NULL == dir_stream) {
                 continue;
             }
@@ -3927,6 +3954,16 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
 #ifndef _WIN32
     bool xdgconfig_alloc = true;
     bool xdgdata_alloc = true;
+#endif
+    int dir_fd = -1;
+
+#if defined(__Fuchsia__)
+    if (data_file_type == LOADER_DATA_FILE_MANIFEST_ICD) {
+        dir_fd = get_manifest_fs_fd();
+        if (dir_fd >= 0) {
+            path_override = ".";
+        }
+    }
 #endif
 
 #ifndef _WIN32
@@ -4124,7 +4161,7 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
     }
 
     // Now, parse the paths and add any manifest files found in them.
-    vk_result = AddDataFilesInPath(inst, search_path, is_directory_list, out_files, use_first_found_manifest);
+    vk_result = AddDataFilesInPath(inst, dir_fd, search_path, is_directory_list, out_files, use_first_found_manifest);
 
     if (NULL != override_path) {
         *override_active = true;
@@ -4492,8 +4529,12 @@ VkResult loader_icd_scan(const struct loader_instance *inst, struct loader_icd_t
         if (file_str == NULL) {
             continue;
         }
+        int dir_fd = -1;
+#if defined(__Fuchsia__)
+        dir_fd = get_manifest_fs_fd();
+#endif
 
-        VkResult temp_res = loader_get_json(inst, file_str, &json);
+        VkResult temp_res = loader_get_json(inst, dir_fd, file_str, &json);
         if (NULL == json || temp_res != VK_SUCCESS) {
             if (NULL != json) {
                 cJSON_Delete(json);
@@ -4738,7 +4779,7 @@ void loaderScanForLayers(struct loader_instance *inst, struct loader_layer_list 
             }
 
             // Parse file into JSON struct
-            VkResult res = loader_get_json(inst, file_str, &json);
+            VkResult res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {
@@ -4802,7 +4843,7 @@ void loaderScanForLayers(struct loader_instance *inst, struct loader_layer_list 
             }
 
             // Parse file into JSON struct
-            VkResult res = loader_get_json(inst, file_str, &json);
+            VkResult res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {
@@ -4879,7 +4920,7 @@ void loaderScanForImplicitLayers(struct loader_instance *inst, struct loader_lay
         }
 
         // parse file into JSON struct
-        res = loader_get_json(inst, file_str, &json);
+        res = loader_get_json(inst, -1, file_str, &json);
         if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
             goto out;
         } else if (VK_SUCCESS != res || NULL == json) {
@@ -4948,7 +4989,7 @@ void loaderScanForImplicitLayers(struct loader_instance *inst, struct loader_lay
             }
 
             // parse file into JSON struct
-            res = loader_get_json(inst, file_str, &json);
+            res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {

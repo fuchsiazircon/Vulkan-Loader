@@ -22,6 +22,8 @@
 #include <fuchsia/vulkan/loader/llcpp/fidl.h>
 #include <zircon/types.h>
 
+#include "loader_fuchsia.h"
+
 // Returns a singleton handle to the fuchsia.vulkan.loader.Loader service. Does not transfer
 // ownership.
 fidl::WireSyncClient<fuchsia_vulkan_loader::Loader>& get_vulkan_loader_service();

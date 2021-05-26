@@ -21,6 +21,14 @@ returned by [fuchsia.vulkan.loader/Loader.ConnectToDeviceFs][connect-device-fs].
 loader service to ensure all devnodes the ICD needs are accessible to it, without the application or
 application runtime needing to special-case device nodes in the application's component manifest.
 
+## Getting ICD manifests
+
+[ICD manifests][manifests] are retrieved using [ConnectToManifestFs][connect-manifest-fs] on the
+loader service instead of being read directly from the filesystem. This allows ICD manifests to be
+packaged alongside the ICD shared library. Layer manifests are read from the filesystem like normal.
+
 [loader-service]: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/src/graphics/bin/vulkan_loader/README.md
 [abi]: https://fuchsia.dev/fuchsia-src/concepts/system/abi/system?hl=en
 [connect-device-fs]: https://fuchsia.dev/reference/fidl/fuchsia.vulkan.loader?hl=en#fuchsia.vulkan.loader/Loader.ConnectToDeviceFs
+[connect-manifest-fs]: https://fuchsia.dev/reference/fidl/fuchsia.vulkan.loader?hl=en#fuchsia.vulkan.loader/Loader.ConnectToManifestFs
+[manifests]: ../loader/LoaderAndLayerInterface.md

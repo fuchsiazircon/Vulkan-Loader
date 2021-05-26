@@ -203,6 +203,7 @@ if (is_fuchsia) {
     sources = [
       "fuchsia/dlopen_fuchsia.cc",
       "fuchsia/dlopen_fuchsia.h",
+      "fuchsia/loader_fuchsia.h",
       "fuchsia/loader_service.cc",
       "fuchsia/loader_service.h",
     ]
