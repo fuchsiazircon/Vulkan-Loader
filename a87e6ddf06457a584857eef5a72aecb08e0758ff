@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8c1d75_6c8dda75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-06-01T23:01:18Z",
+      "side": 1,
+      "message": "I think it\u0027d be useful to add some text to the README.md to describe ICD manifests going through the loader service now.\n",
+      "revId": "a87e6ddf06457a584857eef5a72aecb08e0758ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981cde9d_92d63066",
+        "filename": "loader/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-06-01T23:01:18Z",
+      "side": 1,
+      "message": "Maybe assert that dir_fd is \u003c 0 for platforms other than fuchsia?  To make it clear from reading the change that dir_fd is effectively fuchsia specific, even though it doesn\u0027t have to be.",
+      "revId": "a87e6ddf06457a584857eef5a72aecb08e0758ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
