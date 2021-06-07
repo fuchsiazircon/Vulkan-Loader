@@ -86,8 +86,9 @@ void connect_to_vulkan_loader_svc() {
         }
     }
     if (features & fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs) {
-        zx::channel device_fs_server;
-        zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
+        zx::channel manifest_fs_client;
+        zx::channel manifest_fs_server;
+        zx_status_t status = zx::channel::create(0, &manifest_fs_server, &manifest_fs_client);
         if (status != ZX_OK) {
             loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Failed to create channel: %s",
                        zx_status_get_string(status));
@@ -96,13 +97,13 @@ void connect_to_vulkan_loader_svc() {
 
         // Wait for idle so clients will be sure that any existing ICDs will be completely available.
         auto result = client.ConnectToManifestFs(fuchsia_vulkan_loader::wire::ConnectToManifestOptions::kWaitForIdle,
-                                                 std::move(device_fs_server));
+                                                 std::move(manifest_fs_server));
         if (!result.ok()) {
             loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
-                       "connect_to_vulkan_loader_svc: Failed to connect to device fs: %s", result.status_string());
+                       "connect_to_vulkan_loader_svc: Failed to connect to manifest fs: %s", result.status_string());
             return;
         }
-        status = fdio_fd_create(device_fs_client.release(), &manifest_fs_fd);
+        status = fdio_fd_create(manifest_fs_client.release(), &manifest_fs_fd);
         if (status != ZX_OK) {
             loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
                        "connect_to_vulkan_loader_svc: Failed to create manifest fs fd: %s", zx_status_get_string(status));
