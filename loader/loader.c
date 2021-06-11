@@ -2855,12 +2855,17 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
     }
 
     char cur_path[MAX_STRING_SIZE];
+#if defined(__Fuchsia__)
+    // Fuchsia doesn't support getting the executable path.
+    memset(cur_path, 0, sizeof(cur_path));
+#else
     char *ret = loader_platform_executable_path(cur_path, sizeof(cur_path));
     if (ret == NULL) {
         loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
                    "RemoveAllNonValidOverrideLayers: Failed to get executable path and name");
         return;
     }
+#endif
 
     // Find out if there is an override layer with same the app_key_path as the path to the current executable.
     // If more than one is found, remove it and use the first layer
@@ -2871,6 +2876,8 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
         struct loader_layer_properties *props = &instance_layers->list[i];
         if (strcmp(props->info.layerName, VK_OVERRIDE_LAYER_NAME) == 0) {
             if (props->num_app_key_paths > 0) {  // not the global layer
+                                                 // cur_path is unset on Fuchsia, so app_key_path is not supported.
+#if !defined(__Fuchsia__)
                 for (uint32_t j = 0; j < props->num_app_key_paths; j++) {
                     if (strcmp(props->app_key_paths[j], cur_path) == 0) {
                         if (!found_active_override_layer) {
@@ -2891,6 +2898,7 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
                     loaderRemoveLayerInList(inst, instance_layers, i);
                     i--;
                 }
+#endif
             } else {
                 if (global_layer_index == -1) {
                     global_layer_index = i;
