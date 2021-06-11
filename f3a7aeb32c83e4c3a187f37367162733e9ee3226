@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c00ea1_26081ac9",
+        "filename": "loader/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-06-11T18:41:13Z",
+      "side": 1,
+      "message": "Would it be cleaner to do the memset inside our loader_platform_executable_path and return non-NULL?\nIf you prefer this way for clarity, can we remove loader_platform_executable_path from vk_loader_platform.h?",
+      "revId": "f3a7aeb32c83e4c3a187f37367162733e9ee3226",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507433fc_eb36fb82",
+        "filename": "loader/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-06-11T18:41:13Z",
+      "side": 1,
+      "message": "If there are multiple non-global override layers, on Fuchsia we will keep them all?\nThe loader warns against having multiple (line 2886).\nWould it be better for us to keep the first one (assume \"any path matches\"); or maybe keep none (no path matches)?",
+      "revId": "f3a7aeb32c83e4c3a187f37367162733e9ee3226",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
