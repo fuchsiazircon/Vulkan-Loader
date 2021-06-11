@@ -2871,6 +2871,8 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
         struct loader_layer_properties *props = &instance_layers->list[i];
         if (strcmp(props->info.layerName, VK_OVERRIDE_LAYER_NAME) == 0) {
             if (props->num_app_key_paths > 0) {  // not the global layer
+                                                 // cur_path is unset on Fuchsia, so app_key_path is not supported.
+#if !defined(__Fuchsia__)
                 for (uint32_t j = 0; j < props->num_app_key_paths; j++) {
                     if (strcmp(props->app_key_paths[j], cur_path) == 0) {
                         if (!found_active_override_layer) {
@@ -2886,6 +2888,7 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
                         }
                     }
                 }
+#endif
                 if (!found_active_override_layer) {
                     // Remove non-global override layers that don't have an app_key that matches cur_path
                     loaderRemoveLayerInList(inst, instance_layers, i);
