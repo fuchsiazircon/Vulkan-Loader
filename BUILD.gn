@@ -188,6 +188,10 @@ if (!is_android) {
       #configs += ["//build/config/fuchsia:static_cpp_standard_library"]
       libcxx_linkage = "static"
     }
+    # Create libvulkan.so.1 on Linux instead of libvulkan.so
+    if (is_linux && vulkan_loader_shared) {
+      output_extension = "so.1"
+    }
   }
 }
 
