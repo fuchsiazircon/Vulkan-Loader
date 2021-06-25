@@ -686,8 +686,6 @@ Vulkan-Loader repository, and run:
 
 Fuchsia uses the project's GN build system to integrate with the Fuchsia platform build.
 
-<<<<<<< HEAD
-=======
 ## Building on QNX
 
 QNX is using its own build system. The proper build environment must be set
@@ -697,7 +695,6 @@ the shell/batch script provided with QNX installation.
 Then change working directory to the "build-qnx" in this project and type "make".
 It will build the ICD loader for all CPU targets supported by QNX.
 
->>>>>>> 64cc17099c41622646e81d5b46cc537e47361f28
 ### SDK Symbols
 
 The Vulkan Loader is a component of the Fuchsia SDK, so it must explicitly declare its exported symbols in
