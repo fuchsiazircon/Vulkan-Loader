@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48142a16_56c38a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-06-28T14:44:40Z",
+      "side": 1,
+      "message": "Was there a confirmation that the original change, which this one reverted, was causing the integration build problem ?  In other words, is there any reason not to re-land the original change in its original form ? ",
+      "revId": "b83495439007fe5184d2f6538b68ee46141ad6ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
