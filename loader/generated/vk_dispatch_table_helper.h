@@ -245,6 +245,27 @@ static VKAPI_ATTR VkResult VKAPI_CALL StubImportSemaphoreZirconHandleFUCHSIA(VkD
 static VKAPI_ATTR VkResult VKAPI_CALL StubGetSemaphoreZirconHandleFUCHSIA(VkDevice device, const VkSemaphoreGetZirconHandleInfoFUCHSIA* pGetZirconHandleInfo, zx_handle_t* pZirconHandle) { return VK_SUCCESS; };
 #endif // VK_USE_PLATFORM_FUCHSIA
 #ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubCreateBufferCollectionFUCHSIAX(VkDevice device, const VkBufferCollectionCreateInfoFUCHSIAX* pImportInfo, const VkAllocationCallbacks* pAllocator, VkBufferCollectionFUCHSIAX* pCollection) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubSetBufferCollectionConstraintsFUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, const VkImageCreateInfo* pImageInfo) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubSetBufferCollectionImageConstraintsFUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, const VkImageConstraintsInfoFUCHSIAX* pImageConstraintsInfo) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubSetBufferCollectionBufferConstraintsFUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, const VkBufferConstraintsInfoFUCHSIAX* pBufferConstraintsInfo) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR void VKAPI_CALL StubDestroyBufferCollectionFUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, const VkAllocationCallbacks* pAllocator) {  };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubGetBufferCollectionPropertiesFUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, VkBufferCollectionPropertiesFUCHSIAX* pProperties) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+static VKAPI_ATTR VkResult VKAPI_CALL StubGetBufferCollectionProperties2FUCHSIAX(VkDevice device, VkBufferCollectionFUCHSIAX collection, VkBufferCollectionProperties2FUCHSIAX* pProperties) { return VK_SUCCESS; };
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
 static VKAPI_ATTR VkResult VKAPI_CALL StubCreateBufferCollectionFUCHSIA(VkDevice device, const VkBufferCollectionCreateInfoFUCHSIA* pImportInfo, const VkAllocationCallbacks* pAllocator, VkBufferCollectionFUCHSIA* pCollection) { return VK_SUCCESS; };
 #endif // VK_USE_PLATFORM_FUCHSIA
 #ifdef VK_USE_PLATFORM_FUCHSIA
@@ -849,6 +870,34 @@ static inline void layer_init_device_dispatch_table(VkDevice device, VkLayerDisp
 #ifdef VK_USE_PLATFORM_FUCHSIA
     table->GetSemaphoreZirconHandleFUCHSIA = (PFN_vkGetSemaphoreZirconHandleFUCHSIA) gpa(device, "vkGetSemaphoreZirconHandleFUCHSIA");
     if (table->GetSemaphoreZirconHandleFUCHSIA == nullptr) { table->GetSemaphoreZirconHandleFUCHSIA = (PFN_vkGetSemaphoreZirconHandleFUCHSIA)StubGetSemaphoreZirconHandleFUCHSIA; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->CreateBufferCollectionFUCHSIAX = (PFN_vkCreateBufferCollectionFUCHSIAX) gpa(device, "vkCreateBufferCollectionFUCHSIAX");
+    if (table->CreateBufferCollectionFUCHSIAX == nullptr) { table->CreateBufferCollectionFUCHSIAX = (PFN_vkCreateBufferCollectionFUCHSIAX)StubCreateBufferCollectionFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->SetBufferCollectionConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionConstraintsFUCHSIAX) gpa(device, "vkSetBufferCollectionConstraintsFUCHSIAX");
+    if (table->SetBufferCollectionConstraintsFUCHSIAX == nullptr) { table->SetBufferCollectionConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionConstraintsFUCHSIAX)StubSetBufferCollectionConstraintsFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->SetBufferCollectionImageConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX) gpa(device, "vkSetBufferCollectionImageConstraintsFUCHSIAX");
+    if (table->SetBufferCollectionImageConstraintsFUCHSIAX == nullptr) { table->SetBufferCollectionImageConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX)StubSetBufferCollectionImageConstraintsFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->SetBufferCollectionBufferConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX) gpa(device, "vkSetBufferCollectionBufferConstraintsFUCHSIAX");
+    if (table->SetBufferCollectionBufferConstraintsFUCHSIAX == nullptr) { table->SetBufferCollectionBufferConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX)StubSetBufferCollectionBufferConstraintsFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->DestroyBufferCollectionFUCHSIAX = (PFN_vkDestroyBufferCollectionFUCHSIAX) gpa(device, "vkDestroyBufferCollectionFUCHSIAX");
+    if (table->DestroyBufferCollectionFUCHSIAX == nullptr) { table->DestroyBufferCollectionFUCHSIAX = (PFN_vkDestroyBufferCollectionFUCHSIAX)StubDestroyBufferCollectionFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->GetBufferCollectionPropertiesFUCHSIAX = (PFN_vkGetBufferCollectionPropertiesFUCHSIAX) gpa(device, "vkGetBufferCollectionPropertiesFUCHSIAX");
+    if (table->GetBufferCollectionPropertiesFUCHSIAX == nullptr) { table->GetBufferCollectionPropertiesFUCHSIAX = (PFN_vkGetBufferCollectionPropertiesFUCHSIAX)StubGetBufferCollectionPropertiesFUCHSIAX; }
+#endif // VK_USE_PLATFORM_FUCHSIA
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    table->GetBufferCollectionProperties2FUCHSIAX = (PFN_vkGetBufferCollectionProperties2FUCHSIAX) gpa(device, "vkGetBufferCollectionProperties2FUCHSIAX");
+    if (table->GetBufferCollectionProperties2FUCHSIAX == nullptr) { table->GetBufferCollectionProperties2FUCHSIAX = (PFN_vkGetBufferCollectionProperties2FUCHSIAX)StubGetBufferCollectionProperties2FUCHSIAX; }
 #endif // VK_USE_PLATFORM_FUCHSIA
 #ifdef VK_USE_PLATFORM_FUCHSIA
     table->CreateBufferCollectionFUCHSIA = (PFN_vkCreateBufferCollectionFUCHSIA) gpa(device, "vkCreateBufferCollectionFUCHSIA");
