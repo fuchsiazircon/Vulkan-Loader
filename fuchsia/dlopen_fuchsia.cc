@@ -26,6 +26,7 @@
 #include <threads.h>
 #include <zircon/dlfcn.h>
 #include <zircon/syscalls.h>
+#include <fuchsia/io/llcpp/fidl.h>
 
 #include "loader_service.h"
 
@@ -33,39 +34,67 @@ static char g_error[128] = {};
 
 const char *dlerror_fuchsia(void) { return g_error; }
 
-void *dlopen_fuchsia(const char *name, int mode, bool driver) {
-    // First try to just dlopen() from our own namespace. This will succeed for
-    // any layers that are packaged with the application, but will fail for
-    // client drivers loaded from the system.
-    void *result;
-    if (!driver) {
-        result = dlopen(name, mode);
-        if (result != NULL) return result;
-    }
+namespace fio = fuchsia_io;
 
-    // If we couldn't find the library in our own namespace, connect to the
-    // loader service to request this library.
+// Some VMOs may be loaded from directories outside the package which the shared library loader service doesn't
+// have access to. They can only be loaded by opening the file and using dlopen_vmo.
+static void *dlopen_using_vmo(const char *name, int mode) {
+    int fd;
+    zx_status_t status = fdio_open_fd(name, fio::wire::kOpenRightReadable | fio::wire::kOpenRightExecutable, &fd);
+    if (status != ZX_OK) {
+        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't open fd, %d\n", status);
+        return nullptr;
+    }
+    zx::vmo vmo;
+    status = fdio_get_vmo_exec(fd, vmo.reset_and_get_address());
+    close(fd);
+    if (status != ZX_OK) {
+        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't get vmo exec: %d\n", status);
+        return nullptr;
+    }
+    void *result = dlopen_vmo(vmo.get(), mode);
+    if (!result) {
+        snprintf(g_error, sizeof(g_error), "%s", dlerror());
+    }
+    return result;
+}
+
+static void *dlopen_from_vulkan_loader(const char *name, int mode) {
+    // Connect to the vulkan loader service to request this library.
 
     auto &loader_svc = get_vulkan_loader_service();
     if (!loader_svc.client_end()) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
-        return NULL;
+        return nullptr;
     }
 
     auto get_result = loader_svc.Get(fidl::StringView::FromExternal(name));
     if (!get_result.ok()) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
-        return NULL;
+        return nullptr;
     }
 
     if (!get_result->lib) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
-        return NULL;
+        return nullptr;
     }
 
-    result = dlopen_vmo(get_result->lib.get(), mode);
+    void *result = dlopen_vmo(get_result->lib.get(), mode);
     if (!result) {
         snprintf(g_error, sizeof(g_error), "%s", dlerror());
     }
     return result;
+}
+
+void *dlopen_fuchsia(const char *name, int mode, bool driver) {
+    void *result;
+    if (!driver) {
+        result = dlopen(name, mode);
+        if (result != nullptr) {
+            return result;
+        }
+        return dlopen_using_vmo(name, mode);
+    }
+
+    return dlopen_from_vulkan_loader(name, mode);
 }
