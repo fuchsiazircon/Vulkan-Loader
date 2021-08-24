@@ -26,12 +26,34 @@
 #include <threads.h>
 #include <zircon/dlfcn.h>
 #include <zircon/syscalls.h>
+#include <fuchsia/io/llcpp/fidl.h>
 
 #include "loader_service.h"
 
 static char g_error[128] = {};
 
 const char *dlerror_fuchsia(void) { return g_error; }
+
+namespace fio = fuchsia_io;
+
+// Some VMOs may be loaded from directories outside the package which the loader service doesn't
+// have access to. They can only be loaded by opening the file and using dlopen_vmo.
+static void *dlopen_using_vmo(const char *name, int mode) {
+    int fd;
+    zx_status_t status = fdio_open_fd(name, fio::wire::kOpenRightReadable | fio::wire::kOpenRightExecutable, &fd);
+    if (status != ZX_OK) {
+        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't open fd, %d\n", status);
+        return nullptr;
+    }
+    zx::vmo vmo;
+    status = fdio_get_vmo_exec(fd, vmo.reset_and_get_address());
+    close(fd);
+    if (status != ZX_OK) {
+        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't get vmo exec: %d\n", status);
+        return nullptr;
+    }
+    return dlopen_vmo(vmo.get(), mode);
+}
 
 void *dlopen_fuchsia(const char *name, int mode, bool driver) {
     // First try to just dlopen() from our own namespace. This will succeed for
@@ -40,7 +62,14 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
     void *result;
     if (!driver) {
         result = dlopen(name, mode);
-        if (result != NULL) return result;
+        if (result != NULL) {
+            return result;
+        }
+        result = dlopen_using_vmo(name, mode);
+
+        if (result != NULL) {
+            return result;
+        }
     }
 
     // If we couldn't find the library in our own namespace, connect to the
