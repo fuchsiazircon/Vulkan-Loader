@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3657fe_d067bb13",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-08-30T17:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbcaa9da_cf0daa28",
+      "range": {
+        "startLine": 39,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 88
+      },
+      "revId": "29334ab9784f70b1ecad0df5525e2ac655926df8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dddfc2f6_b4d9243b",
@@ -41,6 +65,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26a3df8_65c90cc4",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-08-30T17:45:49Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve removed the fallback to use the loader service, since that won\u0027t work for non-ICD libraries.",
+      "parentUuid": "dddfc2f6_b4d9243b",
+      "revId": "29334ab9784f70b1ecad0df5525e2ac655926df8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8119a42_a4632a95",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-30T16:29:38Z",
       "side": 1,
       "message": "Let\u0027s use nullptr everywhere since .cc ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "29334ab9784f70b1ecad0df5525e2ac655926df8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f192edef_3e7563cd",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-08-30T17:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8119a42_a4632a95",
       "range": {
         "startLine": 65,
         "startChar": 22,
