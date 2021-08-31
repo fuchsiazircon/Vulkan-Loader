@@ -19,6 +19,7 @@
 #include "dlopen_fuchsia.h"
 
 #include <fcntl.h>
+#include <fidl/fuchsia.io/cpp/wire.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/io.h>
 #include <stdio.h>
@@ -26,7 +27,6 @@
 #include <threads.h>
 #include <zircon/dlfcn.h>
 #include <zircon/syscalls.h>
-#include <fuchsia/io/llcpp/fidl.h>
 
 #include "loader_service.h"
 

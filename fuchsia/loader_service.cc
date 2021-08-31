@@ -19,8 +19,8 @@
 #include "loader_service.h"
 
 #include <fcntl.h>
-#include <fuchsia/io/llcpp/fidl.h>
-#include <fuchsia/vulkan/loader/llcpp/fidl.h>
+#include <fidl/fuchsia.io/cpp/wire.h>
+#include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
