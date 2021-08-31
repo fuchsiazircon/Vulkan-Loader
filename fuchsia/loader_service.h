@@ -19,7 +19,7 @@
 #ifndef LOADER_SERVICE_H
 #define LOADER_SERVICE_H
 
-#include <fuchsia/vulkan/loader/llcpp/fidl.h>
+#include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
 #include <zircon/types.h>
 
 #include "loader_fuchsia.h"
