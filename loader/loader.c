@@ -1235,44 +1235,49 @@ static bool loaderFindLayerNameInBlacklist(const struct loader_instance *inst, c
     return false;
 }
 
-// Remove all layer properties entries from the list
-void loaderDeleteLayerListAndProperties(const struct loader_instance *inst, struct loader_layer_list *layer_list) {
-    uint32_t i, j, k;
+static void loaderFreeLayerProperties(const struct loader_instance *inst, struct loader_layer_properties *props) {
     struct loader_device_extension_list *dev_ext_list;
     struct loader_dev_ext_props *ext_props;
+    uint32_t j, k;
+    if (NULL != props->blacklist_layer_names) {
+        loader_instance_heap_free(inst, props->blacklist_layer_names);
+        props->blacklist_layer_names = NULL;
+    }
+    if (NULL != props->component_layer_names) {
+        loader_instance_heap_free(inst, props->component_layer_names);
+        props->component_layer_names = NULL;
+    }
+    if (NULL != props->override_paths) {
+        loader_instance_heap_free(inst, props->override_paths);
+        props->override_paths = NULL;
+    }
+    if (NULL != props->app_key_paths) {
+        loader_instance_heap_free(inst, props->app_key_paths);
+        props->app_key_paths = NULL;
+    }
+    loader_destroy_generic_list(inst, (struct loader_generic_list *)&props->instance_extension_list);
+    dev_ext_list = &props->device_extension_list;
+    if (dev_ext_list->capacity > 0 && NULL != dev_ext_list->list) {
+        for (j = 0; j < dev_ext_list->count; j++) {
+            ext_props = &dev_ext_list->list[j];
+            if (ext_props->entrypoint_count > 0) {
+                for (k = 0; k < ext_props->entrypoint_count; k++) {
+                    loader_instance_heap_free(inst, ext_props->entrypoints[k]);
+                }
+                loader_instance_heap_free(inst, ext_props->entrypoints);
+            }
+        }
+    }
+    loader_destroy_generic_list(inst, (struct loader_generic_list *)dev_ext_list);
+}
+
+// Remove all layer properties entries from the list
+void loaderDeleteLayerListAndProperties(const struct loader_instance *inst, struct loader_layer_list *layer_list) {
+    uint32_t i;
     if (!layer_list) return;
 
     for (i = 0; i < layer_list->count; i++) {
-        if (NULL != layer_list->list[i].blacklist_layer_names) {
-            loader_instance_heap_free(inst, layer_list->list[i].blacklist_layer_names);
-            layer_list->list[i].blacklist_layer_names = NULL;
-        }
-        if (NULL != layer_list->list[i].component_layer_names) {
-            loader_instance_heap_free(inst, layer_list->list[i].component_layer_names);
-            layer_list->list[i].component_layer_names = NULL;
-        }
-        if (NULL != layer_list->list[i].override_paths) {
-            loader_instance_heap_free(inst, layer_list->list[i].override_paths);
-            layer_list->list[i].override_paths = NULL;
-        }
-        if (NULL != layer_list->list[i].app_key_paths) {
-            loader_instance_heap_free(inst, layer_list->list[i].app_key_paths);
-            layer_list->list[i].app_key_paths = NULL;
-        }
-        loader_destroy_generic_list(inst, (struct loader_generic_list *)&layer_list->list[i].instance_extension_list);
-        dev_ext_list = &layer_list->list[i].device_extension_list;
-        if (dev_ext_list->capacity > 0 && NULL != dev_ext_list->list) {
-            for (j = 0; j < dev_ext_list->count; j++) {
-                ext_props = &dev_ext_list->list[j];
-                if (ext_props->entrypoint_count > 0) {
-                    for (k = 0; k < ext_props->entrypoint_count; k++) {
-                        loader_instance_heap_free(inst, ext_props->entrypoints[k]);
-                    }
-                    loader_instance_heap_free(inst, ext_props->entrypoints);
-                }
-            }
-        }
-        loader_destroy_generic_list(inst, (struct loader_generic_list *)dev_ext_list);
+        loaderFreeLayerProperties(inst, &layer_list->list[i]);
     }
     layer_list->count = 0;
 
@@ -2823,14 +2828,7 @@ static void VerifyAllMetaLayers(struct loader_instance *inst, struct loader_laye
                            "Removing meta-layer %s from instance layer list since it appears invalid.", prop->info.layerName);
             }
 
-            // Delete the component layers
-            loader_instance_heap_free(inst, prop->component_layer_names);
-            if (prop->blacklist_layer_names != NULL) {
-                loader_instance_heap_free(inst, prop->blacklist_layer_names);
-            }
-            if (prop->override_paths != NULL) {
-                loader_instance_heap_free(inst, prop->override_paths);
-            }
+            loaderFreeLayerProperties(inst, prop);
 
             // Remove the current invalid meta-layer from the layer list.  Use memmove since we are
             // overlapping the source and destination addresses.
