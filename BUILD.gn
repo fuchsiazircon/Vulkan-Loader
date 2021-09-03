@@ -44,6 +44,7 @@ config("vulkan_internal_config") {
       "-Wno-unreachable-code",
       "-Wno-unused-function",
       "-Wno-unused-variable",
+      "-Wno-write-strings",
     ]
   }
   if (is_fuchsia) {
