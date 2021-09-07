@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afebfd0_3f8e94a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-09-07T19:57:26Z",
+      "side": 1,
+      "message": "It would be good to upstream this fix too.",
+      "revId": "2d72f4efb960aa2ec00e63ccc8d5ed1d0b9fb4eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
