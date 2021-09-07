@@ -16,6 +16,24 @@
       "message": "It would be good to upstream this fix too.",
       "revId": "2d72f4efb960aa2ec00e63ccc8d5ed1d0b9fb4eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ae3e6a_a9298b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-09-07T20:11:57Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve filed https://github.com/KhronosGroup/Vulkan-Loader/issues/671 . I\u0027ll make a pull request with this patch if no one else expresses interest soon.",
+      "parentUuid": "5afebfd0_3f8e94a5",
+      "revId": "2d72f4efb960aa2ec00e63ccc8d5ed1d0b9fb4eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
