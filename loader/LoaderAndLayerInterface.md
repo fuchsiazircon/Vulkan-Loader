@@ -170,7 +170,7 @@ You query Vulkan Instance functions using `vkGetInstanceProcAddr`.
 `vkGetInstanceProcAddr` can be used to query either device or instance entry
 points in addition to all core entry points.  The returned function pointer is
 valid for this Instance and any object created under this Instance (including
-all `VkDevice` objects).  
+all `VkDevice` objects).
 
 Similarly, an Instance extension is a set of Vulkan Instance functions extending
 the Vulkan language.  These will be discussed in more detail later.
@@ -754,7 +754,7 @@ extensions when an application calls `vkEnumerateInstanceExtensionProperties`.
 Additionally, this behavior will cause the loader to throw an error during
 `vkCreateInstance` if you still attempt to use one of these extensions.  The intent is
 to protect applications so that they don't inadvertently use functionality
-which could lead to a crash.  
+which could lead to a crash.
 
 On the other hand, if you know you can safely use the extension, you may disable
 the filtering by defining the environment variable `VK_LOADER_DISABLE_INST_EXT_FILTER`
@@ -922,30 +922,39 @@ information on this.
 On Linux, the Vulkan loader will scan the files in the following Linux
 directories:
 
-    /usr/local/etc/vulkan/explicit_layer.d
-    /usr/local/etc/vulkan/implicit_layer.d
-    /usr/local/share/vulkan/explicit_layer.d
-    /usr/local/share/vulkan/implicit_layer.d
-    /etc/vulkan/explicit_layer.d
-    /etc/vulkan/implicit_layer.d
-    /usr/share/vulkan/explicit_layer.d
-    /usr/share/vulkan/implicit_layer.d
-    $HOME/.local/share/vulkan/explicit_layer.d
-    $HOME/.local/share/vulkan/implicit_layer.d
+```
+   $XDG_CONFIG_HOME      (or if not defined $HOME/.config)
+   $XDG_CONFIG_DIRS
+   $SYSCONFDIR           (or if not defined /etc)
+   $EXTRASYSCONFDIR      (or ir not defined /etc)
+   $XDG_DATA_HOME        (or if not defined $HOME/.local/share)
+   $XDG_DATA_DIRS
+```
 
-Of course, there are some things you have to know about the above folders:
- 1. The "/usr/local/*" directories can be configured to be other directories at
-build time.
- 2. $HOME is the current home directory of the application's user id; this path
-will be ignored for suid programs.
- 3. The "/usr/local/etc/vulkan/\*\_layer.d" and
-"/usr/local/share/vulkan/\*\_layer.d" directories are for layers that are
-installed from locally-built sources.
- 4. The "/usr/share/vulkan/\*\_layer.d" directories are for layers that are
-installed from Linux-distribution-provided packages.
-5. The locations in `$HOME` will only be searched if an application does not have
-root access. This is done to ensure that an application with root access does not
-run layers that did not need root access to install.
+The "XDG_..._HOME" default directories can be configured to be other directories
+at build time.
+
+
+To each of these paths will be added two suffixes.
+First, the suffix **/vulkan** is added so the loader will only look for
+information in a "vulkan" sub-folder.
+Second, a suffix for the type of layer being searched for is used.
+This second suffix will be **/explicit_layer.d** when searching for explicit
+layers, and **/implicit_layer.d** when searching for implicit layers.
+Duplicate resulting folders will be ignored.
+
+An example combined search path for explicit layers may look like this:
+
+```
+    /usr/local/etc/vulkan/explicit_layer.d
+    /usr/local/share/vulkan/explicit_layer.d
+    /etc/vulkan/explicit_layer.d
+    /usr/share/vulkan/explicit_layer.d
+    $HOME/.local/share/vulkan/explicit_layer.d
+```
+
+<b>IMPORTANT NOTE!</b> Any path using $HOME is ignored for all suid programs for
+security reasons.
 
 As on Windows, if VK\_LAYER\_PATH is defined, then the
 loader will instead look at the paths defined by that variable instead of using
@@ -958,25 +967,42 @@ information on this.
 
 On macOS, the Vulkan loader will scan the files in the following directories:
 
-    <bundle>/Contents/Resources/vulkan/explicit_layer.d
-    <bundle>/Contents/Resources/vulkan/implicit_layer.d
-    /etc/vulkan/explicit_layer.d
-    /etc/vulkan/implicit_layer.d
-    /usr/local/share/vulkan/explicit_layer.d
-    /usr/local/share/vulkan/implicit_layer.d
-    /usr/share/vulkan/explicit_layer.d
-    /usr/share/vulkan/implicit_layer.d
-    $HOME/.local/share/vulkan/explicit_layer.d
-    $HOME/.local/share/vulkan/implicit_layer.d
+```
+   <bundle>/Contents/Resources
+   $XDG_CONFIG_HOME      (or if not defined $HOME/.config)
+   $XDG_CONFIG_DIRS
+   $SYSCONFDIR           (or if not defined /etc)
+   $EXTRASYSCONFDIR      (or ir not defined /etc)
+   $XDG_DATA_HOME        (or if not defined $HOME/.local/share)
+   $XDG_DATA_DIRS
+```
 
-1. &lt;bundle&gt; is the directory containing a bundled application.  It is scanned first.
-2. The "/usr/local/\*" directories can be configured to be other directories at
-build time.
-3. $HOME is the current home directory of the application's user id; this path
-will be ignored for suid programs.
-4. The locations in `$HOME` will only be searched if an application does not have
-root access. This is done to ensure that an application with root access does not
-run layers that did not need root access to install.
+**bundle**; is the directory containing a bundled application.
+It is scanned first.
+
+The "XDG_..._HOME" default directories can be configured to be other directories
+at build time.
+
+To each of these paths will be added two suffixes.
+First, the suffix **/vulkan** is added so the loader will only look for
+information in a "vulkan" sub-folder.
+Second, a suffix for the type of layer being searched for is used.
+This second suffix will be **/explicit_layer.d** when searching for explicit
+layers, and **/implicit_layer.d** when searching for implicit layers.
+Duplicate resulting folders will be ignored.
+
+An example combined search path for implicit layers may look like this:
+
+```
+    <bundle>/Contents/Resources/vulkan/implicit_layer.d
+    /etc/vulkan/implicit_layer.d
+    /usr/local/share/vulkan/implicit_layer.d
+    /usr/share/vulkan/implicit_layer.d
+    $HOME/.local/share/vulkan/implicit_layer.d
+```
+
+<b>IMPORTANT NOTE!</b> Any path using $HOME is ignored for all suid programs for
+security reasons.
 
 As on Windows, if VK\_LAYER\_PATH is defined, then the
 loader will instead look at the paths defined by that variable instead of using
@@ -1547,6 +1573,7 @@ In order to intercept the pre-instance functions, several conditions must be met
 The functions that may be intercepted in this way are:
 * `vkEnumerateInstanceExtensionProperties`
 * `vkEnumerateInstanceLayerProperties`
+* `vkEnumerateInstanceVersion`
 
 Pre-instance functions work differently from all other layer intercept functions.
 Other intercept functions have a function prototype identical to that of the function they are intercepting.
@@ -1867,8 +1894,20 @@ Here's an example of a meta-layer manifest file:
 
 ##### Layer Manifest File Version History
 
-The current highest supported Layer Manifest file format supported is 1.1.2.
+The current highest supported Layer Manifest file format supported is 1.2.0.
 Information about each version is detailed in the following sub-sections:
+
+###### Layer Manifest File Version 1.2.0
+
+The ability to define the layer settings as defined by the [layer manifest schema](https://github.com/LunarG/VulkanTools/blob/master/vkconfig_core/layers/layers_schema.json).
+
+The ability to briefly document the layer thanks to the fields:
+ * "introduction": Presentation of the purpose of the layer in a paragraph.
+ * "url": A link the the layer home page.
+ * "platforms": The list of supported platforms of the layer
+ * "status": The life cycle of the layer: Alpha, Beta, Stable, or Deprecated
+
+These changes were made to enable third-party layers to expose their features within [Vulkan Configurator](https://github.com/LunarG/VulkanTools/blob/master/vkconfig/README.md) or other tools.
 
 ###### Layer Manifest File Version 1.1.2
 
@@ -2105,9 +2144,9 @@ locations of JSON manifest files. These keys are located in device keys
 created during driver installation and contain configuration information
 for base settings, including OpenGL and Direct3D ICD location.
 
-The Device Adapter and Software Component key paths should be obtained through the PnP
-Configuration Manager API. The `000X` key will be a numbered key, where each
-device is assigned a different number.
+The Device Adapter and Software Component key paths will be obtained by first enumerating DXGI adapters.
+Should that fail it will use the PnP Configuration Manager API. The `000X` key will be a numbered key,
+where each device is assigned a different number.
 
 ```
    HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Class\{Adapter GUID}\000X\VulkanDriverName
@@ -2179,6 +2218,27 @@ In order to find installed ICDs, the Vulkan loader will scan the files
 in the following Linux directories:
 
 ```
+   $XDG_CONFIG_HOME      (or if not defined $HOME/.config)
+   $XDG_CONFIG_DIRS
+   $SYSCONFDIR           (or if not defined /etc)
+   $EXTRASYSCONFDIR      (or ir not defined /etc)
+   $XDG_DATA_HOME        (or if not defined $HOME/.local/share)
+   $XDG_DATA_DIRS
+```
+
+The "XDG_..._HOME" default directories can be configured to be other directories
+at build time.
+
+To each of these paths will be added a suffix to narrow down the search and
+prevent attempted loading of invalid content.
+First, the string "/vulkan" is appended so the loader will only look for
+information in a **/vulkan** sub-folder.
+Second, the string **/icd.d** is appended to indicate the loader is specifically
+looking for only ICDs.
+
+An example combined search path for ICDs may look like this:
+
+```
     /usr/local/etc/vulkan/icd.d
     /usr/local/share/vulkan/icd.d
     /etc/vulkan/icd.d
@@ -2186,18 +2246,8 @@ in the following Linux directories:
     $HOME/.local/share/vulkan/icd.d
 ```
 
-The "/usr/local/*" directories can be configured to be other directories at
-build time.
-
-The typical usage of the directories is indicated in the table below.
-
-| Location  |  Details |
-|-------------------|------------------------|
-| $HOME/.local/share/vulkan/icd.d | $HOME is the current home directory of the application's user id; this path will be ignored for suid programs |
-| "/usr/local/etc/vulkan/icd.d" | Directory for locally built ICDs |
-| "/usr/local/share/vulkan/icd.d" | Directory for locally built ICDs |
-| "/etc/vulkan/icd.d" | Location of ICDs installed from non-Linux-distribution-provided packages |
-| "/usr/share/vulkan/icd.d" | Location of ICDs installed from Linux-distribution-provided packages |
+<b>IMPORTANT NOTE!</b> Any path using $HOME is ignored for all suid programs for
+security reasons.
 
 The Vulkan loader will open each manifest file found to obtain the name or
 pathname of an ICD shared library (".so") file.
@@ -2211,15 +2261,17 @@ In order to find installed ICDs, the Vulkan loader will scan the files
 in the following directories:
 
 ```
-    <bundle>/Contents/Resources/vulkan/icd.d
-    /etc/vulkan/icd.d
-    /usr/local/share/vulkan/icd.d
-    /usr/share/vulkan/icd.d
-    $HOME/.local/share/vulkan/icd.d
+   <bundle>/Contents/Resources
+   $XDG_CONFIG_HOME      (or if not defined $HOME/.config)
+   $XDG_CONFIG_DIRS
+   $SYSCONFDIR           (or if not defined /etc)
+   $EXTRASYSCONFDIR      (or ir not defined /etc)
+   $XDG_DATA_HOME        (or if not defined $HOME/.local/share)
+   $XDG_DATA_DIRS
 ```
 
-The "/usr/local/*" directories can be configured to be other directories at
-build time.
+The "XDG_..._HOME" default directories can be configured to be other directories
+at build time.
 
 The typical usage of the directories is indicated in the table below.
 
@@ -2242,7 +2294,7 @@ details.
 If you are seeing issues which may be related to the ICD, a possible option to debug is to enable the
 `LD_BIND_NOW` environment variable.  This forces every dynamic library's symbols to be fully resolved on load.  If
 there is a problem with an ICD missing symbols on your system, this will expose it and cause the Vulkan loader
-to fail on loading the ICD.  It is recommended that you enable `LD_BIND_NOW` along with `VK_LOADER_DEBUG=warn`
+to fail on loading the ICD.  It is recommended that you enable `LD_BIND_NOW` along with `VK_LOADER_DEBUG=error,warn,implem`
 to expose any issues.
 
 #### Using Pre-Production ICDs on Windows, Linux and macOS
@@ -2806,7 +2858,7 @@ of discovery.
 | VK_INSTANCE_LAYERS                | Force the loader to add the given layers to the list of Enabled layers normally passed into `vkCreateInstance`.  These layers are added first, and the loader will remove any duplicate layers that appear in both this list as well as that passed into `ppEnabledLayerNames`. | `export VK_INSTANCE_LAYERS=<layer_a>:<layer_b>`<br/><br/>`set VK_INSTANCE_LAYERS=<layer_a>;<layer_b>` |
 | VK_LAYER_PATH                     | Override the loader's standard Layer library search folders and use the provided delimited folders to search for layer Manifest files. | `export VK_LAYER_PATH=<path_a>:<path_b>`<br/><br/>`set VK_LAYER_PATH=<path_a>;<path_b>` |
 | VK_LOADER_DISABLE_INST_EXT_FILTER | Disable the filtering out of instance extensions that the loader doesn't know about.  This will allow applications to enable instance extensions exposed by ICDs but that the loader has no support for.  **NOTE:** This may cause the loader or application to crash. |  `export VK_LOADER_DISABLE_INST_EXT_FILTER=1`<br/><br/>`set VK_LOADER_DISABLE_INST_EXT_FILTER=1` |
-| VK_LOADER_DEBUG                   | Enable loader debug messages.  Options are:<br/>- error (only errors)<br/>- warn (warnings and errors)<br/>- info (info, warning, and errors)<br/> - debug (debug + all before) <br/> -all (report out all messages) | `export VK_LOADER_DEBUG=all`<br/><br/>`set VK_LOADER_DEBUG=warn` |
+| VK_LOADER_DEBUG                   | Enable loader debug messages.  It is a comma-delimited list of options.  Options are:<br/>- error (enable error messages)<br/>- warn (enable warning messages)<br/>- info (enable info messages)<br/> - debug (enable debug messages) <br/>  - layer (enable layer messages) <br/>  - implem (enable implementation/ICD messages) <br/> - all (report out all messages) | `export VK_LOADER_DEBUG=all`<br/><br/>`set VK_LOADER_DEBUG=error,warn` |
 
 ## Glossary of Terms
 
