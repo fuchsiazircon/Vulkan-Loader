@@ -51,6 +51,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <libgen.h>
+#include <stdio.h>
+#include <unistd.h>
 
 // VK Library Filenames, Paths, etc.:
 #define PATH_SEPARATOR ':'
@@ -122,8 +124,14 @@ static inline char *loader_platform_executable_path(char *buffer, size_t size) {
     buffer[ret] = '\0';
     return buffer;
 }
-#elif defined(__Fuchsia__)
-static inline char *loader_platform_executable_path(char *buffer, size_t size) { return NULL; }
+#elif defined(__Fuchsia__)  // defined(__APPLE__)
+static inline char *loader_platform_executable_path(char *buffer, size_t size) {
+    if (size < 1)
+        return NULL;
+    // Fuchsia doesn't support getting the executable path. The blank path should match no layers.
+    buffer[0] = '\0';
+    return buffer;
+}
 #elif defined(__QNXNTO__)
 
 #define SYSCONFDIR "/etc"

@@ -34,6 +34,7 @@
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
+#include <fcntl.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,6 +80,10 @@
 
 typedef HRESULT (APIENTRY *PFN_CreateDXGIFactory1)(REFIID riid, void **ppFactory);
 static PFN_CreateDXGIFactory1 fpCreateDXGIFactory1;
+#endif
+
+#if defined(__Fuchsia__)
+#include "loader_fuchsia.h"
 #endif
 
 // This is a CMake generated file with #defines for any functions/includes
@@ -1230,44 +1235,49 @@ static bool loaderFindLayerNameInBlacklist(const struct loader_instance *inst, c
     return false;
 }
 
-// Remove all layer properties entries from the list
-void loaderDeleteLayerListAndProperties(const struct loader_instance *inst, struct loader_layer_list *layer_list) {
-    uint32_t i, j, k;
+static void loaderFreeLayerProperties(const struct loader_instance *inst, struct loader_layer_properties *props) {
     struct loader_device_extension_list *dev_ext_list;
     struct loader_dev_ext_props *ext_props;
+    uint32_t j, k;
+    if (NULL != props->blacklist_layer_names) {
+        loader_instance_heap_free(inst, props->blacklist_layer_names);
+        props->blacklist_layer_names = NULL;
+    }
+    if (NULL != props->component_layer_names) {
+        loader_instance_heap_free(inst, props->component_layer_names);
+        props->component_layer_names = NULL;
+    }
+    if (NULL != props->override_paths) {
+        loader_instance_heap_free(inst, props->override_paths);
+        props->override_paths = NULL;
+    }
+    if (NULL != props->app_key_paths) {
+        loader_instance_heap_free(inst, props->app_key_paths);
+        props->app_key_paths = NULL;
+    }
+    loader_destroy_generic_list(inst, (struct loader_generic_list *)&props->instance_extension_list);
+    dev_ext_list = &props->device_extension_list;
+    if (dev_ext_list->capacity > 0 && NULL != dev_ext_list->list) {
+        for (j = 0; j < dev_ext_list->count; j++) {
+            ext_props = &dev_ext_list->list[j];
+            if (ext_props->entrypoint_count > 0) {
+                for (k = 0; k < ext_props->entrypoint_count; k++) {
+                    loader_instance_heap_free(inst, ext_props->entrypoints[k]);
+                }
+                loader_instance_heap_free(inst, ext_props->entrypoints);
+            }
+        }
+    }
+    loader_destroy_generic_list(inst, (struct loader_generic_list *)dev_ext_list);
+}
+
+// Remove all layer properties entries from the list
+void loaderDeleteLayerListAndProperties(const struct loader_instance *inst, struct loader_layer_list *layer_list) {
+    uint32_t i;
     if (!layer_list) return;
 
     for (i = 0; i < layer_list->count; i++) {
-        if (NULL != layer_list->list[i].blacklist_layer_names) {
-            loader_instance_heap_free(inst, layer_list->list[i].blacklist_layer_names);
-            layer_list->list[i].blacklist_layer_names = NULL;
-        }
-        if (NULL != layer_list->list[i].component_layer_names) {
-            loader_instance_heap_free(inst, layer_list->list[i].component_layer_names);
-            layer_list->list[i].component_layer_names = NULL;
-        }
-        if (NULL != layer_list->list[i].override_paths) {
-            loader_instance_heap_free(inst, layer_list->list[i].override_paths);
-            layer_list->list[i].override_paths = NULL;
-        }
-        if (NULL != layer_list->list[i].app_key_paths) {
-            loader_instance_heap_free(inst, layer_list->list[i].app_key_paths);
-            layer_list->list[i].app_key_paths = NULL;
-        }
-        loader_destroy_generic_list(inst, (struct loader_generic_list *)&layer_list->list[i].instance_extension_list);
-        dev_ext_list = &layer_list->list[i].device_extension_list;
-        if (dev_ext_list->capacity > 0 && NULL != dev_ext_list->list) {
-            for (j = 0; j < dev_ext_list->count; j++) {
-                ext_props = &dev_ext_list->list[j];
-                if (ext_props->entrypoint_count > 0) {
-                    for (k = 0; k < ext_props->entrypoint_count; k++) {
-                        loader_instance_heap_free(inst, ext_props->entrypoints[k]);
-                    }
-                    loader_instance_heap_free(inst, ext_props->entrypoints);
-                }
-            }
-        }
-        loader_destroy_generic_list(inst, (struct loader_generic_list *)dev_ext_list);
+        loaderFreeLayerProperties(inst, &layer_list->list[i]);
     }
     layer_list->count = 0;
 
@@ -2303,6 +2313,10 @@ static VkResult loader_scanned_icd_add(const struct loader_instance *inst, struc
         goto out;
     }
 
+#if defined(__Fuchsia__)
+    loader_initialize_icd_services(handle);
+#endif
+
     // Get and settle on an ICD interface version
     fp_negotiate_icd_version = loader_platform_get_proc_address(handle, "vk_icdNegotiateLoaderICDInterfaceVersion");
 
@@ -2607,7 +2621,7 @@ static void loader_get_fullpath(const char *file, const char *dirs, size_t out_s
 //
 // @return -  A pointer to a cJSON object representing the JSON parse tree.
 //            This returned buffer should be freed by caller.
-static VkResult loader_get_json(const struct loader_instance *inst, const char *filename, cJSON **json) {
+static VkResult loader_get_json(const struct loader_instance *inst, int dir_fd, const char *filename, cJSON **json) {
     FILE *file = NULL;
     char *json_buf;
     size_t len;
@@ -2621,9 +2635,23 @@ static VkResult loader_get_json(const struct loader_instance *inst, const char *
 
     *json = NULL;
 
-    file = fopen(filename, "rb");
+#if !defined(__Fuchsia__)
+    assert(dir_fd < 0);
+#endif
+
+    if (dir_fd >= 0) {
+        int file_fd = openat(dir_fd, filename, O_RDONLY);
+        if (file_fd < 0) {
+            loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file \"%s\"", filename);
+            res = VK_ERROR_INITIALIZATION_FAILED;
+            goto out;
+        }
+        file = fdopen(file_fd, "rb");
+    } else {
+        file = fopen(filename, "rb");
+    }
     if (!file) {
-        loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file %s", filename);
+        loader_log(inst, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0, "loader_get_json: Failed to open JSON file \"%s\"", filename);
         res = VK_ERROR_INITIALIZATION_FAILED;
         goto out;
     }
@@ -2800,14 +2828,7 @@ static void VerifyAllMetaLayers(struct loader_instance *inst, struct loader_laye
                            "Removing meta-layer %s from instance layer list since it appears invalid.", prop->info.layerName);
             }
 
-            // Delete the component layers
-            loader_instance_heap_free(inst, prop->component_layer_names);
-            if (prop->blacklist_layer_names != NULL) {
-                loader_instance_heap_free(inst, prop->blacklist_layer_names);
-            }
-            if (prop->override_paths != NULL) {
-                loader_instance_heap_free(inst, prop->override_paths);
-            }
+            loaderFreeLayerProperties(inst, prop);
 
             // Remove the current invalid meta-layer from the layer list.  Use memmove since we are
             // overlapping the source and destination addresses.
@@ -2848,6 +2869,8 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
         struct loader_layer_properties *props = &instance_layers->list[i];
         if (strcmp(props->info.layerName, VK_OVERRIDE_LAYER_NAME) == 0) {
             if (props->num_app_key_paths > 0) {  // not the global layer
+                                                 // cur_path is unset on Fuchsia, so app_key_path is not supported.
+#if !defined(__Fuchsia__)
                 for (uint32_t j = 0; j < props->num_app_key_paths; j++) {
                     if (strcmp(props->app_key_paths[j], cur_path) == 0) {
                         if (!found_active_override_layer) {
@@ -2863,6 +2886,7 @@ static void RemoveAllNonValidOverrideLayers(struct loader_instance *inst, struct
                         }
                     }
                 }
+#endif
                 if (!found_active_override_layer) {
                     // Remove non-global override layers that don't have an app_key that matches cur_path
                     loaderRemoveLayerInList(inst, instance_layers, i);
@@ -3812,7 +3836,7 @@ out:
     return vk_result;
 }
 
-static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *search_path, bool is_directory_list,
+static VkResult AddDataFilesInPath(const struct loader_instance *inst, int dir_fd, char *search_path, bool is_directory_list,
                                    struct loader_data_files *out_files, bool use_first_found_manifest) {
     VkResult vk_result = VK_SUCCESS;
     DIR *dir_stream = NULL;
@@ -3824,6 +3848,9 @@ static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *sea
 #ifndef _WIN32
     char temp_path[2048];
 #endif
+#if !defined(__Fuchsia__)
+    assert(dir_fd < 0);
+#endif
 
     // Now, parse the paths
     next_file = search_path;
@@ -3834,7 +3861,12 @@ static VkResult AddDataFilesInPath(const struct loader_instance *inst, char *sea
 
         // Get the next name in the list and verify it's valid
         if (is_directory_list) {
-            dir_stream = opendir(cur_file);
+            if (dir_fd >= 0) {
+                int new_dir_fd = openat(dir_fd, cur_file, O_DIRECTORY);
+                dir_stream = fdopendir(new_dir_fd);
+            } else {
+                dir_stream = opendir(cur_file);
+            }
             if (NULL == dir_stream) {
                 continue;
             }
@@ -3923,6 +3955,16 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
 #ifndef _WIN32
     bool xdgconfig_alloc = true;
     bool xdgdata_alloc = true;
+#endif
+    int dir_fd = -1;
+
+#if defined(__Fuchsia__)
+    if (data_file_type == LOADER_DATA_FILE_MANIFEST_ICD) {
+        dir_fd = get_manifest_fs_fd();
+        if (dir_fd >= 0) {
+            path_override = ".";
+        }
+    }
 #endif
 
 #ifndef _WIN32
@@ -4120,7 +4162,7 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
     }
 
     // Now, parse the paths and add any manifest files found in them.
-    vk_result = AddDataFilesInPath(inst, search_path, is_directory_list, out_files, use_first_found_manifest);
+    vk_result = AddDataFilesInPath(inst, dir_fd, search_path, is_directory_list, out_files, use_first_found_manifest);
 
     if (NULL != override_path) {
         *override_active = true;
@@ -4488,8 +4530,12 @@ VkResult loader_icd_scan(const struct loader_instance *inst, struct loader_icd_t
         if (file_str == NULL) {
             continue;
         }
+        int dir_fd = -1;
+#if defined(__Fuchsia__)
+        dir_fd = get_manifest_fs_fd();
+#endif
 
-        VkResult temp_res = loader_get_json(inst, file_str, &json);
+        VkResult temp_res = loader_get_json(inst, dir_fd, file_str, &json);
         if (NULL == json || temp_res != VK_SUCCESS) {
             if (NULL != json) {
                 cJSON_Delete(json);
@@ -4734,7 +4780,7 @@ void loaderScanForLayers(struct loader_instance *inst, struct loader_layer_list 
             }
 
             // Parse file into JSON struct
-            VkResult res = loader_get_json(inst, file_str, &json);
+            VkResult res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {
@@ -4798,7 +4844,7 @@ void loaderScanForLayers(struct loader_instance *inst, struct loader_layer_list 
             }
 
             // Parse file into JSON struct
-            VkResult res = loader_get_json(inst, file_str, &json);
+            VkResult res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {
@@ -4875,7 +4921,7 @@ void loaderScanForImplicitLayers(struct loader_instance *inst, struct loader_lay
         }
 
         // parse file into JSON struct
-        res = loader_get_json(inst, file_str, &json);
+        res = loader_get_json(inst, -1, file_str, &json);
         if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
             goto out;
         } else if (VK_SUCCESS != res || NULL == json) {
@@ -4944,7 +4990,7 @@ void loaderScanForImplicitLayers(struct loader_instance *inst, struct loader_lay
             }
 
             // parse file into JSON struct
-            res = loader_get_json(inst, file_str, &json);
+            res = loader_get_json(inst, -1, file_str, &json);
             if (VK_ERROR_OUT_OF_HOST_MEMORY == res) {
                 goto out;
             } else if (VK_SUCCESS != res || NULL == json) {
@@ -7086,7 +7132,6 @@ struct LoaderSortedPhysicalDevice {
 VkResult ReadSortedPhysicalDevices(struct loader_instance *inst, struct LoaderSortedPhysicalDevice **sorted_devices, uint32_t* sorted_count)
 {
     VkResult res = VK_SUCCESS;
-
 #if defined(_WIN32)
     uint32_t sorted_alloc = 0;
     struct loader_icd_term *icd_term = NULL;

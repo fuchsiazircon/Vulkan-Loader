@@ -16,6 +16,8 @@
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_loader.gni")
 
+deps = []
+
 if (is_fuchsia) {
   import("//build/cpp/sdk_shared_library.gni")
   import("//build/sdk/sdk_documentation.gni")
@@ -37,10 +39,12 @@ config("vulkan_internal_config") {
     cflags = [
       "-Wno-conversion",
       "-Wno-extra-semi",
+      "-Wno-implicit-fallthrough",
       "-Wno-sign-compare",
       "-Wno-unreachable-code",
       "-Wno-unused-function",
       "-Wno-unused-variable",
+      "-Wno-write-strings",
     ]
   }
   if (is_fuchsia) {
@@ -76,7 +80,10 @@ config("vulkan_loader_config") {
   }
   if (is_linux) {
     # assume secure_getenv() is available
-    defines += [ "HAVE_SECURE_GETENV" ]
+    defines += [
+      "HAVE_SECURE_GETENV",
+      "_POSIX_C_SOURCE=200809L",
+    ]
   }
 }
 
@@ -149,11 +156,11 @@ if (!is_android) {
     if (is_mac) {
       frameworks = [ "CoreFoundation.framework" ]
     }
-    public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
     if (build_with_chromium) {
       configs -= [ "//build/config/compiler:chromium_code" ]
       configs += [ "//build/config/compiler:no_chromium_code" ]
     }
+    public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
     configs += [ ":vulkan_internal_config" ]
     public_configs = [ ":vulkan_loader_config" ]
     configs -= vulkan_undefine_configs
@@ -166,12 +173,21 @@ if (!is_android) {
       # which can be obtained separately from the loader implementation itself.
       no_headers = true
 
-      deps = [
+      sources += [ "fuchsia/loader_extensions.cc" ]
+
+      deps += [
         ":dlopen_fuchsia",
+        "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_llcpp",
         "//sdk/lib/fdio",
       ]
 
-      runtime_deps = [ "//sdk/lib/fdio:fdio_sdk" ]
+      runtime_deps = [
+        "//sdk/lib/fdio:fdio_sdk",
+        "//zircon/system/ulib/trace-engine:trace-engine_sdk",
+      ]
+
+      #configs += ["//build/config/fuchsia:static_cpp_standard_library"]
+      libcxx_linkage = "static"
     }
 
     # Create libvulkan.so.1 on Linux instead of libvulkan.so
@@ -188,15 +204,21 @@ if (is_fuchsia) {
 
   source_set("dlopen_fuchsia") {
     public_configs = [ ":fuchsia_config" ]
+    configs += [ ":vulkan_loader_config" ]
 
     sources = [
-      "fuchsia/dlopen_fuchsia.c",
+      "fuchsia/dlopen_fuchsia.cc",
       "fuchsia/dlopen_fuchsia.h",
+      "fuchsia/loader_fuchsia.h",
+      "fuchsia/loader_service.cc",
+      "fuchsia/loader_service.h",
     ]
 
     deps = [
-      "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_c_client",
+      "$vulkan_headers_dir:vulkan_headers",
+      "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_llcpp",
       "//sdk/lib/fdio",
+      "//zircon/system/ulib/service:service-llcpp",
     ]
   }
 
@@ -211,4 +233,8 @@ if (is_fuchsia) {
       },
     ]
   }
+}
+
+group("tests") {
+  # TODO(fxbug.dev/13288)
 }
