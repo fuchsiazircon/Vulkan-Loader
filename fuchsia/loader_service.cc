@@ -49,7 +49,7 @@ void connect_to_vulkan_loader_svc() {
         return;
     }
     auto client = fidl::BindSyncClient(std::move(*client_end));
-    auto feature_result = client.GetSupportedFeatures();
+    auto feature_result = client->GetSupportedFeatures();
     fuchsia_vulkan_loader::wire::Features features;
     if (!feature_result.ok()) {
         loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0,
@@ -78,7 +78,7 @@ void connect_to_vulkan_loader_svc() {
             return;
         }
 
-        auto result = client.ConnectToDeviceFs(std::move(device_fs_server));
+        auto result = client->ConnectToDeviceFs(std::move(device_fs_server));
         if (!result.ok()) {
             loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
                        "connect_to_vulkan_loader_svc: Failed to connect to device fs: %s", result.status_string());
@@ -96,8 +96,8 @@ void connect_to_vulkan_loader_svc() {
         }
 
         // Wait for idle so clients will be sure that any existing ICDs will be completely available.
-        auto result = client.ConnectToManifestFs(fuchsia_vulkan_loader::wire::ConnectToManifestOptions::kWaitForIdle,
-                                                 std::move(manifest_fs_server));
+        auto result = client->ConnectToManifestFs(fuchsia_vulkan_loader::wire::ConnectToManifestOptions::kWaitForIdle,
+                                                  std::move(manifest_fs_server));
         if (!result.ok()) {
             loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
                        "connect_to_vulkan_loader_svc: Failed to connect to manifest fs: %s", result.status_string());
