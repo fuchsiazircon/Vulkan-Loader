@@ -68,7 +68,7 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode) {
         return nullptr;
     }
 
-    auto get_result = loader_svc.Get(fidl::StringView::FromExternal(name));
+    auto get_result = loader_svc->Get(fidl::StringView::FromExternal(name));
     if (!get_result.ok()) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
         return nullptr;
