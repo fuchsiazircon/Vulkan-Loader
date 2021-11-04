@@ -41,6 +41,7 @@ config("vulkan_internal_config") {
       "-Wno-extra-semi",
       "-Wno-implicit-fallthrough",
       "-Wno-sign-compare",
+      "-Wno-strict-prototypes",
       "-Wno-unreachable-code",
       "-Wno-unused-function",
       "-Wno-unused-variable",
