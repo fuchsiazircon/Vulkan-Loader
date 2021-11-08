@@ -59,8 +59,11 @@ static void *dlopen_using_vmo(const char *name, int mode) {
     return result;
 }
 
-static void *dlopen_from_vulkan_loader(const char *name, int mode) {
+static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_out) {
     // Connect to the vulkan loader service to request this library.
+    // If loading fails at these early points, the ICD may just not be available
+    // through the loader service, so retry using plain dlopen.
+    *retry_out = true;
 
     auto &loader_svc = get_vulkan_loader_service();
     if (!loader_svc.client_end()) {
@@ -78,6 +81,7 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode) {
         snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
         return nullptr;
     }
+    *retry_out = false;
 
     void *result = dlopen_vmo(get_result->lib.get(), mode);
     if (!result) {
@@ -88,13 +92,16 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode) {
 
 void *dlopen_fuchsia(const char *name, int mode, bool driver) {
     void *result;
-    if (!driver) {
-        result = dlopen(name, mode);
-        if (result != nullptr) {
+    if (driver) {
+        bool retry{};
+        result = dlopen_from_vulkan_loader(name, mode, &retry);
+        if (result || !retry) {
             return result;
         }
-        return dlopen_using_vmo(name, mode);
     }
-
-    return dlopen_from_vulkan_loader(name, mode);
+    result = dlopen(name, mode);
+    if (result != nullptr) {
+        return result;
+    }
+    return dlopen_using_vmo(name, mode);
 }
