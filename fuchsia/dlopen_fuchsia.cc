@@ -22,6 +22,7 @@
 #include <fidl/fuchsia.io/cpp/wire.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/io.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 #include <threads.h>
@@ -30,11 +31,29 @@
 
 #include "loader_service.h"
 
-static char g_error[128] = {};
+static char g_error[256] = {};
 
 const char *dlerror_fuchsia(void) { return g_error; }
 
 namespace fio = fuchsia_io;
+
+static void append_to_error(const char *format, ...) __attribute__((format(printf, 1, 2)));
+
+static void append_to_error(const char *format, ...) {
+    // Size of an individual error message. Multiple can be concatenated.
+    constexpr size_t kErrorSize = 128;
+    char local_error[kErrorSize];
+
+    va_list args;
+    va_start(args, format);
+    vsnprintf(local_error, sizeof(local_error), format, args);
+    va_end(args);
+
+    // Subtract 1 because the NUL-terminator isn't counted.
+    strncat(g_error, local_error, sizeof(g_error) - strlen(g_error) - 1);
+    // Set last byte to 0 in case there wasn't enough room in g_error to fit the entire string.
+    g_error[sizeof(g_error) - 1] = '\0';
+}
 
 // Some VMOs may be loaded from directories outside the package which the shared library loader doesn't
 // have access to. They can only be loaded by opening the file and using dlopen_vmo.
@@ -42,59 +61,70 @@ static void *dlopen_using_vmo(const char *name, int mode) {
     int fd;
     zx_status_t status = fdio_open_fd(name, fio::wire::kOpenRightReadable | fio::wire::kOpenRightExecutable, &fd);
     if (status != ZX_OK) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't open fd, %d\n", status);
+        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't open fd, %d\n", status);
         return nullptr;
     }
     zx::vmo vmo;
     status = fdio_get_vmo_exec(fd, vmo.reset_and_get_address());
     close(fd);
     if (status != ZX_OK) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_using_vmo: couldn't get vmo exec: %d\n", status);
+        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't get vmo exec: %d\n", status);
         return nullptr;
     }
     void *result = dlopen_vmo(vmo.get(), mode);
     if (!result) {
-        snprintf(g_error, sizeof(g_error), "%s", dlerror());
+        append_to_error("%s", dlerror());
     }
     return result;
 }
 
-static void *dlopen_from_vulkan_loader(const char *name, int mode) {
+static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_out) {
     // Connect to the vulkan loader service to request this library.
+    // If loading fails at these early points, the ICD may just not be available
+    // through the loader service, so retry using plain dlopen.
+    *retry_out = true;
 
     auto &loader_svc = get_vulkan_loader_service();
     if (!loader_svc.client_end()) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
+        append_to_error("libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
         return nullptr;
     }
 
     auto get_result = loader_svc->Get(fidl::StringView::FromExternal(name));
     if (!get_result.ok()) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
+        append_to_error("libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
         return nullptr;
     }
 
     if (!get_result->lib) {
-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
+        append_to_error("libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
         return nullptr;
     }
+    // If we've got a valid VMO matching the name then that VMO is expected to work.
+    *retry_out = false;
 
     void *result = dlopen_vmo(get_result->lib.get(), mode);
     if (!result) {
-        snprintf(g_error, sizeof(g_error), "%s", dlerror());
+        append_to_error("%s", dlerror());
     }
     return result;
 }
 
 void *dlopen_fuchsia(const char *name, int mode, bool driver) {
+    // All errors are appended to g_error, so reset it to empty.
+    g_error[0] = '\0';
     void *result;
-    if (!driver) {
-        result = dlopen(name, mode);
-        if (result != nullptr) {
+    if (driver) {
+        // ICDs generally should by loaded from the loader service, so try that first.
+        bool retry{};
+        result = dlopen_from_vulkan_loader(name, mode, &retry);
+        if (result || !retry) {
             return result;
         }
-        return dlopen_using_vmo(name, mode);
     }
-
-    return dlopen_from_vulkan_loader(name, mode);
+    result = dlopen(name, mode);
+    if (result != nullptr) {
+        return result;
+    }
+    return dlopen_using_vmo(name, mode);
 }

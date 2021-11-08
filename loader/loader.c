@@ -3958,15 +3958,6 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
 #endif
     int dir_fd = -1;
 
-#if defined(__Fuchsia__)
-    if (data_file_type == LOADER_DATA_FILE_MANIFEST_ICD) {
-        dir_fd = get_manifest_fs_fd();
-        if (dir_fd >= 0) {
-            path_override = ".";
-        }
-    }
-#endif
-
 #ifndef _WIN32
     // Determine how much space is needed to generate the full search path
     // for the current manifest files.
@@ -4025,6 +4016,15 @@ static VkResult ReadDataFilesInSearchPaths(const struct loader_instance *inst, e
             override_path = override_env;
         }
     }
+
+#if defined(__Fuchsia__)
+    if (!override_path && data_file_type == LOADER_DATA_FILE_MANIFEST_ICD) {
+        dir_fd = get_manifest_fs_fd();
+        if (dir_fd >= 0) {
+            override_path = ".";
+        }
+    }
+#endif
 
     // Add two by default for NULL terminator and one path separator on end (just in case)
     search_path_size = 2;
