@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac95d0f_e5a83964",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-11-09T19:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514f9ce5_aba0bdf5",
+      "revId": "67ff84e55b9b581779e56cf5107fb2bab8a8aec7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187bfd42_b1c42293",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-09T01:57:39Z",
       "side": 1,
       "message": "In the retry case, g_error might get overwritten, for better or worse.  \nWould it make sense to take VK_ICD_FILENAMES into account here to infer the user\u0027s intent?",
+      "revId": "67ff84e55b9b581779e56cf5107fb2bab8a8aec7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a4cced_f6fbbb2b",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-11-09T19:27:24Z",
+      "side": 1,
+      "message": "I\u0027ve modified the code to append to g_error, so we shouldn\u0027t have to worry about overwriting anymore.",
+      "parentUuid": "187bfd42_b1c42293",
       "revId": "67ff84e55b9b581779e56cf5107fb2bab8a8aec7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
