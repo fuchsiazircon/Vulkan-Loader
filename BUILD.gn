@@ -187,7 +187,6 @@ if (!is_android) {
         "//zircon/system/ulib/trace-engine:trace-engine_sdk",
       ]
 
-      #configs += ["//build/config/fuchsia:static_cpp_standard_library"]
       libcxx_linkage = "static"
     }
 
