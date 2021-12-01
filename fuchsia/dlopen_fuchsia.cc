@@ -85,7 +85,7 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
     *retry_out = true;
 
     auto &loader_svc = get_vulkan_loader_service();
-    if (!loader_svc.client_end()) {
+    if (!loader_svc.is_valid()) {
         append_to_error("libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
         return nullptr;
     }

@@ -53,23 +53,21 @@ void connect_to_vulkan_loader_svc() {
     fuchsia_vulkan_loader::wire::Features features;
     if (!feature_result.ok()) {
         loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0,
-                   "connect_to_vulkan_loader_svc: Failed to get supported features, error \"%s\". Retrying.",
+                   "connect_to_vulkan_loader_svc: Failed to get supported features, error \"%s\".",
                    feature_result.error().lossy_description());
-        // If GetSupportedFeatures isn't available the connection will be closed.
-        // If that happens, reconnect and assume a default set of features.
-        auto client_end = service::ConnectAt<fuchsia_vulkan_loader::Loader>(*svc);
-        if (!client_end.is_ok()) {
-            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
-                       "connect_to_vulkan_loader_svc: Failed to reconnect to loader service: %s", client_end.status_string());
-            return;
-        }
-        client = fidl::BindSyncClient(std::move(*client_end));
-        features = fuchsia_vulkan_loader::wire::Features::kGet;
-    } else {
-        features = feature_result->features;
+        return;
+    }
+    features = feature_result->features;
+    constexpr fuchsia_vulkan_loader::wire::Features kMandatoryFeatures =
+        fuchsia_vulkan_loader::wire::Features::kConnectToDeviceFs | fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs |
+        fuchsia_vulkan_loader::wire::Features::kGet;
+    if ((features & kMandatoryFeatures) != kMandatoryFeatures) {
+        loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Missing mandatory feature 0x%x",
+                   kMandatoryFeatures & ~features);
+        return;
     }
     zx::channel device_fs_client;
-    if (features & fuchsia_vulkan_loader::wire::Features::kConnectToDeviceFs) {
+    {
         zx::channel device_fs_server;
         zx_status_t status = zx::channel::create(0, &device_fs_server, &device_fs_client);
         if (status != ZX_OK) {
@@ -85,7 +83,7 @@ void connect_to_vulkan_loader_svc() {
             return;
         }
     }
-    if (features & fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs) {
+    {
         zx::channel manifest_fs_client;
         zx::channel manifest_fs_server;
         zx_status_t status = zx::channel::create(0, &manifest_fs_server, &manifest_fs_client);
