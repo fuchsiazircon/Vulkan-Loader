@@ -16,6 +16,24 @@
       "message": "nit: seems like a long line?",
       "revId": "1e7d3221c0e373f20ce0f57dbc785c340602ed34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0a2e82_ef444d45",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-12-03T17:10:40Z",
+      "side": 1,
+      "message": "The .clang-format file for this repo seems to have a ColumnLimit of 132, so it\u0027s forcing the code to be like this (unless we want to do `// clang-format off`, which seems excessive).",
+      "parentUuid": "19f55a92_8b067390",
+      "revId": "1e7d3221c0e373f20ce0f57dbc785c340602ed34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
