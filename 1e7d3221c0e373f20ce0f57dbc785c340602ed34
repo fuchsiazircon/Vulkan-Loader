@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f55a92_8b067390",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2021-12-03T05:17:11Z",
+      "side": 1,
+      "message": "nit: seems like a long line?",
+      "revId": "1e7d3221c0e373f20ce0f57dbc785c340602ed34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
