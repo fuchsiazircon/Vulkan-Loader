@@ -10,6 +10,7 @@ endef
 ICD_ROOT=$(CURDIR)/../../../..
 
 EXTRA_INCVPATH+=$(ICD_ROOT)/build_qnx
+EXTRA_INCVPATH+=$(ICD_ROOT)/external/Vulkan-Headers/include
 
 EXTRA_SRCVPATH+=$(ICD_ROOT)/loader
 EXTRA_SRCVPATH+=$(ICD_ROOT)/loader/generated
@@ -34,7 +35,7 @@ CCFLAGS += -Wno-stringop-overflow -Wimplicit-fallthrough=0 -fvisibility=hidden
 CCFLAGS += -Wpointer-arith -fPIC
 
 # Enable this if required
-# CCFLAGS += -DVK_ENABLE_BETA_EXTENSIONS
+CCFLAGS += -DVK_ENABLE_BETA_EXTENSIONS
 
 CXXFLAGS += $(CCFLAGS)
 
