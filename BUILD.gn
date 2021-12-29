@@ -18,6 +18,10 @@ import("//build_overrides/vulkan_loader.gni")
 
 deps = []
 
+declare_args() {
+  custom_vulkan_loader_library_name = ""
+}
+
 if (is_fuchsia) {
   import("//build/cpp/sdk_shared_library.gni")
   import("//build/sdk/sdk_documentation.gni")
@@ -34,7 +38,10 @@ if (is_win) {
 }
 
 config("vulkan_internal_config") {
-  defines = [ "VULKAN_NON_CMAKE_BUILD" ]
+  defines = [
+    "VULKAN_NON_CMAKE_BUILD",
+    "VK_ENABLE_BETA_EXTENSIONS",
+  ]
   if (is_clang || !is_win) {
     cflags = [
       "-Wno-conversion",
@@ -46,6 +53,7 @@ config("vulkan_internal_config") {
       "-Wno-unused-function",
       "-Wno-unused-variable",
       "-Wno-write-strings",
+      "-Wno-newline-eof",
     ]
   }
   if (is_fuchsia) {
@@ -100,6 +108,8 @@ if (!is_android) {
   target(library_type, "libvulkan") {
     sources = [
       "loader/adapters.h",
+      "loader/allocation.c",
+      "loader/allocation.h",
       "loader/asm_offset.c",
       "loader/cJSON.c",
       "loader/cJSON.h",
@@ -108,15 +118,22 @@ if (!is_android) {
       "loader/dev_ext_trampoline.c",
       "loader/extension_manual.c",
       "loader/extension_manual.h",
+      "loader/get_environment.c",
+      "loader/get_environment.h",
       "loader/generated/vk_layer_dispatch_table.h",
       "loader/generated/vk_loader_extensions.h",
       "loader/generated/vk_object_types.h",
       "loader/gpa_helper.h",
+      "loader/gpa_helper.c",
+      "loader/loader_common.h",
       "loader/loader.c",
       "loader/loader.h",
+      "loader/log.c",
+      "loader/log.h",
       "loader/murmurhash.c",
       "loader/murmurhash.h",
       "loader/phys_dev_ext.c",
+      "loader/terminator.c",
       "loader/trampoline.c",
       "loader/vk_loader_layer.h",
 
@@ -126,11 +143,29 @@ if (!is_android) {
       "loader/wsi.c",
       "loader/wsi.h",
     ]
+
+    if (custom_vulkan_loader_library_name != "") {
+      output_name = custom_vulkan_loader_library_name
+    } else {
+      if (is_win) {
+        output_name = "vulkan-1"
+      } else {
+        output_name = "vulkan"
+
+        # Create libvulkan.so.1 on Linux instead of libvulkan.so
+        if (is_linux && vulkan_loader_shared) {
+          output_extension = "so.1"
+        }
+      }
+    }
+
     if (is_win) {
-      output_name = "vulkan-1"
       sources += [
         "loader/dirent_on_windows.c",
         "loader/dirent_on_windows.h",
+        "loader/loader_windows.c",
+        "loader/loader_windows.h",
+        "loader/loader.rc",
         "loader/vulkan-1.def",
       ]
       if (!is_clang) {
@@ -167,7 +202,6 @@ if (!is_android) {
     configs -= vulkan_undefine_configs
 
     if (is_fuchsia) {
-      output_name = "vulkan"
       category = "partner"
 
       # The Vulkan loader's interface is defined by standard Khronos vulkan headers
@@ -189,17 +223,19 @@ if (!is_android) {
 
       libcxx_linkage = "static"
     }
-
-    # Create libvulkan.so.1 on Linux instead of libvulkan.so
-    if (is_linux && vulkan_loader_shared) {
-      output_extension = "so.1"
-    }
   }
 }
 
 if (is_fuchsia) {
   config("fuchsia_config") {
     include_dirs = [ "fuchsia" ]
+
+    if (is_clang || !is_win) {
+      cflags = [
+        "-Wno-newline-eof",
+        "-Wno-strict-prototypes",
+      ]
+    }
   }
 
   source_set("dlopen_fuchsia") {
@@ -212,6 +248,7 @@ if (is_fuchsia) {
       "fuchsia/loader_fuchsia.h",
       "fuchsia/loader_service.cc",
       "fuchsia/loader_service.h",
+      "loader/log.h",
     ]
 
     deps = [

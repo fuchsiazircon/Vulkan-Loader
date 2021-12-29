@@ -33,6 +33,7 @@
 #include <zircon/syscalls.h>
 
 #include "loader.h"
+#include "log.h"
 
 static fidl::WireSyncClient<fuchsia_vulkan_loader::Loader> vulkan_loader_svc;
 
