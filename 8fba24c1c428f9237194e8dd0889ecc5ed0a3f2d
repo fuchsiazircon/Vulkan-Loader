@@ -33,6 +33,24 @@
       "message": "I\u0027d recommend using memcpy for this. The compiler should be smart enough to compile it down to a single read from memory on hardware where unaligned access is allowed (which is all of the systems we care about).",
       "revId": "8fba24c1c428f9237194e8dd0889ecc5ed0a3f2d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e9fbad_f91af714",
+        "filename": "loader/murmurhash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2022-01-13T19:44:08Z",
+      "side": 1,
+      "message": "Yeah just tried on both x64 and arm64 -- both could translate memcpy() to a single mov even on -O0.",
+      "parentUuid": "d709135b_0068cc91",
+      "revId": "8fba24c1c428f9237194e8dd0889ecc5ed0a3f2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
