@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc22eda_73dbfc42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-01-13T20:09:55Z",
+      "side": 1,
+      "message": "Also, what functions are you seeing being used that aren\u0027t in the registry? Without commit https://github.com/KhronosGroup/Vulkan-Loader/pull/731/commits/a8b87dbea296e106721ea60b9a6c62a373fd6cb6 those extension functions may behave incorrectly on aarch64?",
+      "revId": "24e8d64bb21dea82c776dbb068e515b28fb69834",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
