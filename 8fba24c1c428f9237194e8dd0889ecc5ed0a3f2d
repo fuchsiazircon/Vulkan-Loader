@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31286eb8_183b5a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2022-01-13T06:07:50Z",
+      "side": 1,
+      "message": "Upstream change see: https://github.com/KhronosGroup/Vulkan-Loader/pull/790",
+      "revId": "8fba24c1c428f9237194e8dd0889ecc5ed0a3f2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
