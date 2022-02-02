@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42adb387_12c38f44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "The use case is an app process that uses Vulkan to talk to different ICDs, like 2 different GPUS, or a GPU and an NPU?  We don\u0027t have this case anywhere today, or do you have a way to test?\n\nIn the current system, the ICDs for different hardware might have the same soname (though that seems unlikely?) and that would be a problem; whereas the new system guarantees unique filenames for each ICD.\n\nIf an app process uses Vulkan to talk to the same ICD (example: Chromium + Skia?), in both systems a single ICD gets loaded.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb943c51_04f34e7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "In the current system, we can\u0027t load an updated version of an ICD because it\u0027ll probably have the same soname; whereas in the new system, the updated ICD will have a unique filename?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8ccb8b_fd0ca458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "Looks good; a few questions below to confirm my understanding.",
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeb8394_3367ba41",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "consider adding attributes to ensure these are only manipulated under lock?",
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea1d168_b7915665",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "prefer a verb, fuchsia_initialize?",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b80ea5c_4512326f",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-02-02T23:48:43Z",
+      "side": 1,
+      "message": "comment: mention why we don\u0027t bother removing from the cache",
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
