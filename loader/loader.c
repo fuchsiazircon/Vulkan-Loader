@@ -1504,6 +1504,10 @@ void loader_initialize(void) {
     windows_initialization();
 #endif
 
+#if defined(__Fuchsia__)
+    fuchsia_initialization();
+#endif
+
     loader_log(NULL, VULKAN_LOADER_INFO_BIT, 0, "Vulkan Loader Version %d.%d.%d", VK_API_VERSION_MAJOR(VK_HEADER_VERSION_COMPLETE),
                VK_API_VERSION_MINOR(VK_HEADER_VERSION_COMPLETE), VK_API_VERSION_PATCH(VK_HEADER_VERSION_COMPLETE));
 
@@ -1519,6 +1523,10 @@ void loader_initialize(void) {
 void loader_release() {
     // Guarantee release of the preloaded ICD libraries. This may have already been called in vkDestroyInstance.
     loader_unload_preloaded_icds();
+
+#if defined(__Fuchsia__)
+    fuchsia_teardown();
+#endif
 
     // release mutexes
     loader_platform_thread_delete_mutex(&loader_lock);
