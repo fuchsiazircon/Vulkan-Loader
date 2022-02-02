@@ -25,4 +25,9 @@ __BEGIN_CDECLS
 // return -1 if the loader doesn't support ConnectToManifestFs.
 int get_manifest_fs_fd(void);
 
+// Called on loader shared library construction.
+void fuchsia_initialize();
+// Called on loader shared library destruction.
+void fuchsia_teardown();
+
 __END_CDECLS
