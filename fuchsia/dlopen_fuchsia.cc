@@ -29,6 +29,10 @@
 #include <zircon/dlfcn.h>
 #include <zircon/syscalls.h>
 
+#include <mutex>
+#include <unordered_set>
+#include <unordered_map>
+
 #include "loader_service.h"
 
 static char g_error[256] = {};
@@ -36,6 +40,14 @@ static char g_error[256] = {};
 const char *dlerror_fuchsia(void) { return g_error; }
 
 namespace fio = fuchsia_io;
+
+std::mutex table_lock;
+
+// Keep a cache of ICD shared libraries to avoid loading the same library
+// multiple times. dlclose doesn't currently do anything on Fuchsia, so we never
+// bother calling it.
+std::unordered_map<std::string, void *> icd_dso_map;
+std::unordered_set<void *> icd_dso_set;
 
 static void append_to_error(const char *format, ...) __attribute__((format(printf, 1, 2)));
 
@@ -84,6 +96,12 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
     // through the loader service, so retry using plain dlopen.
     *retry_out = true;
 
+    std::lock_guard<std::mutex> lock(table_lock);
+    auto it = icd_dso_map.find(name);
+    if (it != icd_dso_map.end()) {
+        return it->second;
+    }
+
     auto &loader_svc = get_vulkan_loader_service();
     if (!loader_svc.is_valid()) {
         append_to_error("libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
@@ -106,6 +124,9 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
     void *result = dlopen_vmo(get_result->lib.get(), mode);
     if (!result) {
         append_to_error("%s", dlerror());
+    } else {
+        icd_dso_map[name] = result;
+        icd_dso_set.insert(result);
     }
     return result;
 }
@@ -127,4 +148,14 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
         return result;
     }
     return dlopen_using_vmo(name, mode);
+}
+
+void dlclose_fuchsia(void *dso) {
+    {
+        std::lock_guard<std::mutex> lock(table_lock);
+        if (icd_dso_set.count(dso)) {
+            return;
+        }
+    }
+    dlclose(dso);
 }

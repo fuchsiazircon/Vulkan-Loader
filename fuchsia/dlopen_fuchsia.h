@@ -25,5 +25,6 @@ __BEGIN_CDECLS
 // If not |driver|, then the request is to load a layer.
 void *dlopen_fuchsia(const char *name, int mode, bool driver);
 const char *dlerror_fuchsia(void);
+void dlclose_fuchsia(void *dso);
 
 __END_CDECLS
