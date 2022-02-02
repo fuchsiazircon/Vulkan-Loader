@@ -255,10 +255,12 @@ static inline loader_platform_dl_handle loader_platform_open_driver(const char *
 static inline loader_platform_dl_handle loader_platform_open_library(const char *libPath) {
     return dlopen_fuchsia(libPath, LOADER_DLOPEN_MODE, false);
 }
+static inline void loader_platform_close_library(loader_platform_dl_handle library) { dlclose_fuchsia(library); }
 #else
 static inline loader_platform_dl_handle loader_platform_open_library(const char *libPath) {
     return dlopen(libPath, LOADER_DLOPEN_MODE);
 }
+static inline void loader_platform_close_library(loader_platform_dl_handle library) { dlclose(library); }
 #endif
 
 static inline const char *loader_platform_open_library_error(const char *libPath) {
@@ -268,7 +270,6 @@ static inline const char *loader_platform_open_library_error(const char *libPath
     return dlerror();
 #endif
 }
-static inline void loader_platform_close_library(loader_platform_dl_handle library) { dlclose(library); }
 static inline void *loader_platform_get_proc_address(loader_platform_dl_handle library, const char *name) {
     assert(library);
     assert(name);
