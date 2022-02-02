@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc8569f_08f757fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2022-02-02T20:02:47Z",
+      "side": 1,
+      "message": "Could this break anything that is currently using and depending on the path being /config rather than /config/data ?",
+      "revId": "8f808e20038c6b1d9af4793b8c0eafab728f8eb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
