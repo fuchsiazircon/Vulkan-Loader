@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8325a69f_517a1d00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-02-03T18:08:54Z",
+      "side": 1,
+      "message": "This case doesn\u0027t happen today, but I\u0027m looking into how to test it using a src/graphics/tests/libvulkan test. Luckily the new Vulkan Loader only loads one copy of the Mali ICD, even if there are multiple on the system which are targeted to different GPU hardware versions. Otherwise this could happen pretty often on systems if the Mali ICD had a single soname.\n\nCurrently we have to be careful about unique sonames for ICDs, but in the future vendors could choose non-unique names for their ICDs like libvulkan_vendor.so.\n\nAs long as Chromium and skia use a single copy of libvulkan.so (which they do and should continue to do) they\u0027ll load a single copy of the ICD.",
+      "parentUuid": "42adb387_12c38f44",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb943c51_04f34e7b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-02T23:48:43Z",
       "side": 1,
       "message": "In the current system, we can\u0027t load an updated version of an ICD because it\u0027ll probably have the same soname; whereas in the new system, the updated ICD will have a unique filename?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9439036_830eb455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-02-03T18:08:54Z",
+      "side": 1,
+      "message": "That\u0027s right. Currently the Vulkan Loader doesn\u0027t support reloading ICDs, but when and if it does it\u0027ll assign a new index and filename to the new version of the ICD.",
+      "parentUuid": "cb943c51_04f34e7b",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c36d8cc_ed501f2e",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-02-03T18:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feeb8394_3367ba41",
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea1d168_b7915665",
@@ -104,6 +170,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1570bc_731436f4",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-02-03T18:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea1d168_b7915665",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b80ea5c_4512326f",
@@ -117,6 +207,24 @@
       "writtenOn": "2022-02-02T23:48:43Z",
       "side": 1,
       "message": "comment: mention why we don\u0027t bother removing from the cache",
+      "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc94930_45d4ef49",
+        "filename": "fuchsia/dlopen_fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-02-03T18:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b80ea5c_4512326f",
       "revId": "d441673a1e92793be109f6d6f80f2c4b58d2ecfc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
