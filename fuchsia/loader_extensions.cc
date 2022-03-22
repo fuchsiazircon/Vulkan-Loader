@@ -16,9 +16,9 @@
  *
  */
 
+#include <fidl/fuchsia.io/cpp/wire.h>
 #include <lib/fdio/directory.h>
 #include <limits.h>
-#include <zircon/device/vfs.h>
 
 #include "loader.h"
 #include "loader_service.h"
@@ -42,18 +42,18 @@ VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char *
         size_t prefix_size = strlen(kGpuDevicePrefix);
         size_t name_size = strlen(pName);
         if (prefix_size == name_size) {
-            status = fdio_open_at(device_fs, ".", ZX_FS_RIGHT_READABLE, handle);
+            status = fdio_open_at(device_fs, ".", fuchsia_io::wire::kOpenRightReadable, handle);
         } else {
             const char *new_name = pName + prefix_size;
             if (new_name[0] != '/') {
                 // Name must be "/loader-gpu-devices/", or that's a bug.
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
-            status = fdio_open_at(device_fs, new_name, ZX_FS_RIGHT_READABLE, handle);
+            status = fdio_open_at(device_fs, new_name, fuchsia_io::wire::kOpenRightReadable, handle);
         }
     } else {
         // fdio_service_connect specifies READ+WRITE, which fails for read-only files
-        status = fdio_open(pName, ZX_FS_RIGHT_READABLE, handle);
+        status = fdio_open(pName, fuchsia_io::wire::kOpenRightReadable, handle);
     }
 
     if (status == ZX_OK) {
