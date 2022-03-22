@@ -118,16 +118,16 @@ if (!is_android) {
       "loader/dev_ext_trampoline.c",
       "loader/extension_manual.c",
       "loader/extension_manual.h",
-      "loader/get_environment.c",
-      "loader/get_environment.h",
       "loader/generated/vk_layer_dispatch_table.h",
       "loader/generated/vk_loader_extensions.h",
       "loader/generated/vk_object_types.h",
-      "loader/gpa_helper.h",
+      "loader/get_environment.c",
+      "loader/get_environment.h",
       "loader/gpa_helper.c",
-      "loader/loader_common.h",
+      "loader/gpa_helper.h",
       "loader/loader.c",
       "loader/loader.h",
+      "loader/loader_common.h",
       "loader/log.c",
       "loader/log.h",
       "loader/murmurhash.c",
@@ -163,9 +163,9 @@ if (!is_android) {
       sources += [
         "loader/dirent_on_windows.c",
         "loader/dirent_on_windows.h",
+        "loader/loader.rc",
         "loader/loader_windows.c",
         "loader/loader_windows.h",
-        "loader/loader.rc",
         "loader/vulkan-1.def",
       ]
       if (!is_clang) {
@@ -212,6 +212,7 @@ if (!is_android) {
 
       deps += [
         ":dlopen_fuchsia",
+        "//sdk/fidl/fuchsia.io:fuchsia.io_llcpp",
         "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_llcpp",
         "//sdk/lib/fdio",
       ]
