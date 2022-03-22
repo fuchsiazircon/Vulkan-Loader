@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25262317_25e063f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-03-22T22:34:47Z",
+      "side": 1,
+      "message": "Looks good - you can fire this off to GI with make-integration-patch to get CQ coverage if you\u0027d like.",
+      "revId": "4091c72959330842e216462beb693bf08a4be884",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
