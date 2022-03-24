@@ -42,18 +42,18 @@ VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char *
         size_t prefix_size = strlen(kGpuDevicePrefix);
         size_t name_size = strlen(pName);
         if (prefix_size == name_size) {
-            status = fdio_open_at(device_fs, ".", fuchsia_io::wire::kOpenRightReadable, handle);
+            status = fdio_open_at(device_fs, ".", static_cast<uint32_t>(fuchsia_io::wire::kOpenRightReadable), handle);
         } else {
             const char *new_name = pName + prefix_size;
             if (new_name[0] != '/') {
                 // Name must be "/loader-gpu-devices/", or that's a bug.
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
-            status = fdio_open_at(device_fs, new_name, fuchsia_io::wire::kOpenRightReadable, handle);
+            status = fdio_open_at(device_fs, new_name, static_cast<uint32_t>(fuchsia_io::wire::kOpenRightReadable), handle);
         }
     } else {
         // fdio_service_connect specifies READ+WRITE, which fails for read-only files
-        status = fdio_open(pName, fuchsia_io::wire::kOpenRightReadable, handle);
+        status = fdio_open(pName, static_cast<uint32_t>(fuchsia_io::wire::kOpenRightReadable), handle);
     }
 
     if (status == ZX_OK) {
