@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbb721f_ec041b9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-04-12T22:00:46Z",
+      "side": 1,
+      "message": "Use public URLs.",
+      "revId": "7b8a3d1aa4ba00196b4b57eb351c7d2aa50b8708",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e28b0a_e30fec50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-04-12T22:00:46Z",
+      "side": 1,
+      "message": "Add Bug: tag.",
+      "revId": "7b8a3d1aa4ba00196b4b57eb351c7d2aa50b8708",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db81eca_a59a7f47",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-04-12T22:00:46Z",
+      "side": 1,
+      "message": "Use TODO(fxbug.dev/NNN) in preference to a username.",
+      "revId": "7b8a3d1aa4ba00196b4b57eb351c7d2aa50b8708",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
