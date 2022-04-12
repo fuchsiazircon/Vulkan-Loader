@@ -204,6 +204,9 @@ if (!is_android) {
     if (is_fuchsia) {
       category = "partner"
 
+      # TODO(abrachet): Remove this once fxr/646766 lands.
+      do_abi_check = false
+
       symbols_api = "vulkan.ifs"
 
       # The Vulkan loader's interface is defined by standard Khronos vulkan headers
