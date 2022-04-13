@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c1d6c8_a3c62332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62144
+      },
+      "writtenOn": "2022-04-13T15:32:23Z",
+      "side": 1,
+      "message": "I\u0027ll wait till fxrev.dev/668418 has landed before pushing this. Even though it doesn\u0027t matter much because I still need to roll Vulkan-Loader in a separate change.",
+      "revId": "d6e0fb561539cc28a39e31c0d41d771b6e4b266c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
