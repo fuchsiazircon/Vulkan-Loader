@@ -58,7 +58,7 @@ void connect_to_vulkan_loader_svc() {
                    feature_result.error().lossy_description());
         return;
     }
-    features = feature_result->features;
+    features = feature_result.value_NEW().features;
     constexpr fuchsia_vulkan_loader::wire::Features kMandatoryFeatures =
         fuchsia_vulkan_loader::wire::Features::kConnectToDeviceFs | fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs |
         fuchsia_vulkan_loader::wire::Features::kGet;

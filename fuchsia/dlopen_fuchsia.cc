@@ -123,14 +123,14 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
         return nullptr;
     }
 
-    if (!get_result->lib) {
+    if (!get_result.value_NEW().lib) {
         append_to_error("libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
         return nullptr;
     }
     // If we've got a valid VMO matching the name then that VMO is expected to work.
     *retry_out = false;
 
-    void *result = dlopen_vmo(get_result->lib.get(), mode);
+    void *result = dlopen_vmo(get_result.value_NEW().lib.get(), mode);
     if (!result) {
         append_to_error("%s", dlerror());
     } else {
