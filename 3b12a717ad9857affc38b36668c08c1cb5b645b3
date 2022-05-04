@@ -16,6 +16,24 @@
       "message": "Same qn: this method does not seem to be using the error syntax. Do we need to change _all_ WireResult types to  value_NEW() ? Restricting the scope to just  WireResult  types with the error syntax could reduce churn quite a bit.\n\nSee https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/fidl/fuchsia.vulkan.loader/loader.fidl;l\u003d55?q\u003dGetSupportedFeatures%20f:fidl\u0026sq\u003d\u0026ss\u003dfuchsia%2Ffuchsia",
       "revId": "3b12a717ad9857affc38b36668c08c1cb5b645b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcd6b9e_a4698de4",
+        "filename": "fuchsia/loader_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2022-05-04T20:15:47Z",
+      "side": 1,
+      "message": "Reply here: https://fuchsia-review.googlesource.com/c/third_party/openssh-portable/+/675863/1/fuchsia/fuchsia-pty.cc#42.",
+      "parentUuid": "eadb31f6_c7cdac34",
+      "revId": "3b12a717ad9857affc38b36668c08c1cb5b645b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
