@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abda4b2_474df29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T20:35:55Z",
+      "side": 1,
+      "message": "Feel free to land if you intend to introduce a migration state where \"-\u003e\" is absent",
+      "revId": "3b12a717ad9857affc38b36668c08c1cb5b645b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eadb31f6_c7cdac34",
