@@ -189,6 +189,9 @@ if (!is_android) {
       }
       libs = [ "Cfgmgr32.lib" ]
     }
+    if (is_linux) {
+      libs = [ "dl" ]
+    }
     if (is_mac) {
       frameworks = [ "CoreFoundation.framework" ]
     }
