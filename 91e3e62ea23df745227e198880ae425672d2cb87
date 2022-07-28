@@ -16,6 +16,24 @@
       "message": "FYI, this repo also doesn\u0027t have a roller. You can find an example roll at integration commit 00d66d4de854ce8f5e246ef1f1213900dfdb857d",
       "revId": "91e3e62ea23df745227e198880ae425672d2cb87",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d0586f_5f1298b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-07-28T21:45:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "586aae94_d62934ef",
+      "revId": "91e3e62ea23df745227e198880ae425672d2cb87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
