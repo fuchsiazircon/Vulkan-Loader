@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecde85e_f29f854f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-07-28T23:50:32Z",
+      "side": 1,
+      "message": "Last CL needed in Vulkan-Loader. Will roll things when this lands.",
+      "revId": "497325d6a90045e118c02b363b42902b7f117db9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
