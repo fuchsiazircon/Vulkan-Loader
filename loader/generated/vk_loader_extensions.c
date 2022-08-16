@@ -927,29 +927,6 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     table->GetBufferCollectionPropertiesFUCHSIA = (PFN_vkGetBufferCollectionPropertiesFUCHSIA)gdpa(dev, "vkGetBufferCollectionPropertiesFUCHSIA");
 #endif // VK_USE_PLATFORM_FUCHSIA
 
-    // ---- VK_FUCHSIA_buffer_collection_x extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->CreateBufferCollectionFUCHSIAX = (PFN_vkCreateBufferCollectionFUCHSIAX)gdpa(dev, "vkCreateBufferCollectionFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->SetBufferCollectionConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionConstraintsFUCHSIAX)gdpa(dev, "vkSetBufferCollectionConstraintsFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->SetBufferCollectionImageConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX)gdpa(dev, "vkSetBufferCollectionImageConstraintsFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->SetBufferCollectionBufferConstraintsFUCHSIAX = (PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX)gdpa(dev, "vkSetBufferCollectionBufferConstraintsFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->DestroyBufferCollectionFUCHSIAX = (PFN_vkDestroyBufferCollectionFUCHSIAX)gdpa(dev, "vkDestroyBufferCollectionFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->GetBufferCollectionPropertiesFUCHSIAX = (PFN_vkGetBufferCollectionPropertiesFUCHSIAX)gdpa(dev, "vkGetBufferCollectionPropertiesFUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->GetBufferCollectionProperties2FUCHSIAX = (PFN_vkGetBufferCollectionProperties2FUCHSIAX)gdpa(dev, "vkGetBufferCollectionProperties2FUCHSIAX");
-#endif // VK_USE_PLATFORM_FUCHSIA
-
     // ---- VK_HUAWEI_subpass_shading extension commands
     table->GetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = (PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI)gdpa(dev, "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI");
     table->CmdSubpassShadingHUAWEI = (PFN_vkCmdSubpassShadingHUAWEI)gdpa(dev, "vkCmdSubpassShadingHUAWEI");
@@ -1850,29 +1827,6 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
 #endif // VK_USE_PLATFORM_FUCHSIA
 #ifdef VK_USE_PLATFORM_FUCHSIA
     if (!strcmp(name, "GetBufferCollectionPropertiesFUCHSIA")) return (void *)table->GetBufferCollectionPropertiesFUCHSIA;
-#endif // VK_USE_PLATFORM_FUCHSIA
-
-    // ---- VK_FUCHSIA_buffer_collection_x extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "CreateBufferCollectionFUCHSIAX")) return (void *)table->CreateBufferCollectionFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "SetBufferCollectionConstraintsFUCHSIAX")) return (void *)table->SetBufferCollectionConstraintsFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "SetBufferCollectionImageConstraintsFUCHSIAX")) return (void *)table->SetBufferCollectionImageConstraintsFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "SetBufferCollectionBufferConstraintsFUCHSIAX")) return (void *)table->SetBufferCollectionBufferConstraintsFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "DestroyBufferCollectionFUCHSIAX")) return (void *)table->DestroyBufferCollectionFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "GetBufferCollectionPropertiesFUCHSIAX")) return (void *)table->GetBufferCollectionPropertiesFUCHSIAX;
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "GetBufferCollectionProperties2FUCHSIAX")) return (void *)table->GetBufferCollectionProperties2FUCHSIAX;
 #endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_HUAWEI_subpass_shading extension commands
@@ -4777,80 +4731,6 @@ VKAPI_ATTR VkResult VKAPI_CALL GetBufferCollectionPropertiesFUCHSIA(
 
 #endif // VK_USE_PLATFORM_FUCHSIA
 
-// ---- VK_FUCHSIA_buffer_collection_x extension trampoline/terminators
-
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL CreateBufferCollectionFUCHSIAX(
-    VkDevice                                    device,
-    const VkBufferCollectionCreateInfoFUCHSIAX* pImportInfo,
-    const VkAllocationCallbacks*                pAllocator,
-    VkBufferCollectionFUCHSIAX*                 pCollection) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->CreateBufferCollectionFUCHSIAX(device, pImportInfo, pAllocator, pCollection);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL SetBufferCollectionConstraintsFUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    const VkImageCreateInfo*                    pImageInfo) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->SetBufferCollectionConstraintsFUCHSIAX(device, collection, pImageInfo);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL SetBufferCollectionImageConstraintsFUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    const VkImageConstraintsInfoFUCHSIAX*       pImageConstraintsInfo) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->SetBufferCollectionImageConstraintsFUCHSIAX(device, collection, pImageConstraintsInfo);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL SetBufferCollectionBufferConstraintsFUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    const VkBufferConstraintsInfoFUCHSIAX*      pBufferConstraintsInfo) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->SetBufferCollectionBufferConstraintsFUCHSIAX(device, collection, pBufferConstraintsInfo);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR void VKAPI_CALL DestroyBufferCollectionFUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    const VkAllocationCallbacks*                pAllocator) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    disp->DestroyBufferCollectionFUCHSIAX(device, collection, pAllocator);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL GetBufferCollectionPropertiesFUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    VkBufferCollectionPropertiesFUCHSIAX*       pProperties) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->GetBufferCollectionPropertiesFUCHSIAX(device, collection, pProperties);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL GetBufferCollectionProperties2FUCHSIAX(
-    VkDevice                                    device,
-    VkBufferCollectionFUCHSIAX                  collection,
-    VkBufferCollectionProperties2FUCHSIAX*      pProperties) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->GetBufferCollectionProperties2FUCHSIAX(device, collection, pProperties);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-
 // ---- VK_HUAWEI_subpass_shading extension trampoline/terminators
 
 VKAPI_ATTR VkResult VKAPI_CALL GetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(
@@ -6475,50 +6355,6 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
 #ifdef VK_USE_PLATFORM_FUCHSIA
     if (!strcmp("vkGetBufferCollectionPropertiesFUCHSIA", name)) {
         *addr = (void *)GetBufferCollectionPropertiesFUCHSIA;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-
-    // ---- VK_FUCHSIA_buffer_collection_x extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkCreateBufferCollectionFUCHSIAX", name)) {
-        *addr = (void *)CreateBufferCollectionFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkSetBufferCollectionConstraintsFUCHSIAX", name)) {
-        *addr = (void *)SetBufferCollectionConstraintsFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkSetBufferCollectionImageConstraintsFUCHSIAX", name)) {
-        *addr = (void *)SetBufferCollectionImageConstraintsFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkSetBufferCollectionBufferConstraintsFUCHSIAX", name)) {
-        *addr = (void *)SetBufferCollectionBufferConstraintsFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkDestroyBufferCollectionFUCHSIAX", name)) {
-        *addr = (void *)DestroyBufferCollectionFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkGetBufferCollectionPropertiesFUCHSIAX", name)) {
-        *addr = (void *)GetBufferCollectionPropertiesFUCHSIAX;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkGetBufferCollectionProperties2FUCHSIAX", name)) {
-        *addr = (void *)GetBufferCollectionProperties2FUCHSIAX;
         return true;
     }
 #endif // VK_USE_PLATFORM_FUCHSIA
