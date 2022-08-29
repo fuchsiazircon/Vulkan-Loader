@@ -889,11 +889,6 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     // ---- VK_EXT_vertex_input_dynamic_state extension commands
     table->CmdSetVertexInputEXT = (PFN_vkCmdSetVertexInputEXT)gdpa(dev, "vkCmdSetVertexInputEXT");
 
-    // ---- VK_FUCHSIA_memory_control extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->ModifyMemoryRangesFUCHSIA = (PFN_vkModifyMemoryRangesFUCHSIA)gdpa(dev, "vkModifyMemoryRangesFUCHSIA");
-#endif // VK_USE_PLATFORM_FUCHSIA
-
     // ---- VK_FUCHSIA_external_memory extension commands
 #ifdef VK_USE_PLATFORM_FUCHSIA
     table->GetMemoryZirconHandleFUCHSIA = (PFN_vkGetMemoryZirconHandleFUCHSIA)gdpa(dev, "vkGetMemoryZirconHandleFUCHSIA");
@@ -953,11 +948,6 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
 
     // ---- VK_EXT_pageable_device_local_memory extension commands
     table->SetDeviceMemoryPriorityEXT = (PFN_vkSetDeviceMemoryPriorityEXT)gdpa(dev, "vkSetDeviceMemoryPriorityEXT");
-
-    // ---- VK_FUCHSIA_compact_image extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    table->TrimCompactImageDeviceMemoryFUCHSIA = (PFN_vkTrimCompactImageDeviceMemoryFUCHSIA)gdpa(dev, "vkTrimCompactImageDeviceMemoryFUCHSIA");
-#endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_KHR_acceleration_structure extension commands
     table->CreateAccelerationStructureKHR = (PFN_vkCreateAccelerationStructureKHR)gdpa(dev, "vkCreateAccelerationStructureKHR");
@@ -1791,11 +1781,6 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
     // ---- VK_EXT_vertex_input_dynamic_state extension commands
     if (!strcmp(name, "CmdSetVertexInputEXT")) return (void *)table->CmdSetVertexInputEXT;
 
-    // ---- VK_FUCHSIA_memory_control extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "ModifyMemoryRangesFUCHSIA")) return (void *)table->ModifyMemoryRangesFUCHSIA;
-#endif // VK_USE_PLATFORM_FUCHSIA
-
     // ---- VK_FUCHSIA_external_memory extension commands
 #ifdef VK_USE_PLATFORM_FUCHSIA
     if (!strcmp(name, "GetMemoryZirconHandleFUCHSIA")) return (void *)table->GetMemoryZirconHandleFUCHSIA;
@@ -1855,11 +1840,6 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
 
     // ---- VK_EXT_pageable_device_local_memory extension commands
     if (!strcmp(name, "SetDeviceMemoryPriorityEXT")) return (void *)table->SetDeviceMemoryPriorityEXT;
-
-    // ---- VK_FUCHSIA_compact_image extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp(name, "TrimCompactImageDeviceMemoryFUCHSIA")) return (void *)table->TrimCompactImageDeviceMemoryFUCHSIA;
-#endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_KHR_acceleration_structure extension commands
     if (!strcmp(name, "CreateAccelerationStructureKHR")) return (void *)table->CreateAccelerationStructureKHR;
@@ -4616,21 +4596,6 @@ VKAPI_ATTR void VKAPI_CALL CmdSetVertexInputEXT(
 }
 
 
-// ---- VK_FUCHSIA_memory_control extension trampoline/terminators
-
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL ModifyMemoryRangesFUCHSIA(
-    VkDevice                                    device,
-    VkMemoryOpFlagsFUCHSIA                      op,
-    uint32_t                                    memoryRangeCount,
-    const VkMemoryRangeFUCHSIA*                 pMemoryRanges,
-    VkMemoryOpResultFUCHSIA*                    pOpResults) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->ModifyMemoryRangesFUCHSIA(device, op, memoryRangeCount, pMemoryRanges, pOpResults);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
-
 // ---- VK_FUCHSIA_external_memory extension trampoline/terminators
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
@@ -4855,20 +4820,6 @@ VKAPI_ATTR void VKAPI_CALL SetDeviceMemoryPriorityEXT(
     disp->SetDeviceMemoryPriorityEXT(device, memory, priority);
 }
 
-
-// ---- VK_FUCHSIA_compact_image extension trampoline/terminators
-
-#ifdef VK_USE_PLATFORM_FUCHSIA
-VKAPI_ATTR VkResult VKAPI_CALL TrimCompactImageDeviceMemoryFUCHSIA(
-    VkDevice                                    device,
-    VkImage                                     image,
-    VkDeviceMemory                              memory,
-    VkDeviceSize                                memoryOffset) {
-    const VkLayerDispatchTable *disp = loader_get_dispatch(device);
-    return disp->TrimCompactImageDeviceMemoryFUCHSIA(device, image, memory, memoryOffset);
-}
-
-#endif // VK_USE_PLATFORM_FUCHSIA
 
 // ---- VK_KHR_acceleration_structure extension trampoline/terminators
 
@@ -6291,14 +6242,6 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
         return true;
     }
 
-    // ---- VK_FUCHSIA_memory_control extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkModifyMemoryRangesFUCHSIA", name)) {
-        *addr = (void *)ModifyMemoryRangesFUCHSIA;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
-
     // ---- VK_FUCHSIA_external_memory extension commands
 #ifdef VK_USE_PLATFORM_FUCHSIA
     if (!strcmp("vkGetMemoryZirconHandleFUCHSIA", name)) {
@@ -6424,14 +6367,6 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
         *addr = (void *)SetDeviceMemoryPriorityEXT;
         return true;
     }
-
-    // ---- VK_FUCHSIA_compact_image extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    if (!strcmp("vkTrimCompactImageDeviceMemoryFUCHSIA", name)) {
-        *addr = (void *)TrimCompactImageDeviceMemoryFUCHSIA;
-        return true;
-    }
-#endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_KHR_acceleration_structure extension commands
     if (!strcmp("vkCreateAccelerationStructureKHR", name)) {
