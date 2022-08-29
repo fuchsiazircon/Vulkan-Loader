@@ -829,11 +829,6 @@ typedef struct VkLayerDispatchTable_ {
     // ---- VK_EXT_vertex_input_dynamic_state extension commands
     PFN_vkCmdSetVertexInputEXT CmdSetVertexInputEXT;
 
-    // ---- VK_FUCHSIA_memory_control extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    PFN_vkModifyMemoryRangesFUCHSIA ModifyMemoryRangesFUCHSIA;
-#endif // VK_USE_PLATFORM_FUCHSIA
-
     // ---- VK_FUCHSIA_external_memory extension commands
 #ifdef VK_USE_PLATFORM_FUCHSIA
     PFN_vkGetMemoryZirconHandleFUCHSIA GetMemoryZirconHandleFUCHSIA;
@@ -893,11 +888,6 @@ typedef struct VkLayerDispatchTable_ {
 
     // ---- VK_EXT_pageable_device_local_memory extension commands
     PFN_vkSetDeviceMemoryPriorityEXT SetDeviceMemoryPriorityEXT;
-
-    // ---- VK_FUCHSIA_compact_image extension commands
-#ifdef VK_USE_PLATFORM_FUCHSIA
-    PFN_vkTrimCompactImageDeviceMemoryFUCHSIA TrimCompactImageDeviceMemoryFUCHSIA;
-#endif // VK_USE_PLATFORM_FUCHSIA
 
     // ---- VK_KHR_acceleration_structure extension commands
     PFN_vkCreateAccelerationStructureKHR CreateAccelerationStructureKHR;
