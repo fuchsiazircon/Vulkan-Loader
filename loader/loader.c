@@ -5240,7 +5240,8 @@ VkResult loader_validate_layers(const struct loader_instance *inst, const uint32
         prop = loader_find_layer_property(ppEnabledLayerNames[i], list);
         if (NULL == prop) {
             loader_log(inst, VULKAN_LOADER_ERROR_BIT, 0,
-                       "loader_validate_layers: Layer %d does not exist in the list of available layers", i);
+                       "loader_validate_layers: Layer at index %d (%s) does not exist in the list of available layers", i,
+                       ppEnabledLayerNames[i]);
             return VK_ERROR_LAYER_NOT_PRESENT;
         }
     }
