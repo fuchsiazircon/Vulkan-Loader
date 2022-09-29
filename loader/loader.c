@@ -33,12 +33,12 @@
 #endif
 #include <fcntl.h>
 #include <inttypes.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <stdarg.h>
 #include <stdbool.h>
-#include <string.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #if defined(__APPLE__)
 #include <CoreFoundation/CoreFoundation.h>
@@ -46,16 +46,13 @@
 #endif
 
 // Time related functions
-#include <time.h>
-
 #include <sys/types.h>
+#include <time.h>
 #if defined(_WIN32)
 #include "dirent_on_windows.h"
 #else  // _WIN32
 #include <dirent.h>
 #endif  // _WIN32
-
-#include "vulkan/vk_icd.h"
 
 #include "allocation.h"
 #include "cJSON.h"
@@ -66,6 +63,7 @@
 #include "log.h"
 #include "murmurhash.h"
 #include "vk_loader_platform.h"
+#include "vulkan/vk_icd.h"
 #include "wsi.h"
 
 #if defined(WIN32)
@@ -5240,7 +5238,8 @@ VkResult loader_validate_layers(const struct loader_instance *inst, const uint32
         prop = loader_find_layer_property(ppEnabledLayerNames[i], list);
         if (NULL == prop) {
             loader_log(inst, VULKAN_LOADER_ERROR_BIT, 0,
-                       "loader_validate_layers: Layer %d does not exist in the list of available layers", i);
+                       "loader_validate_layers: Layer at index %d (%s) does not exist in the list of available layers", i,
+                       ppEnabledLayerNames[i]);
             return VK_ERROR_LAYER_NOT_PRESENT;
         }
     }
