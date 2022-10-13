@@ -82,14 +82,14 @@ static void *dlopen_using_vmo(const char *name, int mode) {
     zx_status_t status = fdio_open_fd(
         name, static_cast<uint32_t>(fio::wire::OpenFlags::kRightReadable | fio::wire::OpenFlags::kRightExecutable), &fd);
     if (status != ZX_OK) {
-        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't open fd, %d\n", status);
+        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't open \"%s\" as fd, %s\n", name, zx_status_get_string(status));
         return nullptr;
     }
     zx::vmo vmo;
     status = fdio_get_vmo_exec(fd, vmo.reset_and_get_address());
     close(fd);
     if (status != ZX_OK) {
-        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't get vmo exec: %d\n", status);
+        append_to_error("libvulkan.so:dlopen_using_vmo: couldn't get vmo \"%s\" as exec: %s\n", name, zx_status_get_string(status));
         return nullptr;
     }
     void *result = dlopen_vmo(vmo.get(), mode);
@@ -119,7 +119,7 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
 
     auto get_result = loader_svc->Get(fidl::StringView::FromExternal(name));
     if (!get_result.ok()) {
-        append_to_error("libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", get_result.status());
+        append_to_error("libvulkan.so:dlopen_fuchsia: Get() of \"%s\" failed: %s\n", name, get_result.status_string());
         return nullptr;
     }
 
