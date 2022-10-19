@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d7b87d [fidl] Replace BindSyncClient with WireSyncClient)
 
 /**
  * `murmurhash.h' - murmurhash
@@ -98,3 +99,5 @@ uint32_t murmurhash(const char *key, size_t len, uint32_t seed) {
 
     return h;
 }
+=======
+>>>>>>> BRANCH (eedbf0 build: Update to header 1.3.231)
