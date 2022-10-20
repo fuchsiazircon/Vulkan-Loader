@@ -15,18 +15,25 @@ Symbols:
   - { Name: vkCmdBeginQuery, Type: Func }
   - { Name: vkCmdBeginRenderPass, Type: Func }
   - { Name: vkCmdBeginRenderPass2, Type: Func }
+  - { Name: vkCmdBeginRendering, Type: Func }
   - { Name: vkCmdBindDescriptorSets, Type: Func }
   - { Name: vkCmdBindIndexBuffer, Type: Func }
   - { Name: vkCmdBindPipeline, Type: Func }
   - { Name: vkCmdBindVertexBuffers, Type: Func }
+  - { Name: vkCmdBindVertexBuffers2, Type: Func }
   - { Name: vkCmdBlitImage, Type: Func }
+  - { Name: vkCmdBlitImage2, Type: Func }
   - { Name: vkCmdClearAttachments, Type: Func }
   - { Name: vkCmdClearColorImage, Type: Func }
   - { Name: vkCmdClearDepthStencilImage, Type: Func }
   - { Name: vkCmdCopyBuffer, Type: Func }
+  - { Name: vkCmdCopyBuffer2, Type: Func }
   - { Name: vkCmdCopyBufferToImage, Type: Func }
+  - { Name: vkCmdCopyBufferToImage2, Type: Func }
   - { Name: vkCmdCopyImage, Type: Func }
+  - { Name: vkCmdCopyImage2, Type: Func }
   - { Name: vkCmdCopyImageToBuffer, Type: Func }
+  - { Name: vkCmdCopyImageToBuffer2, Type: Func }
   - { Name: vkCmdCopyQueryPoolResults, Type: Func }
   - { Name: vkCmdDispatch, Type: Func }
   - { Name: vkCmdDispatchBase, Type: Func }
@@ -40,29 +47,50 @@ Symbols:
   - { Name: vkCmdEndQuery, Type: Func }
   - { Name: vkCmdEndRenderPass, Type: Func }
   - { Name: vkCmdEndRenderPass2, Type: Func }
+  - { Name: vkCmdEndRendering, Type: Func }
   - { Name: vkCmdExecuteCommands, Type: Func }
   - { Name: vkCmdFillBuffer, Type: Func }
   - { Name: vkCmdNextSubpass, Type: Func }
   - { Name: vkCmdNextSubpass2, Type: Func }
   - { Name: vkCmdPipelineBarrier, Type: Func }
+  - { Name: vkCmdPipelineBarrier2, Type: Func }
   - { Name: vkCmdPushConstants, Type: Func }
   - { Name: vkCmdResetEvent, Type: Func }
+  - { Name: vkCmdResetEvent2, Type: Func }
   - { Name: vkCmdResetQueryPool, Type: Func }
   - { Name: vkCmdResolveImage, Type: Func }
+  - { Name: vkCmdResolveImage2, Type: Func }
   - { Name: vkCmdSetBlendConstants, Type: Func }
+  - { Name: vkCmdSetCullMode, Type: Func }
   - { Name: vkCmdSetDepthBias, Type: Func }
+  - { Name: vkCmdSetDepthBiasEnable, Type: Func }
   - { Name: vkCmdSetDepthBounds, Type: Func }
+  - { Name: vkCmdSetDepthBoundsTestEnable, Type: Func }
+  - { Name: vkCmdSetDepthCompareOp, Type: Func }
+  - { Name: vkCmdSetDepthTestEnable, Type: Func }
+  - { Name: vkCmdSetDepthWriteEnable, Type: Func }
   - { Name: vkCmdSetDeviceMask, Type: Func }
   - { Name: vkCmdSetEvent, Type: Func }
+  - { Name: vkCmdSetEvent2, Type: Func }
+  - { Name: vkCmdSetFrontFace, Type: Func }
   - { Name: vkCmdSetLineWidth, Type: Func }
+  - { Name: vkCmdSetPrimitiveRestartEnable, Type: Func }
+  - { Name: vkCmdSetPrimitiveTopology, Type: Func }
+  - { Name: vkCmdSetRasterizerDiscardEnable, Type: Func }
   - { Name: vkCmdSetScissor, Type: Func }
+  - { Name: vkCmdSetScissorWithCount, Type: Func }
   - { Name: vkCmdSetStencilCompareMask, Type: Func }
+  - { Name: vkCmdSetStencilOp, Type: Func }
   - { Name: vkCmdSetStencilReference, Type: Func }
+  - { Name: vkCmdSetStencilTestEnable, Type: Func }
   - { Name: vkCmdSetStencilWriteMask, Type: Func }
   - { Name: vkCmdSetViewport, Type: Func }
+  - { Name: vkCmdSetViewportWithCount, Type: Func }
   - { Name: vkCmdUpdateBuffer, Type: Func }
   - { Name: vkCmdWaitEvents, Type: Func }
+  - { Name: vkCmdWaitEvents2, Type: Func }
   - { Name: vkCmdWriteTimestamp, Type: Func }
+  - { Name: vkCmdWriteTimestamp2, Type: Func }
   - { Name: vkCreateBuffer, Type: Func }
   - { Name: vkCreateBufferView, Type: Func }
   - { Name: vkCreateCommandPool, Type: Func }
@@ -77,12 +105,14 @@ Symbols:
   - { Name: vkCreateFence, Type: Func }
   - { Name: vkCreateFramebuffer, Type: Func }
   - { Name: vkCreateGraphicsPipelines, Type: Func }
+  - { Name: vkCreateHeadlessSurfaceEXT, Type: Func }
   - { Name: vkCreateImage, Type: Func }
   - { Name: vkCreateImagePipeSurfaceFUCHSIA, Type: Func }
   - { Name: vkCreateImageView, Type: Func }
   - { Name: vkCreateInstance, Type: Func }
   - { Name: vkCreatePipelineCache, Type: Func }
   - { Name: vkCreatePipelineLayout, Type: Func }
+  - { Name: vkCreatePrivateDataSlot, Type: Func }
   - { Name: vkCreateQueryPool, Type: Func }
   - { Name: vkCreateRenderPass, Type: Func }
   - { Name: vkCreateRenderPass2, Type: Func }
@@ -108,6 +138,7 @@ Symbols:
   - { Name: vkDestroyPipeline, Type: Func }
   - { Name: vkDestroyPipelineCache, Type: Func }
   - { Name: vkDestroyPipelineLayout, Type: Func }
+  - { Name: vkDestroyPrivateDataSlot, Type: Func }
   - { Name: vkDestroyQueryPool, Type: Func }
   - { Name: vkDestroyRenderPass, Type: Func }
   - { Name: vkDestroySampler, Type: Func }
@@ -134,9 +165,12 @@ Symbols:
   - { Name: vkGetBufferMemoryRequirements2, Type: Func }
   - { Name: vkGetBufferOpaqueCaptureAddress, Type: Func }
   - { Name: vkGetDescriptorSetLayoutSupport, Type: Func }
+  - { Name: vkGetDeviceBufferMemoryRequirements, Type: Func }
   - { Name: vkGetDeviceGroupPeerMemoryFeatures, Type: Func }
   - { Name: vkGetDeviceGroupPresentCapabilitiesKHR, Type: Func }
   - { Name: vkGetDeviceGroupSurfacePresentModesKHR, Type: Func }
+  - { Name: vkGetDeviceImageMemoryRequirements, Type: Func }
+  - { Name: vkGetDeviceImageSparseMemoryRequirements, Type: Func }
   - { Name: vkGetDeviceMemoryCommitment, Type: Func }
   - { Name: vkGetDeviceMemoryOpaqueCaptureAddress, Type: Func }
   - { Name: vkGetDeviceProcAddr, Type: Func }
@@ -183,7 +217,9 @@ Symbols:
   - { Name: vkGetPhysicalDeviceSurfaceFormatsKHR, Type: Func }
   - { Name: vkGetPhysicalDeviceSurfacePresentModesKHR, Type: Func }
   - { Name: vkGetPhysicalDeviceSurfaceSupportKHR, Type: Func }
+  - { Name: vkGetPhysicalDeviceToolProperties, Type: Func }
   - { Name: vkGetPipelineCacheData, Type: Func }
+  - { Name: vkGetPrivateData, Type: Func }
   - { Name: vkGetQueryPoolResults, Type: Func }
   - { Name: vkGetRenderAreaGranularity, Type: Func }
   - { Name: vkGetSemaphoreCounterValue, Type: Func }
@@ -194,6 +230,7 @@ Symbols:
   - { Name: vkQueueBindSparse, Type: Func }
   - { Name: vkQueuePresentKHR, Type: Func }
   - { Name: vkQueueSubmit, Type: Func }
+  - { Name: vkQueueSubmit2, Type: Func }
   - { Name: vkQueueWaitIdle, Type: Func }
   - { Name: vkResetCommandBuffer, Type: Func }
   - { Name: vkResetCommandPool, Type: Func }
@@ -202,6 +239,7 @@ Symbols:
   - { Name: vkResetFences, Type: Func }
   - { Name: vkResetQueryPool, Type: Func }
   - { Name: vkSetEvent, Type: Func }
+  - { Name: vkSetPrivateData, Type: Func }
   - { Name: vkSignalSemaphore, Type: Func }
   - { Name: vkTrimCommandPool, Type: Func }
   - { Name: vkUnmapMemory, Type: Func }
