@@ -16,6 +16,23 @@
       "message": "Looks like I need an API review for the vulkan.ifs change. The new symbols exported from the loader are a result of upgrading the loader from Vulkan 1.2 to Vulkan 1.3.",
       "revId": "026d8a65db4d5d2a59f73df0e37fca368d58414a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fff78b_a4969b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2022-10-24T21:51:11Z",
+      "side": 1,
+      "message": "Dale, could I get an API review for the vulkan.ifs change (since I\u0027m not supposed to review my own code)? The new symbols exported from the loader are a result of upgrading the loader from Vulkan 1.2 to Vulkan 1.3.",
+      "revId": "026d8a65db4d5d2a59f73df0e37fca368d58414a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
