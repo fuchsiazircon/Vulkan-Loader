@@ -25,7 +25,7 @@
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
 #include <lib/fidl/cpp/wire/connect_service.h>
-#include <lib/service/llcpp/service.h>
+#include <lib/sys/component/cpp/service_client.h>
 #include <stdio.h>
 #include <string.h>
 #include <threads.h>
@@ -42,8 +42,7 @@ static zx_handle_t device_fs = ZX_HANDLE_INVALID;
 static int manifest_fs_fd = -1;
 
 void connect_to_vulkan_loader_svc() {
-    auto svc = service::OpenServiceRoot();
-    auto client_end = service::ConnectAt<fuchsia_vulkan_loader::Loader>(*svc);
+    auto client_end = component::Connect<fuchsia_vulkan_loader::Loader>();
     if (!client_end.is_ok()) {
         loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
                    "connect_to_vulkan_loader_svc: Failed to connect to loader service: %s", client_end.status_string());
