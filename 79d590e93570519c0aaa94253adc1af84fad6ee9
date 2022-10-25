@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8d9eea_be5f8a38",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2022-10-25T16:46:17Z",
+      "side": 1,
+      "message": "Move this one line up",
+      "revId": "79d590e93570519c0aaa94253adc1af84fad6ee9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
