@@ -225,6 +225,7 @@ if (!is_android) {
       runtime_deps = [
         "//sdk/lib/fdio:fdio_sdk",
         "//zircon/system/ulib/trace-engine:trace-engine_sdk",
+        "//sdk/lib/svc:svc_sdk",
       ]
 
       libcxx_linkage = "static"
