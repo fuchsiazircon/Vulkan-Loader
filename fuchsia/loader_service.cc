@@ -21,11 +21,11 @@
 #include <fcntl.h>
 #include <fidl/fuchsia.io/cpp/wire.h>
 #include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
+#include <lib/component/cpp/incoming/service_client.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
 #include <lib/fidl/cpp/wire/connect_service.h>
-#include <lib/sys/component/cpp/service_client.h>
 #include <stdio.h>
 #include <string.h>
 #include <threads.h>
