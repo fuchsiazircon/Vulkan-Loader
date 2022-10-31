@@ -38,9 +38,7 @@ if (is_win) {
 }
 
 config("vulkan_internal_config") {
-  defines = [
-    "VK_ENABLE_BETA_EXTENSIONS",
-  ]
+  defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
   if (is_clang || !is_win) {
     cflags = [
       "-Wno-conversion",
@@ -137,8 +135,8 @@ if (!is_android) {
       "loader/stack_allocation.h",
       "loader/terminator.c",
       "loader/trampoline.c",
-      "loader/unknown_function_handling.h",
       "loader/unknown_function_handling.c",
+      "loader/unknown_function_handling.h",
       "loader/vk_loader_layer.h",
 
       # TODO(jmadill): Use assembler where available.
@@ -232,7 +230,6 @@ if (!is_android) {
 
       runtime_deps = [
         "//sdk/lib/fdio:fdio_sdk",
-        "//sdk/lib/svc:svc_sdk",
         "//zircon/system/ulib/trace-engine:trace-engine_sdk",
       ]
 
@@ -269,8 +266,8 @@ if (is_fuchsia) {
     deps = [
       "$vulkan_headers_dir:vulkan_headers",
       "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp_wire",
+      "//sdk/lib/component/cpp/incoming",
       "//sdk/lib/fdio",
-      "//sdk/lib/sys/component/cpp",
     ]
   }
 
