@@ -16,6 +16,24 @@
       "message": "Do you understand the one definition issue that you encountered previously? Can you confirm that you\u0027re not reintroducing the same issue?",
       "revId": "2936262764e77400478e6259e4b97cf3719bf948",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcdd27b_235e2607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47332
+      },
+      "writtenOn": "2022-11-10T18:31:38Z",
+      "side": 1,
+      "message": "Yeah my bad. It should be resolved now once fxr/757622 lands.",
+      "parentUuid": "eb665e5c_7b087368",
+      "revId": "2936262764e77400478e6259e4b97cf3719bf948",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
