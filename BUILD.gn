@@ -266,7 +266,7 @@ if (is_fuchsia) {
     deps = [
       "$vulkan_headers_dir:vulkan_headers",
       "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp_wire",
-      "//sdk/lib/component/cpp/incoming",
+      "//sdk/lib/component/incoming/cpp",
       "//sdk/lib/fdio",
     ]
   }
