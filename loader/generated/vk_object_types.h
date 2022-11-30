@@ -80,10 +80,17 @@ typedef enum VulkanObjectType {
     kVulkanObjectTypeAccelerationStructureNV = 41,
     kVulkanObjectTypePerformanceConfigurationINTEL = 42,
     kVulkanObjectTypeIndirectCommandsLayoutNV = 43,
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
     kVulkanObjectTypeBufferCollectionFUCHSIA = 44,
     kVulkanObjectTypeMicromapEXT = 45,
     kVulkanObjectTypeOpticalFlowSessionNV = 46,
     kVulkanObjectTypeAccelerationStructureKHR = 47,
+=======
+    kVulkanObjectTypeAccelerationStructureKHR = 44,
+    kVulkanObjectTypeBufferCollectionFUCHSIA = 45,
+    kVulkanObjectTypeMicromapEXT = 46,
+    kVulkanObjectTypeOpticalFlowSessionNV = 47,
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
     kVulkanObjectTypeMax = 48,
     // Aliases for backwards compatibilty of "promoted" types
     kVulkanObjectTypeDescriptorUpdateTemplateKHR = kVulkanObjectTypeDescriptorUpdateTemplate,
@@ -137,10 +144,16 @@ static const char * const object_string[kVulkanObjectTypeMax] = {
     "AccelerationStructureNV",
     "PerformanceConfigurationINTEL",
     "IndirectCommandsLayoutNV",
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
     "BufferCollectionFUCHSIA",
     "MicromapEXT",
     "OpticalFlowSessionNV",
+=======
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
     "AccelerationStructureKHR",
+    "BufferCollectionFUCHSIA",
+    "MicromapEXT",
+    "OpticalFlowSessionNV",
 };
 
 // Helper array to get Vulkan VK_EXT_debug_report object type enum from the internal layers version
@@ -189,10 +202,16 @@ const VkDebugReportObjectTypeEXT get_debug_report_enum[] = {
     VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV_EXT,   // kVulkanObjectTypeAccelerationStructureNV
     VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypePerformanceConfigurationINTEL
     VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypeIndirectCommandsLayoutNV
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
     VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA_EXT,   // kVulkanObjectTypeBufferCollectionFUCHSIA
     VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypeMicromapEXT
     VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypeOpticalFlowSessionNV
+=======
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
     VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR_EXT,   // kVulkanObjectTypeAccelerationStructureKHR
+    VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA_EXT,   // kVulkanObjectTypeBufferCollectionFUCHSIA
+    VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypeMicromapEXT
+    VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT,   // kVulkanObjectTypeOpticalFlowSessionNV
 };
 
 // Helper array to get Official Vulkan VkObjectType enum from the internal layers version
@@ -241,10 +260,16 @@ const VkObjectType get_object_type_enum[] = {
     VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV,   // kVulkanObjectTypeAccelerationStructureNV
     VK_OBJECT_TYPE_PERFORMANCE_CONFIGURATION_INTEL,   // kVulkanObjectTypePerformanceConfigurationINTEL
     VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NV,   // kVulkanObjectTypeIndirectCommandsLayoutNV
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
     VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA,   // kVulkanObjectTypeBufferCollectionFUCHSIA
     VK_OBJECT_TYPE_MICROMAP_EXT,   // kVulkanObjectTypeMicromapEXT
     VK_OBJECT_TYPE_OPTICAL_FLOW_SESSION_NV,   // kVulkanObjectTypeOpticalFlowSessionNV
+=======
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
     VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR,   // kVulkanObjectTypeAccelerationStructureKHR
+    VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA,   // kVulkanObjectTypeBufferCollectionFUCHSIA
+    VK_OBJECT_TYPE_MICROMAP_EXT,   // kVulkanObjectTypeMicromapEXT
+    VK_OBJECT_TYPE_OPTICAL_FLOW_SESSION_NV,   // kVulkanObjectTypeOpticalFlowSessionNV
 };
 
 // Helper function to convert from VkDebugReportObjectTypeEXT to VkObjectType

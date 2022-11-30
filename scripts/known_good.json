@@ -6,7 +6,11 @@
             "sub_dir": "Vulkan-Headers",
             "build_dir": "Vulkan-Headers/build",
             "install_dir": "Vulkan-Headers/build/install",
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
             "commit": "v1.3.231"
+=======
+            "commit": "v1.3.235"
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
         },
         {
             "name": "googletest",

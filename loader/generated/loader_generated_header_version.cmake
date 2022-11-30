@@ -24,5 +24,9 @@
 #
 ############################################################################
 
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
 set(LOADER_GENERATED_HEADER_VERSION "1.3.231")
+=======
+set(LOADER_GENERATED_HEADER_VERSION "1.3.235")
+>>>>>>> BRANCH (3c25bb loader: Mark unknown_ext_chain symbols as hidden)
 
