@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c0b9f4_ce3030d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2023-01-04T23:13:02Z",
+      "side": 1,
+      "message": "Is there a bug for the entrypoints issue?",
+      "revId": "4bfd7f2509e7401ecc984d3c6caf56e44375c384",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
