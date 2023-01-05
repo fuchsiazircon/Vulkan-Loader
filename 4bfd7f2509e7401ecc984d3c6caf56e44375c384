@@ -16,6 +16,24 @@
       "message": "Is there a bug for the entrypoints issue?",
       "revId": "4bfd7f2509e7401ecc984d3c6caf56e44375c384",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef54a12c_f7a41933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2023-01-05T07:00:48Z",
+      "side": 1,
+      "message": "https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d59688",
+      "parentUuid": "53c0b9f4_ce3030d8",
+      "revId": "4bfd7f2509e7401ecc984d3c6caf56e44375c384",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
