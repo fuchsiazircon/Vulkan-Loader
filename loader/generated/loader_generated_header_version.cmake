@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
 # *** THIS FILE IS GENERATED - DO NOT EDIT ***
 # See loader_versioning_generator.py for modifications
 
@@ -26,3 +27,5 @@
 
 set(LOADER_GENERATED_HEADER_VERSION "1.3.231")
 
+=======
+>>>>>>> BRANCH (431f1a Revert asm_offset CMake code to work with 3.10)

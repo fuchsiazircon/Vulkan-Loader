@@ -43,7 +43,6 @@ config("vulkan_internal_config") {
     cflags = [
       "-Wno-conversion",
       "-Wno-extra-semi",
-      "-Wno-implicit-fallthrough",
       "-Wno-sign-compare",
       "-Wno-strict-prototypes",
       "-Wno-unreachable-code",
@@ -125,7 +124,13 @@ if (!is_android) {
       "loader/get_environment.c",
       "loader/get_environment.h",
       "loader/gpa_helper.c",
+<<<<<<< HEAD   (c310f8 Remove _GNU_SOURCE define)
       "loader/gpa_helper.h",
+=======
+      "loader/loader_common.h",
+      "loader/loader_environment.c",
+      "loader/loader_environment.h",
+>>>>>>> BRANCH (431f1a Revert asm_offset CMake code to work with 3.10)
       "loader/loader.c",
       "loader/loader.h",
       "loader/loader_common.h",
