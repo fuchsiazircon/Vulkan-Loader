@@ -54,7 +54,7 @@ config("vulkan_internal_config") {
   }
   if (is_fuchsia) {
     defines += [
-      "SYSCONFDIR=\"/config/data\"",
+      "SYSCONFDIR=\"/vulkan-loader-configuration\"",
       "EXTRASYSCONFDIR=\"/pkg/data\"",
     ]
   }
