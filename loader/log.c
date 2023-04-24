@@ -150,7 +150,9 @@ void loader_log(const struct loader_instance *inst, VkFlags msg_type, int32_t ms
         util_SubmitDebugUtilsMessageEXT(inst, severity, type, &callback_data);
     }
 
-    uint32_t filtered_msg_type = (msg_type & g_loader_debug);
+    // JJOSH: hacky way to enable all log messages.
+    // uint32_t filtered_msg_type = (msg_type & g_loader_debug);
+    uint32_t filtered_msg_type = msg_type;
     if (0 == filtered_msg_type) {
         return;
     }

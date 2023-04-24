@@ -53,9 +53,15 @@ struct FuchsiaLoaderData {
 
 static FuchsiaLoaderData *fuchsia_loader_data;
 
-void fuchsia_initialize() { fuchsia_loader_data = new FuchsiaLoaderData; }
+void fuchsia_initialize() {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader fuchsia_initialize()\n");
+    fuchsia_loader_data = new FuchsiaLoaderData;
+}
 
-void fuchsia_teardown() { delete fuchsia_loader_data; }
+void fuchsia_teardown() {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader fuchsia_teardown()\n");
+    delete fuchsia_loader_data;
+}
 
 static void append_to_error(const char *format, ...) __attribute__((format(printf, 1, 2)));
 
@@ -113,17 +119,23 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
 
     auto &loader_svc = get_vulkan_loader_service();
     if (!loader_svc.is_valid()) {
+        fprintf(stderr, "        ========^^^^^^^^^^ JJOSH VkLoader INVALID LOADER SERVICE\n");
+
         append_to_error("libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
         return nullptr;
     }
 
     auto get_result = loader_svc->Get(fidl::StringView::FromExternal(name));
     if (!get_result.ok()) {
+        fprintf(stderr, "        ========^^^^^^^^^^ JJOSH VkLoader CAN'T FETCH DATA\n");
+
         append_to_error("libvulkan.so:dlopen_fuchsia: Get() of \"%s\" failed: %s\n", name, get_result.status_string());
         return nullptr;
     }
 
     if (!get_result.value().lib) {
+        fprintf(stderr, "        ========^^^^^^^^^^ JJOSH VkLoader INVALID VMO\n");
+
         append_to_error("libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
         return nullptr;
     }
@@ -132,6 +144,8 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
 
     void *result = dlopen_vmo(get_result.value().lib.get(), mode);
     if (!result) {
+        fprintf(stderr, "        ========^^^^^^^^^^ JJOSH VkLoader CAN'T DLOPEN VMO\n");
+
         append_to_error("%s", dlerror());
     } else {
         fuchsia_loader_data->icd_dso_map[name] = result;
@@ -141,6 +155,8 @@ static void *dlopen_from_vulkan_loader(const char *name, int mode, bool *retry_o
 }
 
 void *dlopen_fuchsia(const char *name, int mode, bool driver) {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader dl_open_fuchsia()  name: %s\n", name);
+
     // All errors are appended to g_error, so reset it to empty.
     g_error[0] = '\0';
     void *result;
@@ -148,7 +164,11 @@ void *dlopen_fuchsia(const char *name, int mode, bool driver) {
         // ICDs generally should by loaded from the loader service, so try that first.
         bool retry{};
         result = dlopen_from_vulkan_loader(name, mode, &retry);
+        fprintf(stderr, "        ^^^^^^^^^^^^^^^^^^ JJOSH VkLoader dl_open_from_vulkan_loader()  result: %p\n", result);
+
         if (result || !retry) {
+            fprintf(stderr, "        ^^^^^^^^^^^^^^^^^^ JJOSH VkLoader dl_open_fuchsia() about to return successfully\n");
+
             return result;
         }
     }

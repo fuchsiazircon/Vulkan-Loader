@@ -2877,6 +2877,10 @@ out:
 static VkResult read_data_files_in_search_paths(const struct loader_instance *inst, enum loader_data_files_type manifest_type,
                                                 const char *path_override, bool *override_active,
                                                 struct loader_data_files *out_files) {
+    fprintf(stderr,
+            "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader read_data_files_in_search_paths(inst, manifest_type=%d, path_override=%s)\n",
+            manifest_type, path_override);
+
     VkResult vk_result = VK_SUCCESS;
     char *override_env = NULL;
     const char *override_path = NULL;
@@ -3323,6 +3327,23 @@ struct ICDManifestInfo {
 // Should only return VK_SUCCESS, VK_ERROR_INCOMPATIBLE_DRIVER, or VK_ERROR_OUT_OF_HOST_MEMORY
 VkResult loader_parse_icd_manifest(const struct loader_instance *inst, int dir_fd, char *file_str, struct ICDManifestInfo *icd,
                                    bool *skipped_portability_drivers) {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader loader_parse_icd_manifest()\n            file_str: %s\n", file_str);
+
+    if (true) {  // JJOSH: print entire contents of file
+        assert(dir_fd != 0);
+        int file_fd = openat(dir_fd, file_str, O_RDONLY);
+        assert(file_fd >= 0);
+        
+        char buf[1024];
+        size_t bytes_read;
+        while ((bytes_read = read(file_fd, buf, sizeof(buf))) > 0) {
+            // fprintf(stderr, "%s", buf);
+            write(STDERR_FILENO, buf, bytes_read);
+        }
+        fprintf(stderr, "\n====================== end of manifest \n");
+        close(file_fd);
+    }
+
     VkResult res = VK_SUCCESS;
     cJSON *json = NULL;
     cJSON *item = NULL, *itemICD = NULL;
@@ -3495,6 +3516,14 @@ out:
     return res;
 }
 
+static void jjosh_print_loader_data_files(struct loader_data_files *files) {
+    fprintf(stderr, "    ^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader struct loader_data_files\n");
+    fprintf(stderr, "        ^^^^^^^^^^^^^^^^^^ count: %d alloc_count: %d\n", files->count, files->alloc_count);
+    for (int i = 0; i < files->count; i++) {
+        fprintf(stderr, "        ^^^^^^^^^^^^^^^^^^ %d: %s\n", i, files->filename_list[i]);
+    }
+}
+
 // Try to find the Vulkan ICD driver(s).
 //
 // This function scans the default system loader path(s) or path specified by either the
@@ -3511,6 +3540,8 @@ out:
 // (on result == VK_SUCCESS) a list of icds that were discovered
 VkResult loader_icd_scan(const struct loader_instance *inst, struct loader_icd_tramp_list *icd_tramp_list,
                          bool *skipped_portability_drivers) {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader loader_icd_scan()\n");
+
     struct loader_data_files manifest_files;
     VkResult res = VK_SUCCESS;
     bool lockedMutex = false;
@@ -3541,6 +3572,7 @@ VkResult loader_icd_scan(const struct loader_instance *inst, struct loader_icd_t
     if (VK_SUCCESS != res || manifest_files.count == 0) {
         goto out;
     }
+    jjosh_print_loader_data_files(&manifest_files);
 
     loader_platform_thread_lock_mutex(&loader_json_lock);
     lockedMutex = true;
@@ -4746,12 +4778,12 @@ void loader_activate_instance_layer_extensions(struct loader_instance *inst, VkI
 VkResult loader_create_device_chain(const VkPhysicalDevice pd, const VkDeviceCreateInfo *pCreateInfo,
                                     const VkAllocationCallbacks *pAllocator, const struct loader_instance *inst,
                                     struct loader_device *dev, PFN_vkGetInstanceProcAddr callingLayer,
-                                    PFN_vkGetDeviceProcAddr *layerNextGDPA) __attribute__ ((optnone)) {
+                                    PFN_vkGetDeviceProcAddr *layerNextGDPA) __attribute__((optnone)) {
 #else
-    VkResult loader_create_device_chain(const VkPhysicalDevice pd, const VkDeviceCreateInfo *pCreateInfo,
-                                        const VkAllocationCallbacks *pAllocator, const struct loader_instance *inst,
-                                        struct loader_device *dev, PFN_vkGetInstanceProcAddr callingLayer,
-                                        PFN_vkGetDeviceProcAddr *layerNextGDPA) {
+VkResult loader_create_device_chain(const VkPhysicalDevice pd, const VkDeviceCreateInfo *pCreateInfo,
+                                    const VkAllocationCallbacks *pAllocator, const struct loader_instance *inst,
+                                    struct loader_device *dev, PFN_vkGetInstanceProcAddr callingLayer,
+                                    PFN_vkGetDeviceProcAddr *layerNextGDPA) {
 #endif
     uint32_t num_activated_layers = 0;
     struct activated_layer_info *activated_layers = NULL;

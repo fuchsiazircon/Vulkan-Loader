@@ -42,6 +42,8 @@ static zx_handle_t device_fs = ZX_HANDLE_INVALID;
 static int manifest_fs_fd = -1;
 
 void connect_to_vulkan_loader_svc() {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^ JJOSH VkLoader connect_to_vulkan_loader_svc()\n");
+
     auto client_end = component::Connect<fuchsia_vulkan_loader::Loader>();
     if (!client_end.is_ok()) {
         loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
@@ -122,12 +124,16 @@ fidl::WireSyncClient<fuchsia_vulkan_loader::Loader>& get_vulkan_loader_service()
 }
 
 zx_handle_t get_device_fs() {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^@@ JJOSH VkLoader get_device_fs()\n");
+
     call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
 
     return device_fs;
 }
 
 int get_manifest_fs_fd(void) {
+    fprintf(stderr, "^^^^^^^^^^^^^^^^^^^^^^^^^^@@ JJOSH VkLoader get_manifest_fs_fd()\n");
+
     call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
 
     return manifest_fs_fd;
