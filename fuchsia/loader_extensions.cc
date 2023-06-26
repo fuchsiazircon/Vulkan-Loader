@@ -18,50 +18,50 @@
 
 #include <fidl/fuchsia.io/cpp/wire.h>
 #include <lib/fdio/directory.h>
+#include <lib/stdcompat/string_view.h>
 #include <limits.h>
 
 #include "loader.h"
 #include "loader_service.h"
 #include "log.h"
 
-typedef VkResult(VKAPI_PTR *PFN_vkOpenInNamespaceAddr)(const char *pName, uint32_t handle);
-typedef PFN_vkVoidFunction(VKAPI_PTR *PFN_vkInitializeOpenInNamespaceCallbackAddr)(PFN_vkOpenInNamespaceAddr);
+namespace {
 
-VKAPI_ATTR static VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char *pName, uint32_t handle) {
-    const struct GpuDeviceMappings *mapping = NULL;
-    static const char kGpuDevicePrefix[] = "/loader-gpu-devices";
+using PFN_vkOpenInNamespaceAddr = VkResult (*)(const char*, uint32_t);
+using PFN_vkInitializeOpenInNamespaceCallbackAddr = PFN_vkVoidFunction (*)(PFN_vkOpenInNamespaceAddr);
+
+VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const pName, uint32_t handle) {
+    constexpr std::string_view kGpuDevicePrefix = "/loader-gpu-devices";
     zx_status_t status;
-    // Compare only the prefix.
-    if (strncmp(pName, kGpuDevicePrefix, sizeof(kGpuDevicePrefix) - 1) == 0) {
-        // Accesses to subpaths of /loader-gpu-devices should be redirected through the devicefs exposed by the loader service.
-        // See README.md in this directory for details.
+    if (cpp20::starts_with(std::string_view{pName}, kGpuDevicePrefix)) {
+        // Accesses to subpaths of /loader-gpu-devices should be redirected through the devicefs
+        // exposed by the loader service. See README.md in this directory for details.
         zx_handle_t device_fs = get_device_fs();
         if (!device_fs) {
             return VK_ERROR_INITIALIZATION_FAILED;
         }
-        size_t prefix_size = strlen(kGpuDevicePrefix);
-        size_t name_size = strlen(pName);
-        if (prefix_size == name_size) {
-            status = fdio_service_connect_at(device_fs, ".", handle);
+        const char* new_name = pName + kGpuDevicePrefix.length();
+        if (std::string_view{new_name}.empty()) {
+            new_name = ".";
         } else {
-            const char *new_name = pName + prefix_size;
             if (new_name[0] != '/') {
                 // Name must be "/loader-gpu-devices/", or that's a bug.
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
-            status = fdio_service_connect_at(device_fs, new_name, handle);
         }
+        status = fdio_service_connect_at(device_fs, new_name, handle);
     } else {
         status = fdio_service_connect(pName, handle);
     }
 
     if (status == ZX_OK) {
         return VK_SUCCESS;
-    } else {
-        loader_log(NULL, VK_DEBUG_REPORT_WARNING_BIT_EXT, 0, "Failed to open in namespace %s - error %d", pName, status);
-        return VK_ERROR_INITIALIZATION_FAILED;
     }
+    loader_log(nullptr, VK_DEBUG_REPORT_WARNING_BIT_EXT, 0, "Failed to open in namespace %s - error %d", pName, status);
+    return VK_ERROR_INITIALIZATION_FAILED;
 }
+
+}  // namespace
 
 void loader_initialize_icd_services(loader_platform_dl_handle handle) {
     PFN_vkInitializeOpenInNamespaceCallbackAddr fp_initialize_open_in_namespace_callback_addr;
