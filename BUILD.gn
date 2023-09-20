@@ -16,7 +16,7 @@
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_loader.gni")
 
-deps = []
+#deps = []
 
 declare_args() {
   custom_vulkan_loader_library_name = ""
@@ -221,7 +221,7 @@ if (!is_android) {
 
       sources += [ "fuchsia/loader_extensions.cc" ]
 
-      deps += [
+      deps = [
         ":dlopen_fuchsia",
         "//sdk/fidl/fuchsia.io:fuchsia.io_cpp_wire",
         "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp_wire",
