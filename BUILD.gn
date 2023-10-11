@@ -221,8 +221,8 @@ if (!is_android) {
 
       deps = [
         ":dlopen_fuchsia",
-        "//sdk/fidl/fuchsia.io:fuchsia.io_cpp_wire",
-        "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp_wire",
+        "//sdk/fidl/fuchsia.io:fuchsia.io_cpp",
+        "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp",
         "//sdk/lib/fdio",
       ]
 
@@ -263,7 +263,7 @@ if (is_fuchsia) {
 
     deps = [
       "$vulkan_headers_dir:vulkan_headers",
-      "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp_wire",
+      "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp",
       "//sdk/lib/component/incoming/cpp",
       "//sdk/lib/fdio",
     ]
