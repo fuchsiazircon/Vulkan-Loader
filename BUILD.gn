@@ -1,5 +1,5 @@
 # Copyright (C) 2018-2019 The ANGLE Project Authors.
-# Copyright (C) 2019 LunarG, Inc.
+# Copyright (C) 2019-2023 LunarG, Inc.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -36,7 +36,9 @@ if (is_win) {
 }
 
 config("vulkan_internal_config") {
-  defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
+  defines = [
+    "VK_ENABLE_BETA_EXTENSIONS",
+  ]
   if (is_clang || !is_win) {
     cflags = [
       "-Wno-conversion",
@@ -47,7 +49,6 @@ config("vulkan_internal_config") {
       "-Wno-unused-function",
       "-Wno-unused-variable",
       "-Wno-write-strings",
-      "-Wno-newline-eof",
     ]
   }
   if (is_fuchsia) {
@@ -63,6 +64,9 @@ config("vulkan_internal_config") {
       "FALLBACK_DATA_DIRS=\"/usr/local/share:/usr/share\"",
     ]
   }
+  if (!vulkan_loader_shared) {
+    defines += [ "BUILD_STATIC_LOADER" ]
+  }
 }
 
 # Vulkan loader
@@ -75,7 +79,7 @@ config("vulkan_loader_config") {
   ]
   defines = [
     "API_NAME=\"Vulkan\"",
-    "USE_UNSAFE_FILE_SEARCH=1",
+    "LOADER_USE_UNSAFE_FILE_SEARCH=1",
   ]
 
   if (is_win) {
@@ -108,7 +112,6 @@ if (!is_android) {
       "loader/adapters.h",
       "loader/allocation.c",
       "loader/allocation.h",
-      "loader/asm_offset.c",
       "loader/cJSON.c",
       "loader/cJSON.h",
       "loader/debug_utils.c",
@@ -119,8 +122,8 @@ if (!is_android) {
       "loader/generated/vk_layer_dispatch_table.h",
       "loader/generated/vk_loader_extensions.h",
       "loader/generated/vk_object_types.h",
-      "loader/gpa_helper.c",
       "loader/gpa_helper.h",
+      "loader/gpa_helper.c",
       "loader/loader_common.h",
       "loader/loader_environment.c",
       "loader/loader_environment.h",
@@ -130,11 +133,13 @@ if (!is_android) {
       "loader/log.c",
       "loader/log.h",
       "loader/phys_dev_ext.c",
+      "loader/settings.c",
+      "loader/settings.h",
       "loader/stack_allocation.h",
       "loader/terminator.c",
       "loader/trampoline.c",
-      "loader/unknown_function_handling.c",
       "loader/unknown_function_handling.h",
+      "loader/unknown_function_handling.c",
       "loader/vk_loader_layer.h",
 
       # TODO(jmadill): Use assembler where available.
