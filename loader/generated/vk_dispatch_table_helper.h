@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (86886a [Vulkan-Loader][fidl] Flatten C++ layers)
 #pragma once
 // *** THIS FILE IS GENERATED - DO NOT EDIT ***
 // See dispatch_helper_generator.py for modifications
@@ -1449,3 +1450,5 @@ static inline void layer_init_instance_dispatch_table(VkInstance instance, VkLay
 #endif // VK_USE_PLATFORM_SCREEN_QNX
     table->GetPhysicalDeviceOpticalFlowImageFormatsNV = (PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV) gpa(instance, "vkGetPhysicalDeviceOpticalFlowImageFormatsNV");
 }
+=======
+>>>>>>> BRANCH (f4c838 build: Update to header 1.3.268)
