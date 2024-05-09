@@ -30,6 +30,8 @@ namespace {
 using PFN_vkOpenInNamespaceAddr = VkResult (*)(const char*, uint32_t);
 using PFN_vkInitializeOpenInNamespaceCallbackAddr = PFN_vkVoidFunction (*)(PFN_vkOpenInNamespaceAddr);
 
+using PFN_vkSetFuchsiaApiLevel = PFN_vkVoidFunction (*)(uint32_t);
+
 VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const pName, uint32_t handle) {
     constexpr std::string_view kGpuDevicePrefix = "/loader-gpu-devices";
     zx_status_t status;
@@ -65,12 +67,18 @@ VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const p
 
 void loader_initialize_icd_services(loader_platform_dl_handle handle) {
     PFN_vkInitializeOpenInNamespaceCallbackAddr fp_initialize_open_in_namespace_callback_addr;
+    PFN_vkSetFuchsiaApiLevel fp_vk_set_fuchsia_api_level;
+
+    fp_vk_set_fuchsia_api_level =
+        reinterpret_cast<PFN_vkSetFuchsiaApiLevel>(loader_platform_get_proc_address(handle, "vk_icdSetFuchsiaApiLevel"));
+    if (fp_vk_set_fuchsia_api_level) {
+        fp_vk_set_fuchsia_api_level(__Fuchsia_API_level__);
+    }
 
     fp_initialize_open_in_namespace_callback_addr = reinterpret_cast<PFN_vkInitializeOpenInNamespaceCallbackAddr>(
         loader_platform_get_proc_address(handle, "vk_icdInitializeOpenInNamespaceCallback"));
     if (fp_initialize_open_in_namespace_callback_addr) {
         fp_initialize_open_in_namespace_callback_addr(&loader_fdio_open_in_namespace);
         // ICD isn't required to expose this entrypoint.
-        return;
     }
 }
