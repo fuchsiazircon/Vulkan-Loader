@@ -21,6 +21,10 @@
 #include <lib/stdcompat/string_view.h>
 #include <limits.h>
 
+// Include this file as it ensures that `__Fuchsia_API_level__`, which is used below, is correctly
+// defined.
+#include <zircon/availability.h>
+
 #include "loader.h"
 #include "loader_service.h"
 #include "log.h"
