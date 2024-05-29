@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63743fc4_28a3a31a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 54770
+      },
+      "writtenOn": "2024-05-29T16:38:02Z",
+      "side": 1,
+      "message": "This is... strange. It\u0027s generally a smell when something is talking about API levels at runtime - it should be thinking about ABI revisions. I\u0027m not totally sure what this is about.\n\nBut it\u0027s better to include the file than not, so let\u0027s submit this.",
+      "revId": "a6342fdc05132cf6b1a83a94228002e77f3a1530",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
