@@ -31,10 +31,10 @@
 
 namespace {
 
-using PFN_vkOpenInNamespaceAddr = VkResult (*)(const char*, uint32_t);
-using PFN_vkInitializeOpenInNamespaceCallbackAddr = PFN_vkVoidFunction (*)(PFN_vkOpenInNamespaceAddr);
+using PFN_vkOpenInNamespaceAddr = VkResult(VKAPI_PTR*)(const char*, uint32_t);
+using PFN_vkInitializeOpenInNamespaceCallbackAddr = void(VKAPI_PTR*)(PFN_vkOpenInNamespaceAddr);
 
-using PFN_vkSetFuchsiaApiLevel = PFN_vkVoidFunction (*)(uint32_t);
+using PFN_vkSetFuchsiaApiLevel = void(VKAPI_PTR*)(uint32_t);
 
 VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const pName, uint32_t handle) {
     constexpr std::string_view kGpuDevicePrefix = "/loader-gpu-devices";
