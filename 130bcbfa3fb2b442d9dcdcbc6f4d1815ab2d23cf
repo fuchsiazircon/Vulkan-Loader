@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400b217e_552dc447",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2024-08-08T23:39:06Z",
+      "side": 1,
+      "message": "Comment here why this is done for arm64 and not x64.\nIs this temporary or is the assembly preferred (like jmadill\u0027s comment implies)? In which case it would make sense to upstream this patch?",
+      "revId": "130bcbfa3fb2b442d9dcdcbc6f4d1815ab2d23cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
