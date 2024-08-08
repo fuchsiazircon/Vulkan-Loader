@@ -21,12 +21,13 @@
 // VkPhysicalDevice or a dispatchable object it can unwrap the object, possibly overwriting the wrapped physical device, and then
 // jump to the next function in the call chain
 
-.include "gen_defines.asm"
+#include "gen_defines.asm"
 
 .if AARCH_64
 
 .macro PhysDevExtTramp num
 .global vkPhysDevExtTramp\num
+.type vkPhysDevExtTramp\num, @function
 #if defined(__ELF__)
  .hidden vkPhysDevExtTramp\num
 #endif
@@ -42,6 +43,7 @@ vkPhysDevExtTramp\num:
 
 .macro PhysDevExtTermin num
 .global vkPhysDevExtTermin\num
+.type vkPhysDevExtTermin\num, @function
 #if defined(__ELF__)
  .hidden vkPhysDevExtTermin\num
 #endif
