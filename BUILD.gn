@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/config/clang/clang.gni")
 import("//build_overrides/build.gni")
 import("//build_overrides/vulkan_loader.gni")
 
@@ -36,9 +37,7 @@ if (is_win) {
 }
 
 config("vulkan_internal_config") {
-  defines = [
-    "VK_ENABLE_BETA_EXTENSIONS",
-  ]
+  defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
   if (is_clang || !is_win) {
     cflags = [
       "-Wno-conversion",
@@ -107,6 +106,45 @@ if (!is_android) {
     library_type = "static_library"
   }
 
+  static_library("asm_offset") {
+    sources = [ "loader/asm_offset.c" ]
+    deps = [
+      ":dlopen_fuchsia",
+      "$vulkan_headers_dir:vulkan_headers",
+    ]
+
+    # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
+    cflags = [ "-S" ]
+    configs += [ ":vulkan_internal_config" ]
+    configs += [ ":vulkan_loader_config" ]
+  }
+
+  action("gen_defines") {
+    script = "scripts/parse_asm_values.py"
+    deps = [ ":asm_offset" ]
+
+    ar_path = "$clang_prefix/llvm-ar"
+    inputs = [
+      "$target_out_dir/libasm_offset.a",
+      ar_path,
+    ]
+    if (current_cpu == "arm64") {
+      cpu = "aarch64"
+    } else {
+      cpu = "x86_64"
+    }
+    args = [
+      rebase_path("$target_gen_dir/gen_defines.asm", root_build_dir),
+      rebase_path("$target_out_dir/libasm_offset.a", root_build_dir),
+      "GAS",
+      "Clang",
+      cpu,
+      rebase_path(ar_path, root_build_dir),
+      "libasm_offset.asm_offset.c.o",
+    ]
+    outputs = [ "$target_gen_dir/gen_defines.asm" ]
+  }
+
   target(library_type, "libvulkan") {
     sources = [
       "loader/adapters.h",
@@ -129,7 +167,6 @@ if (!is_android) {
       "loader/loader_environment.h",
       "loader/loader.c",
       "loader/loader.h",
-      "loader/loader_common.h",
       "loader/log.c",
       "loader/log.h",
       "loader/phys_dev_ext.c",
@@ -141,9 +178,6 @@ if (!is_android) {
       "loader/unknown_function_handling.h",
       "loader/unknown_function_handling.c",
       "loader/vk_loader_layer.h",
-
-      # TODO(jmadill): Use assembler where available.
-      "loader/unknown_ext_chain.c",
       "loader/vk_loader_platform.h",
       "loader/wsi.c",
       "loader/wsi.h",
@@ -230,6 +264,7 @@ if (!is_android) {
         "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp",
         "//sdk/lib/fdio",
       ]
+      include_dirs = [ "$target_gen_dir" ]
 
       runtime_deps = [
         "//sdk/lib/fdio:fdio_sdk",
@@ -237,6 +272,12 @@ if (!is_android) {
       ]
 
       libcxx_linkage = "static"
+    }
+    if (current_cpu == "arm64") {
+      sources += [ "loader/unknown_ext_chain_gas_aarch64.S" ]
+      deps += [ ":gen_defines" ]
+    } else {
+      sources += [ "loader/unknown_ext_chain.c" ]
     }
   }
 }
