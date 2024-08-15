@@ -114,7 +114,11 @@ if (!is_android) {
     ]
 
     # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
-    cflags = [ "-S" ]
+    # Add -Wno-unused-command-line-argument to avoid warnings from mixing -S and -c.
+    cflags = [
+      "-S",
+      "-Wno-unused-command-line-argument",
+    ]
     configs += [ ":vulkan_internal_config" ]
     configs += [ ":vulkan_loader_config" ]
   }
