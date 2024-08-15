@@ -113,8 +113,13 @@ if (!is_android) {
       "$vulkan_headers_dir:vulkan_headers",
     ]
 
-    # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
-    cflags = [ "-S" ]
+    cflags = [
+      # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
+      "-S",
+      # TODO(https://fxbug.dev/360223478): remove the suppression below when we can remove -c from the options
+      # Add -Wno-unused-command-line-argument to avoid warnings from mixing -S and -c.
+      "-Wno-unused-command-line-argument",
+    ]
     configs += [ ":vulkan_internal_config" ]
     configs += [ ":vulkan_loader_config" ]
   }
