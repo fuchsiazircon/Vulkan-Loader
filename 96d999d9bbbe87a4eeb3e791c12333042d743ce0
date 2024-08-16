@@ -16,6 +16,24 @@
       "message": "PTAL. I\u0027m trying to work around an unfortunate change in the Clang driver\u0027s behavior that I don\u0027t think we will likely be able to address. If there is a GN spelling that would allow me to only use `-S` and no `-c`, I\u0027d be happy to use that instead.",
       "revId": "96d999d9bbbe87a4eeb3e791c12333042d743ce0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36026bf2_17cec7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2024-08-16T00:14:03Z",
+      "side": 1,
+      "message": "I think we should file a follow-up bug to figure out a better way to plumb the whole situation. It\u0027s not immediately clear what the better path might be. But how this is plumbed in GN today is undesirably nonobvious and arcane.",
+      "parentUuid": "e7b16749_84da381a",
+      "revId": "96d999d9bbbe87a4eeb3e791c12333042d743ce0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
