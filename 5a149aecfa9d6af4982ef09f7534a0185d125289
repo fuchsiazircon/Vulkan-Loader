@@ -22,6 +22,30 @@
       },
       "revId": "5a149aecfa9d6af4982ef09f7534a0185d125289",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7a614c_c0b6ef0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2024-08-16T15:49:14Z",
+      "side": 1,
+      "message": "Yes, AFAIK. If there\u0027s a way to do that, we should follow up and so we can close out https://fxbug.dev/360223478.",
+      "parentUuid": "3a2f0605_295b68f7",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "5a149aecfa9d6af4982ef09f7534a0185d125289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
