@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2f0605_295b68f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2024-08-16T00:54:57Z",
+      "side": 1,
+      "message": "In GN?",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "5a149aecfa9d6af4982ef09f7534a0185d125289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
