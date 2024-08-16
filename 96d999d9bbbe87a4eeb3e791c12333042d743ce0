@@ -34,6 +34,24 @@
       "parentUuid": "e7b16749_84da381a",
       "revId": "96d999d9bbbe87a4eeb3e791c12333042d743ce0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56eea8c_3e99cd86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2024-08-16T00:34:56Z",
+      "side": 1,
+      "message": "I referenced the new bug in the commit message and a TODO.",
+      "parentUuid": "36026bf2_17cec7f5",
+      "revId": "96d999d9bbbe87a4eeb3e791c12333042d743ce0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
