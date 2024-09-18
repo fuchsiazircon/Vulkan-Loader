@@ -322,7 +322,7 @@ if (is_fuchsia) {
 
   sdk_documentation("vulkan_license") {
     name = "vulkan_license"
-    category = "public"
+    category = "partner"
 
     files = [
       {
