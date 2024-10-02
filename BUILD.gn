@@ -254,6 +254,7 @@ if (!is_android) {
 
     if (is_fuchsia) {
       category = "partner"
+      sdk_name = "vulkan"
 
       symbols_api = "vulkan.ifs"
 
