@@ -1,5 +1,1 @@
-set noparent
-
-rosasco@google.com
-cstout@google.com
-jbauman@google.com
+include /src/graphics/OWNERS
