@@ -79,8 +79,7 @@ static void append_to_error(const char *format, ...) {
 // have access to. They can only be loaded by opening the file and using dlopen_vmo.
 static void *dlopen_using_vmo(const char *name, int mode) {
     int fd;
-    zx_status_t status = fdio_open_fd(
-        name, static_cast<uint32_t>(fio::wire::OpenFlags::kRightReadable | fio::wire::OpenFlags::kRightExecutable), &fd);
+    zx_status_t status = fdio_open3_fd(name, uint64_t{fio::wire::kPermReadable | fio::wire::kPermExecutable}, &fd);
     if (status != ZX_OK) {
         append_to_error("libvulkan.so:dlopen_using_vmo: couldn't open \"%s\" as fd, %s\n", name, zx_status_get_string(status));
         return nullptr;
