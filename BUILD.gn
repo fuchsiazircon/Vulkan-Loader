@@ -63,8 +63,8 @@ config("vulkan_internal_config") {
       "FALLBACK_DATA_DIRS=\"/usr/local/share:/usr/share\"",
     ]
   }
-  if (!vulkan_loader_shared) {
-    defines += [ "BUILD_STATIC_LOADER" ]
+  if (is_apple && !vulkan_loader_shared) {
+    defines += [ "APPLE_STATIC_LOADER" ]
   }
 }
 
@@ -77,7 +77,6 @@ config("vulkan_loader_config") {
     "loader",
   ]
   defines = [
-    "API_NAME=\"Vulkan\"",
     "LOADER_USE_UNSAFE_FILE_SEARCH=1",
   ]
 
@@ -104,6 +103,69 @@ if (!is_android) {
     library_type = "shared_library"
   } else {
     library_type = "static_library"
+  }
+  support_unknown_function_handling = false
+  if (defined(ar_path) && ar_path != "" && !is_win && (current_cpu == "arm64" || current_cpu == "x86_64")) {
+    support_unknown_function_handling = true
+    static_library("asm_offset") {
+      sources = [ "loader/asm_offset.c" ]
+      deps = [
+        "$vulkan_headers_dir:vulkan_headers",
+      ]
+
+      if (is_fuchsia) {
+        deps += [
+          ":dlopen_fuchsia",
+        ]
+      }
+
+      # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
+      cflags = [ "-S" ]
+      configs += [ ":vulkan_internal_config" ]
+      configs += [ ":vulkan_loader_config" ]
+    }
+
+    action("gen_defines") {
+      script = "scripts/parse_asm_values.py"
+      deps = [ ":asm_offset" ]
+
+      inputs = [
+        "$target_out_dir/libasm_offset.a",
+        ar_path,
+      ]
+      if (current_cpu == "arm64") {
+        cpu = "aarch64"
+      } else {
+        cpu = "x86_64"
+      }
+      args = [
+        rebase_path("$target_gen_dir/gen_defines.asm", root_build_dir),
+        rebase_path("$target_out_dir/libasm_offset.a", root_build_dir),
+        "GAS",
+        "Clang",
+        cpu,
+        rebase_path(ar_path, root_build_dir),
+        "libasm_offset.asm_offset.c.o",
+      ]
+      outputs = [ "$target_gen_dir/gen_defines.asm" ]
+    }
+  }
+
+  if (is_win) {
+    action("gen_loader_rc") {
+      script = "scripts/generate_loader_rc.py"
+      inputs = [
+        "loader/loader.rc",
+      ]
+      args = [
+        rebase_path("loader/loader.rc", root_build_dir),
+        rebase_path("$target_gen_dir/loader.rc", root_build_dir),
+      ]
+      if (is_official_build) {
+        args += [ "--is_official" ]
+      }
+      outputs = [ "$target_gen_dir/loader.rc" ]
+    }
   }
 
   static_library("asm_offset") {
@@ -159,7 +221,8 @@ if (!is_android) {
       "loader/cJSON.h",
       "loader/debug_utils.c",
       "loader/debug_utils.h",
-      "loader/dev_ext_trampoline.c",
+      # Should only be linked when assembler is used
+      # "loader/dev_ext_trampoline.c",
       "loader/extension_manual.c",
       "loader/extension_manual.h",
       "loader/generated/vk_layer_dispatch_table.h",
@@ -172,9 +235,12 @@ if (!is_android) {
       "loader/loader_environment.h",
       "loader/loader.c",
       "loader/loader.h",
+      "loader/loader_json.c",
+      "loader/loader_json.h",
       "loader/log.c",
       "loader/log.h",
-      "loader/phys_dev_ext.c",
+      # Should only be linked when assembler is used
+      # "loader/phys_dev_ext.c",
       "loader/settings.c",
       "loader/settings.h",
       "loader/stack_allocation.h",
@@ -203,6 +269,7 @@ if (!is_android) {
       }
     }
 
+    deps = []
     if (is_win) {
       sources += [
         "loader/dirent_on_windows.c",
@@ -210,6 +277,7 @@ if (!is_android) {
         "loader/loader.rc",
         "loader/loader_windows.c",
         "loader/loader_windows.h",
+        "$target_gen_dir/loader.rc",
         "loader/vulkan-1.def",
       ]
       if (!is_clang) {
@@ -232,6 +300,7 @@ if (!is_android) {
         cflags = [ "-Wno-incompatible-pointer-types" ]
       }
       libs = [ "Cfgmgr32.lib" ]
+      deps += [ ":gen_loader_rc" ]
     }
     if (is_linux || is_chromeos) {
       libs = [ "dl" ]
@@ -264,7 +333,7 @@ if (!is_android) {
 
       sources += [ "loader/loader_fuchsia_extensions.cc" ]
 
-      deps = [
+      deps += [
         ":dlopen_fuchsia",
         "//sdk/fidl/fuchsia.io:fuchsia.io_cpp",
         "//sdk/fidl/fuchsia.vulkan.loader:fuchsia.vulkan.loader_cpp",
@@ -279,27 +348,25 @@ if (!is_android) {
 
       libcxx_linkage = "static"
     }
-    if (current_cpu == "arm64") {
-      sources += [ "loader/unknown_ext_chain_gas_aarch64.S" ]
+
+    if (support_unknown_function_handling) {
+      if (current_cpu == "arm64") {
+        sources += [ "loader/unknown_ext_chain_gas_aarch.S" ]
+      } else if (current_cpu == "x86_64") {
+        sources += [ "loader/unknown_ext_chain_gas_x86.S" ]
+      } else {
+        assert(false, "Unexpected CPU $current_cpu")
+      }
+
+      defines += ["UNKNOWN_FUNCTIONS_SUPPORTED=1"]
       deps += [ ":gen_defines" ]
-    } else {
-      sources += [ "loader/unknown_ext_chain.c" ]
+      include_dirs = [ "$target_gen_dir" ]
     }
   }
 }
 
 if (is_fuchsia) {
-  config("fuchsia_config") {
-    if (is_clang || !is_win) {
-      cflags = [
-        "-Wno-newline-eof",
-        "-Wno-strict-prototypes",
-      ]
-    }
-  }
-
   source_set("dlopen_fuchsia") {
-    public_configs = [ ":fuchsia_config" ]
     configs += [ ":vulkan_loader_config" ]
 
     sources = [
