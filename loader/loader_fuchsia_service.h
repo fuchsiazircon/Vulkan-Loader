@@ -16,8 +16,8 @@
  *
  */
 
-#ifndef LOADER_SERVICE_H
-#define LOADER_SERVICE_H
+#ifndef LOADER_LOADER_FUCHSIA_SERVICE_H_
+#define LOADER_LOADER_FUCHSIA_SERVICE_H_
 
 #include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
 #include <zircon/types.h>
@@ -32,4 +32,4 @@ fidl::WireSyncClient<fuchsia_vulkan_loader::Loader>& get_vulkan_loader_service()
 // fuchsia.vulkan.loader/Loader.ConnectToDeviceFs. Does not transfer ownership.
 zx_handle_t get_device_fs();
 
-#endif  // LOADER_SERVICE_H
+#endif  // LOADER_LOADER_FUCHSIA_SERVICE_H_
