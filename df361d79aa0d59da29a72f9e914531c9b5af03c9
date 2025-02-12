@@ -34,6 +34,40 @@
       "parentUuid": "2fbce30c_94a4f53f",
       "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a31c93_1e2f9096",
+        "filename": "loader/Fuchsia.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-12T21:50:03Z",
+      "side": 1,
+      "message": "README_fuchsia.md?",
+      "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce06636_f242f5a5",
+        "filename": "loader/loader_fuchsia_extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-12T21:50:03Z",
+      "side": 1,
+      "message": "Would loader_extensions_fuchsia.cc be better (keeping the platform as a suffix)?",
+      "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
