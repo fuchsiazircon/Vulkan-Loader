@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a0b53a_69e83eea",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "These are removed in favor of L364-377 (the same change upstreamed to Vulkan-Loader repository: https://github.com/KhronosGroup/Vulkan-Loader/pull/1530)",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 363,
+        "endChar": 5
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b39b2f_974a8f76",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "These cflags can be removed in the latest version of Vulkan-Loader.",
+      "range": {
+        "startLine": 384,
+        "startChar": 16,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30962875_f7d64abd",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "We\u0027ll need to upstream the dlopen / loader_fuchsia files; the upstream `dlopen_fuchsia.{c,h}` files are obsolete.",
+      "range": {
+        "startLine": 408,
+        "startChar": 7,
+        "endLine": 410,
+        "endChar": 32
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a8a69e_56c4678e",
+        "filename": "loader/cJSON.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "The function definition is moved to `loader_json.c`.",
+      "range": {
+        "startLine": 1475,
+        "startChar": 76,
+        "endLine": 1480,
+        "endChar": 30
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee525ab_b951ebb2",
+        "filename": "loader/cJSON.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "These files are moved to loader_json.{h,c}.",
+      "range": {
+        "startLine": 214,
+        "startChar": 76,
+        "endLine": 219,
+        "endChar": 109
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fa3a49_27b3c9f3",
+        "filename": "loader/unknown_ext_chain_gas_aarch64.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:48:01Z",
+      "side": 0,
+      "message": "This file was renamed to `unknown_ext_chain_gas_aarch.S` in the upstream change: https://github.com/KhronosGroup/Vulkan-Loader/pull/1530",
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
