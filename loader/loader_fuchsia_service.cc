@@ -16,7 +16,7 @@
  *
  */
 
-#include "loader_service.h"
+#include "loader_fuchsia_service.h"
 
 #include <fcntl.h>
 #include <fidl/fuchsia.io/cpp/wire.h>
