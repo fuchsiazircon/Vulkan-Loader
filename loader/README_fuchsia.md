@@ -31,4 +31,4 @@ packaged alongside the ICD shared library. Layer manifests are read from the fil
 [abi]: https://fuchsia.dev/fuchsia-src/concepts/system/abi/system?hl=en
 [connect-device-fs]: https://fuchsia.dev/reference/fidl/fuchsia.vulkan.loader?hl=en#fuchsia.vulkan.loader/Loader.ConnectToDeviceFs
 [connect-manifest-fs]: https://fuchsia.dev/reference/fidl/fuchsia.vulkan.loader?hl=en#fuchsia.vulkan.loader/Loader.ConnectToManifestFs
-[manifests]: ../loader/LoaderAndLayerInterface.md
+[manifests]: LoaderAndLayerInterface.md

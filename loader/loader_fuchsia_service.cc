@@ -16,11 +16,12 @@
  *
  */
 
-#include "loader_service.h"
+#include "loader_fuchsia_service.h"
 
 #include <fcntl.h>
 #include <fidl/fuchsia.io/cpp/wire.h>
 #include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
+#include <inttypes.h>
 #include <lib/component/incoming/cpp/protocol.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
@@ -62,8 +63,9 @@ void connect_to_vulkan_loader_svc() {
         fuchsia_vulkan_loader::wire::Features::kConnectToDeviceFs | fuchsia_vulkan_loader::wire::Features::kConnectToManifestFs |
         fuchsia_vulkan_loader::wire::Features::kGet;
     if ((features & kMandatoryFeatures) != kMandatoryFeatures) {
-        loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0, "connect_to_vulkan_loader_svc: Missing mandatory feature 0x%x",
-                   kMandatoryFeatures & ~features);
+        loader_log(nullptr, VK_DEBUG_REPORT_INFORMATION_BIT_EXT, 0,
+                   "connect_to_vulkan_loader_svc: Missing mandatory feature 0x%" PRIx32,
+                   static_cast<uint32_t>(kMandatoryFeatures & ~features));
         return;
     }
     zx::channel device_fs_client;
