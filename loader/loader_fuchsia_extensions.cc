@@ -26,7 +26,7 @@
 #include <zircon/availability.h>
 
 #include "loader.h"
-#include "loader_service.h"
+#include "loader_fuchsia_service.h"
 #include "log.h"
 
 namespace {

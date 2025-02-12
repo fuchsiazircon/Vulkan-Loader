@@ -262,7 +262,7 @@ if (!is_android) {
       # which can be obtained separately from the loader implementation itself.
       no_headers = true
 
-      sources += [ "fuchsia/loader_extensions.cc" ]
+      sources += [ "loader/loader_fuchsia_extensions.cc" ]
 
       deps = [
         ":dlopen_fuchsia",
@@ -290,8 +290,6 @@ if (!is_android) {
 
 if (is_fuchsia) {
   config("fuchsia_config") {
-    include_dirs = [ "fuchsia" ]
-
     if (is_clang || !is_win) {
       cflags = [
         "-Wno-newline-eof",
@@ -305,11 +303,11 @@ if (is_fuchsia) {
     configs += [ ":vulkan_loader_config" ]
 
     sources = [
-      "fuchsia/dlopen_fuchsia.cc",
-      "fuchsia/dlopen_fuchsia.h",
-      "fuchsia/loader_fuchsia.h",
-      "fuchsia/loader_service.cc",
-      "fuchsia/loader_service.h",
+      "loader/dlopen_fuchsia.cc",
+      "loader/dlopen_fuchsia.h",
+      "loader/loader_fuchsia.h",
+      "loader/loader_fuchsia_service.cc",
+      "loader/loader_fuchsia_service.h",
       "loader/log.h",
     ]
 

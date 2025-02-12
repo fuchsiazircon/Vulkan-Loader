@@ -33,7 +33,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "loader_service.h"
+#include "loader_fuchsia_service.h"
 
 static char g_error[256] = {};
 
