@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (df361d [fuchsia] Move files in fuchsia directory to loader.)
 //
 // Copyright (c) 2021 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 //
@@ -845,3 +846,5 @@ termin_error_string:
     DevExtTramp 247
     DevExtTramp 248
     DevExtTramp 249
+=======
+>>>>>>> BRANCH (6a6878 Use 32 bit pkg-config in linux 32 bit CI jobs)
