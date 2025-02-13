@@ -53,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb568e9_fa405352",
+        "filename": "loader/Fuchsia.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-13T09:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a31c93_1e2f9096",
+      "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce06636_f242f5a5",
