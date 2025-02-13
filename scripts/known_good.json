@@ -2,11 +2,16 @@
     "repos": [
         {
             "name": "Vulkan-Headers",
+            "api": "vulkan",
             "url": "https://github.com/KhronosGroup/Vulkan-Headers.git",
             "sub_dir": "Vulkan-Headers",
             "build_dir": "Vulkan-Headers/build",
             "install_dir": "Vulkan-Headers/build/install",
+<<<<<<< HEAD   (875b69 [fuchsia] Move files in fuchsia directory to loader.)
             "commit": "v1.3.268"
+=======
+            "commit": "v1.4.304"
+>>>>>>> BRANCH (6a6878 Use 32 bit pkg-config in linux 32 bit CI jobs)
         },
         {
             "name": "googletest",
@@ -15,7 +20,7 @@
             "build_dir": "googletest",
             "install_dir": "googletest",
             "build_step": "skip",
-            "commit": "ec4fed93217bc2830959bb8e86798c1d86956949",
+            "commit": "v1.14.0",
             "optional": [
                 "tests"
             ]
@@ -27,7 +32,7 @@
             "build_dir": "detours",
             "install_dir": "detours",
             "build_step": "skip",
-            "commit": "v4.0.1",
+            "commit": "4b8c659f549b0ab21cf649377c7a84eb708f5e68",
             "optional": [
                 "tests"
             ],
