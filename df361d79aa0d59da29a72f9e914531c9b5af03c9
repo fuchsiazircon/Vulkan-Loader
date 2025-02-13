@@ -86,6 +86,24 @@
       "message": "Would loader_extensions_fuchsia.cc be better (keeping the platform as a suffix)?",
       "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d5de03_00c37cb4",
+        "filename": "loader/loader_fuchsia_extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-13T09:25:22Z",
+      "side": 1,
+      "message": "Sounds good. Note that I kept `loader_fuchsia_service.{h,cc}`: `loader_extension_fuchsia.cc` contains code handling Vulkan extension logic on Fuchsia, while `loader_fuchsia_service.cc` contains code connects to \"Fuchsia vulkan.Loader service\". For the latter it makes more sense to keep \"Fuchsia service\" as a whole in the file suffix.",
+      "parentUuid": "4ce06636_f242f5a5",
+      "revId": "df361d79aa0d59da29a72f9e914531c9b5af03c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
