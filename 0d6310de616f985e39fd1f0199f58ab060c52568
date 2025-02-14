@@ -47,6 +47,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2deb02e5_fd9193bb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T22:49:14Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "59b39b2f_974a8f76",
+      "range": {
+        "startLine": 384,
+        "startChar": 16,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30962875_f7d64abd",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-02-12T21:48:01Z",
       "side": 0,
       "message": "We\u0027ll need to upstream the dlopen / loader_fuchsia files; the upstream `dlopen_fuchsia.{c,h}` files are obsolete.",
+      "range": {
+        "startLine": 408,
+        "startChar": 7,
+        "endLine": 410,
+        "endChar": 32
+      },
+      "revId": "0d6310de616f985e39fd1f0199f58ab060c52568",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca307c09_291d6fb3",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-14T22:49:14Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "30962875_f7d64abd",
       "range": {
         "startLine": 408,
         "startChar": 7,
