@@ -25,6 +25,9 @@ __BEGIN_CDECLS
 // If not |driver|, then the request is to load a layer.
 void *dlopen_fuchsia(const char *name, int mode, bool driver);
 const char *dlerror_fuchsia(void);
+<<<<<<< HEAD   (8a4870 [fuchsia] Move files in fuchsia directory to loader.)
 void dlclose_fuchsia(void *dso);
+=======
+>>>>>>> BRANCH (6a6878 Use 32 bit pkg-config in linux 32 bit CI jobs)
 
 __END_CDECLS
