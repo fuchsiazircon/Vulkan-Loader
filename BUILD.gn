@@ -86,6 +86,7 @@ config("vulkan_loader_config") {
     # assume secure_getenv() is available
     defines += [
       "HAVE_SECURE_GETENV",
+      "_POSIX_C_SOURCE=200809L",
       "LOADER_ENABLE_LINUX_SORT",
     ]
   }
