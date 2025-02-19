@@ -33,6 +33,24 @@
       "message": "Is this present in the non-GN builds?",
       "revId": "873da9a396bd035a4884b46ffd1c51e77d673ec1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d190c3ce_9f7be89b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-19T01:52:03Z",
+      "side": 1,
+      "message": "Upstream CMakeLists.txt uses `_GNU_SOURCE` -- https://github.com/KhronosGroup/Vulkan-Loader/blob/main/loader/CMakeLists.txt#L55C66-L55C77.\n\nThe `_POSIX_C_SOURCE` was first introduced in fxr/436394.\n\nLet\u0027s change to `_GNU_SOURCE` given that it compiles on Fuchsia-provided toolchain.",
+      "parentUuid": "aac2c834_564e1b1c",
+      "revId": "873da9a396bd035a4884b46ffd1c51e77d673ec1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
