@@ -55,9 +55,9 @@ VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const p
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
         }
-        status = fdio_service_connect_at(device_fs, new_name, handle);
+        status = fdio_open3_at(device_fs, new_name, uint64_t{fuchsia_io::wire::kPermReadable}, handle);
     } else {
-        status = fdio_service_connect(pName, handle);
+        status = fdio_open3(pName, uint64_t{fuchsia_io::wire::kPermReadable}, handle);
     }
 
     if (status == ZX_OK) {
