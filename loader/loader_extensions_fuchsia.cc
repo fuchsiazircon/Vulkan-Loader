@@ -36,30 +36,43 @@ using PFN_vkInitializeOpenInNamespaceCallbackAddr = void(VKAPI_PTR*)(PFN_vkOpenI
 
 using PFN_vkSetFuchsiaApiLevel = void(VKAPI_PTR*)(uint32_t);
 
+constexpr std::string_view kGpuDevicePrefix = "/loader-gpu-devices";
+constexpr std::string_view kGpuClassPath = "/class/gpu";
+
+zx_status_t open_in_device_fs(zx_handle_t device_fs, std::string_view path, zx_handle_t handle) {
+    if (path.empty()) {
+        path = ".";
+    } else if (!path.starts_with('/')) {
+        // Path must start with "/loader-gpu-devices/", or that's a bug.
+        return ZX_ERR_BAD_PATH;
+    }
+    if (path == kGpuClassPath) {
+        // Some callers try to enumerate all GPU devices before connecting to them, which requires
+        // that we open the path as a directory with PERM_READABLE.
+        return fdio_open3_at(device_fs, path.data(), uint64_t{fuchsia_io::wire::kPermReadable}, handle);
+    }
+    // Otherwise use fdio_service_connect_at to connect to the underlying device protocol.
+    return fdio_service_connect_at(device_fs, path.data(), handle);
+}
+
 VKAPI_ATTR VkResult VKAPI_CALL loader_fdio_open_in_namespace(const char* const pName, uint32_t handle) {
     constexpr std::string_view kGpuDevicePrefix = "/loader-gpu-devices";
+    constexpr std::string_view kGpuClassPath = "/class/gpu";
     zx_status_t status;
-    if (cpp20::starts_with(std::string_view{pName}, kGpuDevicePrefix)) {
+    std::string_view path(pName);
+    if (path.starts_with(kGpuDevicePrefix)) {
         // Accesses to subpaths of /loader-gpu-devices should be redirected through the devicefs
         // exposed by the loader service. See README.md in this directory for details.
         zx_handle_t device_fs = get_device_fs();
         if (!device_fs) {
             return VK_ERROR_INITIALIZATION_FAILED;
         }
-        const char* new_name = pName + kGpuDevicePrefix.length();
-        if (std::string_view{new_name}.empty()) {
-            new_name = ".";
-        } else {
-            if (new_name[0] != '/') {
-                // Name must be "/loader-gpu-devices/", or that's a bug.
-                return VK_ERROR_INITIALIZATION_FAILED;
-            }
-        }
-        status = fdio_service_connect_at(device_fs, new_name, handle);
+        // Stip the prefix from path, making it relative to the devicefs.
+        path = path.substr(kGpuDevicePrefix.length());
+        status = open_in_device_fs(device_fs, path, handle);
     } else {
         status = fdio_service_connect(pName, handle);
     }
-
     if (status == ZX_OK) {
         return VK_SUCCESS;
     }
