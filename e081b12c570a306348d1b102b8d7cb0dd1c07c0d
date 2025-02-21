@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08649d57_cedf2f75",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-02-21T19:08:15Z",
+      "side": 1,
+      "message": "@cstout@google.com do you happen to know what permissions should be required here? Do we need to inherit executable permissions for example?",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 58,
+        "endChar": 92
+      },
+      "revId": "e081b12c570a306348d1b102b8d7cb0dd1c07c0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
