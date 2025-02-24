@@ -22,6 +22,30 @@
       },
       "revId": "e081b12c570a306348d1b102b8d7cb0dd1c07c0d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a1e662_1f890b66",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-02-24T14:47:27Z",
+      "side": 1,
+      "message": "This open is for a device under /loader-gpu-devices, so it\u0027s a channel serving  magma.fidl device protocols.  Is writeable needed to send messages?  Probably executable is not needed, not 100% sure.",
+      "parentUuid": "08649d57_cedf2f75",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 58,
+        "endChar": 92
+      },
+      "revId": "e081b12c570a306348d1b102b8d7cb0dd1c07c0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
