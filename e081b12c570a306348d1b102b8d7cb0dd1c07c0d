@@ -70,6 +70,30 @@
       },
       "revId": "e081b12c570a306348d1b102b8d7cb0dd1c07c0d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e947d4_2b4bcc3d",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-04T21:13:47Z",
+      "side": 1,
+      "message": "I found a bunch of cases where we actually do rely on this function opening directories, which is only caught when we start enforcing directory rights in I5ff35b97de8f463948c1446d15781ce1ec90e05e.  Unfortunately, changing the signature of these Vulkan-Loader callbacks to allow us to express the target type (e.g. by passing fuchsia.io/Flags) will be quite an involved effort.\n\nTo resolve this, I\u0027ve changed the code now so that we always assume the target is a service we want to connect to, except for a few exemptions that callers rely on directory permissions for.  This should allow us to support existing users without modification.\n\nThis solution is far from ideal, but a lot of the use of particular path names are already assumed by implementations (e.g. the hard-coded /loader-gpu-devices path), so I think we can also safely assume the layout of the /dev folder we bind DeviceFs to.  Let me know if you have any other concerns with this approach.",
+      "parentUuid": "0c46246e_e7906674",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 58,
+        "endChar": 92
+      },
+      "revId": "e081b12c570a306348d1b102b8d7cb0dd1c07c0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
