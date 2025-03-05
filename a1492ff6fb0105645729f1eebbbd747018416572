@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e496fae_5ad5def5",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-03-05T18:08:59Z",
+      "side": 1,
+      "message": "DeviceFsPathAsDirectory or just OpenAsDirectory",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe757452_67202bb4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "bool OpenAsDirectory(std::string_view path) {\n"
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "    if (OpenAsDirectory(path)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b95b34_3e32a5e7",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-03-05T18:08:59Z",
+      "side": 1,
+      "message": "make static or anon namespace",
+      "fixSuggestions": [
+        {
+          "fixId": "9733c08c_88291fac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "static std::optional\u003cstd::string_view\u003e MakePathRelativeToDeviceFs(std::string_view path) {\n"
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "static bool DeviceFsPathIsDirectory(std::string_view path) {\n"
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "static zx_status_t OpenInDeviceFs(std::string_view path, zx_handle_t handle) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e56d4fe_8e6cdbc9",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-03-05T18:08:59Z",
+      "side": 1,
+      "message": "make static or anon namespace",
+      "fixSuggestions": [
+        {
+          "fixId": "d00c509c_d000ce24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "namespace {\n\n"
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\n}  // namespace\n"
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18af869a_d9e9df58",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-03-05T18:08:59Z",
+      "side": 1,
+      "message": "PERM_READABLE seems like it would be compatible with services; can we just always use fdio_open3_at?",
+      "fixSuggestions": [
+        {
+          "fixId": "bcede552_6ca42c97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "loader/loader_extensions_fuchsia.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    // Ensure we use the correct permissions. Some callers enumerate all GPU devices before connecting\n    // to them, which requires PERM_READABLE.\n    return fdio_open3_at(device_fs, path.data(), uint64_t{fuchsia_io::wire::kPermReadable}, handle);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
