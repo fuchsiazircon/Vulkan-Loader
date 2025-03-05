@@ -283,6 +283,24 @@
       "parentUuid": "18af869a_d9e9df58",
       "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b576c65_a1fe7726",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-05T19:45:33Z",
+      "side": 1,
+      "message": "TL,DR: The only correct way to open a node as a non-fuchsia.io protocol is *only* with PROTOCOL_SERVICE.  All other flag combinations (even no flags) must assume they will resolve a fuchsia.io Node protocol, which can be used to query the concrete type of protocol the open call resolved to (either through an event or via a fuchsia.io/Node method).\n\nPreviously allowing the use of rights and other flags introduced significant complexity and churn (e.g. people assuming those rights had some kind of effect on the resulting service connection, or relying on protocol multiplexing by having us send a fuchsia.io/Node event before switching to the service protocol).",
+      "parentUuid": "05aed8ea_698bd37f",
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
