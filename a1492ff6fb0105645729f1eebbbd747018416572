@@ -107,6 +107,48 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a0fc11_260c1841",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-05T19:39:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8e496fae_5ad5def5",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cb03e6_cf667a97",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-05T19:39:26Z",
+      "side": 1,
+      "message": "This is already in an anonymous namespace.",
+      "parentUuid": "e0b95b34_3e32a5e7",
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e56d4fe_8e6cdbc9",
@@ -162,6 +204,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21df9e37_724eec31",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-05T19:39:26Z",
+      "side": 1,
+      "message": "Already in anon namespace.",
+      "parentUuid": "1e56d4fe_8e6cdbc9",
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18af869a_d9e9df58",
@@ -203,6 +263,24 @@
           ]
         }
       ],
+      "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05aed8ea_698bd37f",
+        "filename": "loader/loader_extensions_fuchsia.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-03-05T19:39:26Z",
+      "side": 1,
+      "message": "With Open3, the only valid way to open a service is to use PROTOCOL_SERVICE without any other flags.  This is the only set of valid flags to use if you want to \"connect\" to the underlying protocol the node serves.\n\nThat flag is incomaptible with any other flags including permissions.  Removing the use of rights to connect to services was an important goal of the io2 migration.  See src/storage/conformance/tests/service.rs for a comprehensive overview of what flags we allow with services.\n\nRight now we allow you to still open a service without *any* flags, but this is mainly to support existing callers who weren\u0027t passing in any flags.",
+      "parentUuid": "18af869a_d9e9df58",
       "revId": "a1492ff6fb0105645729f1eebbbd747018416572",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
