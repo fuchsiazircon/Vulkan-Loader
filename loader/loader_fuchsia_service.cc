@@ -23,6 +23,7 @@
 #include <fidl/fuchsia.vulkan.loader/cpp/wire.h>
 #include <inttypes.h>
 #include <lib/component/incoming/cpp/protocol.h>
+#include <lib/component/incoming/cpp/service.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
@@ -36,6 +37,8 @@
 #include "loader.h"
 #include "log.h"
 
+#include <filesystem>
+
 static fidl::WireSyncClient<fuchsia_vulkan_loader::Loader> vulkan_loader_svc;
 
 static zx_handle_t device_fs = ZX_HANDLE_INVALID;
@@ -43,6 +46,37 @@ static zx_handle_t device_fs = ZX_HANDLE_INVALID;
 static int manifest_fs_fd = -1;
 
 void connect_to_vulkan_loader_svc() {
+    {
+        fprintf(stderr, "*** FOO %d\n", __LINE__);fflush(stderr);
+
+        auto open_result = component::OpenService<fuchsia_vulkan_loader::TrustedService>();
+        if (open_result.is_error()) {
+            fprintf(stderr, "*** FOO %d\n", __LINE__);fflush(stderr);
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                    "connect_to_vulkan_loader_svc: Failed to open trusted loader service: %s", open_result.status_string());
+            return;
+        }
+        
+        fuchsia_vulkan_loader::TrustedService::ServiceClient& service_client = open_result.value();
+
+        auto connect_result = service_client.connect_loader();
+        if (connect_result.is_error()) {
+            fprintf(stderr, "*** FOO %d\n", __LINE__);fflush(stderr);
+            loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
+                    "connect_to_vulkan_loader_svc: Failed to connect to trusted loader service: %s", connect_result.status_string());
+            return;
+        }
+
+        fidl::WireSyncClient<fuchsia_vulkan_loader::Loader> client{std::move(connect_result.value())};
+        auto feature_result = client->GetSupportedFeatures();
+        if (!feature_result.ok()) {
+            fprintf(stderr, "*** FOO %d\n", __LINE__);fflush(stderr);
+            return;
+        }
+
+        fprintf(stderr, "*** FOO %d\n", __LINE__);fflush(stderr);
+    }
+
     auto client_end = component::Connect<fuchsia_vulkan_loader::Loader>();
     if (!client_end.is_ok()) {
         loader_log(nullptr, VK_DEBUG_REPORT_ERROR_BIT_EXT, 0,
