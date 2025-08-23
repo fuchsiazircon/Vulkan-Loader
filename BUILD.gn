@@ -294,8 +294,6 @@ if (!is_android) {
       category = "partner"
       sdk_name = "vulkan"
 
-      symbols_api = "vulkan.ifs"
-
       # The Vulkan loader's interface is defined by standard Khronos vulkan headers
       # which can be obtained separately from the loader implementation itself.
       no_headers = true
