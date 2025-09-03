@@ -281,13 +281,12 @@ if (!is_android) {
     if (is_mac) {
       frameworks = [ "CoreFoundation.framework" ]
     }
-    public_deps = [ "$vulkan_headers_dir:vulkan_headers" ]
+    vulkan_headers_dep = "$vulkan_headers_dir:vulkan_headers"
     if (build_with_chromium) {
       configs -= [ "//build/config/compiler:chromium_code" ]
       configs += [ "//build/config/compiler:no_chromium_code" ]
     }
     configs += [ ":vulkan_internal_config" ]
-    public_configs = [ ":vulkan_loader_config" ]
     configs -= vulkan_undefine_configs
 
     if (is_fuchsia) {
@@ -298,7 +297,14 @@ if (!is_android) {
 
       # The Vulkan loader's interface is defined by standard Khronos vulkan headers
       # which can be obtained separately from the loader implementation itself.
+      # Since it does not expose any headers, it has no public deps or configs,
+      # so add the normally public ones to the non-public lists. Also ensure
+      # headers specified in `sources` cannot be included by specifying an empty
+      # `public` list.
       no_headers = true
+      public = []
+      deps += [ vulkan_headers_dep ]
+      configs += [ ":vulkan_loader_config" ]
 
       sources += [ "loader/loader_extensions_fuchsia.cc" ]
 
@@ -316,6 +322,9 @@ if (!is_android) {
       ]
 
       libcxx_linkage = "static"
+    } else {
+      public_deps = [ vulkan_headers_dep ]
+      public_configs = [ ":vulkan_loader_config" ]
     }
 
     if (support_unknown_function_handling) {
