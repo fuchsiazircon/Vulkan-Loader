@@ -294,9 +294,23 @@ if (!is_android) {
       category = "partner"
       sdk_name = "vulkan"
 
-      # The Vulkan loader's interface is defined by standard Khronos vulkan headers
-      # which can be obtained separately from the loader implementation itself.
+      # The Vulkan loader's interface is defined by standard Khronos vulkan
+      # headers which can be obtained separately from the loader implementation
+      # itself.
+      #
+      # Since it does not expose any headers, it has no public deps, so add the
+      # normally public ones to the non-public list and clear the public one.
+      # Also ensure headers specified in `sources` cannot be included by
+      # specifying an empty `public` list.
+      #
+      # Similarly, it doesn't need to export `include_dirs` and `defines` with
+      # `public_configs`. However, "vulkan_loader_config" contains `cflags`
+      # required for sanitizer builds, so it must be in `public_configs`. Thus
+      # `public_configs` is not modified.
       no_headers = true
+      public = []
+      deps += public_deps
+      public_deps = []
 
       sources += [ "loader/loader_extensions_fuchsia.cc" ]
 
