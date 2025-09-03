@@ -298,7 +298,16 @@ if (!is_android) {
 
       # The Vulkan loader's interface is defined by standard Khronos vulkan headers
       # which can be obtained separately from the loader implementation itself.
+      # Since it does not expose any headers, it has no public deps or configs,
+      # so add the normally public ones to the non-public lists and clear the
+      # public ones. Also ensure headers specified in `sources` cannot be
+      # included by specifying an empty `public` list.
       no_headers = true
+      public = []
+      deps += public_deps
+      public_deps = []
+      configs += public_configs
+      public_configs = []
 
       sources += [ "loader/loader_extensions_fuchsia.cc" ]
 
