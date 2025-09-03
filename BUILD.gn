@@ -75,9 +75,7 @@ config("vulkan_loader_config") {
     "loader/generated",
     "loader",
   ]
-  defines = [
-    "LOADER_USE_UNSAFE_FILE_SEARCH=1",
-  ]
+  defines = [ "LOADER_USE_UNSAFE_FILE_SEARCH=1" ]
 
   cflags = []
   if (is_win) {
@@ -119,18 +117,15 @@ if (!is_android) {
     library_type = "static_library"
   }
   support_unknown_function_handling = false
-  if (defined(ar_path) && ar_path != "" && !is_win && (current_cpu == "arm64" || current_cpu == "x86_64")) {
+  if (defined(ar_path) && ar_path != "" && !is_win &&
+      (current_cpu == "arm64" || current_cpu == "x86_64")) {
     support_unknown_function_handling = true
     static_library("asm_offset") {
       sources = [ "loader/asm_offset.c" ]
-      deps = [
-        "$vulkan_headers_dir:vulkan_headers",
-      ]
+      deps = [ "$vulkan_headers_dir:vulkan_headers" ]
 
       if (is_fuchsia) {
-        deps += [
-          ":dlopen_fuchsia",
-        ]
+        deps += [ ":dlopen_fuchsia" ]
       }
 
       # Output raw assembly instead of compiled object file. The assembly will be included as a member of the output ar file.
@@ -168,9 +163,7 @@ if (!is_android) {
   if (is_win) {
     action("gen_loader_rc") {
       script = "scripts/generate_loader_rc.py"
-      inputs = [
-        "loader/loader.rc",
-      ]
+      inputs = [ "loader/loader.rc" ]
       args = [
         rebase_path("loader/loader.rc", root_build_dir),
         rebase_path("$target_gen_dir/loader.rc", root_build_dir),
@@ -191,6 +184,7 @@ if (!is_android) {
       "loader/cJSON.h",
       "loader/debug_utils.c",
       "loader/debug_utils.h",
+
       # Should only be linked when assembler is used
       # "loader/dev_ext_trampoline.c",
       "loader/extension_manual.c",
@@ -198,17 +192,18 @@ if (!is_android) {
       "loader/generated/vk_layer_dispatch_table.h",
       "loader/generated/vk_loader_extensions.h",
       "loader/generated/vk_object_types.h",
-      "loader/gpa_helper.h",
       "loader/gpa_helper.c",
+      "loader/gpa_helper.h",
+      "loader/loader.c",
+      "loader/loader.h",
       "loader/loader_common.h",
       "loader/loader_environment.c",
       "loader/loader_environment.h",
-      "loader/loader.c",
-      "loader/loader.h",
       "loader/loader_json.c",
       "loader/loader_json.h",
       "loader/log.c",
       "loader/log.h",
+
       # Should only be linked when assembler is used
       # "loader/phys_dev_ext.c",
       "loader/settings.c",
@@ -216,8 +211,8 @@ if (!is_android) {
       "loader/stack_allocation.h",
       "loader/terminator.c",
       "loader/trampoline.c",
-      "loader/unknown_function_handling.h",
       "loader/unknown_function_handling.c",
+      "loader/unknown_function_handling.h",
       "loader/vk_loader_layer.h",
       "loader/vk_loader_platform.h",
       "loader/wsi.c",
@@ -242,11 +237,11 @@ if (!is_android) {
     deps = []
     if (is_win) {
       sources += [
+        "$target_gen_dir/loader.rc",
         "loader/dirent_on_windows.c",
         "loader/dirent_on_windows.h",
         "loader/loader_windows.c",
         "loader/loader_windows.h",
-        "$target_gen_dir/loader.rc",
         "loader/vulkan-1.def",
       ]
       if (!is_clang) {
@@ -294,9 +289,23 @@ if (!is_android) {
       category = "partner"
       sdk_name = "vulkan"
 
-      # The Vulkan loader's interface is defined by standard Khronos vulkan headers
-      # which can be obtained separately from the loader implementation itself.
+      # The Vulkan loader's interface is defined by standard Khronos vulkan
+      # headers which can be obtained separately from the loader implementation
+      # itself.
+      #
+      # Since it does not expose any headers, it has no public deps, so add the
+      # normally public ones to the non-public list and clear the public one.
+      # Also ensure headers specified in `sources` cannot be included by
+      # specifying an empty `public` list.
+      #
+      # Similarly, it doesn't need to export `include_dirs` and `defines` with
+      # `public_configs`. However, "vulkan_loader_config" contains `cflags`
+      # required for sanitizer builds, so it must be in `public_configs`. Thus
+      # `public_configs` is not modified.
       no_headers = true
+      public = []
+      deps += public_deps
+      public_deps = []
 
       sources += [ "loader/loader_extensions_fuchsia.cc" ]
 
@@ -325,7 +334,7 @@ if (!is_android) {
         assert(false, "Unexpected CPU $current_cpu")
       }
 
-      defines += ["UNKNOWN_FUNCTIONS_SUPPORTED=1"]
+      defines += [ "UNKNOWN_FUNCTIONS_SUPPORTED=1" ]
       deps += [ ":gen_defines" ]
       include_dirs = [ "$target_gen_dir" ]
     }
