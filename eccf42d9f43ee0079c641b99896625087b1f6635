@@ -16,6 +16,24 @@
       "message": "Change looks reasonable, however we should keep our fork in sync with upstream.\n\nhttps://github.com/KhronosGroup/Vulkan-Loader/blob/main/BUILD.gn\n\nOptions are \n1) make the change upstream first, then cherry-pick here\n2) land in fuchsia first and follow up with upstream",
       "revId": "eccf42d9f43ee0079c641b99896625087b1f6635",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51d26d1_379ecb56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 40108
+      },
+      "writtenOn": "2025-09-09T18:20:21Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll do #2 and group this and the other change together.",
+      "parentUuid": "712ad0e6_c9c8528e",
+      "revId": "eccf42d9f43ee0079c641b99896625087b1f6635",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
