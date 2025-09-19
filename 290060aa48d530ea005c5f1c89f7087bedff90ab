@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682c4498_b061b305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 40108
+      },
+      "writtenOn": "2025-09-19T01:03:57Z",
+      "side": 1,
+      "message": "I had to allow `public_configs`. Please take another look at the latest version.",
+      "revId": "290060aa48d530ea005c5f1c89f7087bedff90ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
