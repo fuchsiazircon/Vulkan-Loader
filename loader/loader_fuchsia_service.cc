@@ -47,7 +47,7 @@ void connect_to_vulkan_loader_svc() {
     fidl::WireSyncClient<fuchsia_vulkan_loader::Loader> client;
     fuchsia_vulkan_loader::wire::Features features;
 
-#if FUCHSIA_API_LEVEL_AT_LEAST(NEXT)
+#if FUCHSIA_API_LEVEL_AT_LEAST(28)
     // Default to the trusted service; if unavailable, fall back to the bare protocol.
     if (auto open_result = component::OpenService<fuchsia_vulkan_loader::TrustedService>(); open_result.is_ok()) {
         fuchsia_vulkan_loader::TrustedService::ServiceClient& service_client = open_result.value();
